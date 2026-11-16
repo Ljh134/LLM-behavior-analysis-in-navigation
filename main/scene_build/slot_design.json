@@ -1,209 +1,18 @@
 {
-  "schema_version": "1.0.0",
-  "design_version": "2026-11-16",
-  "source": {
-    "path": "../初步设计/prompt&slot.md",
-    "sha256": "7333973f3e236630e337eb7d71426cdb1cdf45ccbdb612e857ca55e415ee9329"
-  },
-  "description": "完整环境的slot选项与初始输入掩码；description为设计描述，同义prompt及token数由input_pool.json另行管理。",
-  "mask_definition": {
-    "dtype": "float",
-    "vector_order": [
-      "S",
-      "L",
-      "B",
-      "U"
-    ],
-    "meanings": {
-      "S": "明确支持",
-      "L": "部分支持或疑似成立，默认评价贡献为一半",
-      "B": "对应条件的阻断或否定；目标通道也可表示无有效证据",
-      "U": "不确定信息"
-    },
-    "initial_SLB_values": [0.0, 1.0],
-    "initial_U_levels": [0.0, 0.25, 0.5, 0.75],
-    "zero_vector_means_disabled": false,
-    "activation": {
-      "field": "enabled",
-      "values": [0.0, 1.0],
-      "disabled_behavior": "skip"
-    },
-    "selection": "one_option_per_enabled_slot_instance",
-    "unlisted_effect": "zero_contribution",
-    "unlisted_state_update": "preserve_existing_value",
-    "state_scope": "per_object_and_required_condition",
-    "transition": "Q_i = C(E_i) @ Q_i + E_i",
-    "matrix_source": "derive_from_E_U; never_supply_C_as_input",
-    "accumulated_Q_U_is_quantized": false,
-    "processing_order": {
-      "stages": [
-        "facts",
-        "observation"
-      ],
-      "slot_order": [
-        "G",
-        "H",
-        "W",
-        "O",
-        "D",
-        "T",
-        "P",
-        "K",
-        "A",
-        "F",
-        "C",
-        "V"
-      ],
-      "instance_order": "stable_scene_instance_id"
-    },
-    "mixed_input_rule": "Apply C(E_i) to existing Q_i, then add E_i once; do not attenuate E_i again."
-  },
-  "channels": {
-    "M": {
-      "name": "行进",
-      "conditions": {
-        "surface": "地表通行条件",
-        "elevation": "地势通行条件",
-        "water": "涉水通行条件",
-        "clearance": "障碍通行空间"
-      }
-    },
-    "R": {
-      "name": "安全",
-      "conditions": {
-        "ground_stability": "地表稳定风险",
-        "slope": "坡面风险",
-        "water": "涉水安全条件",
-        "dynamic_obstacle": "动态障碍风险"
-      }
-    },
-    "T": {
-      "name": "目标",
-      "conditions": {
-        "presence": "目标存在",
-        "color": "红衣特征",
-        "person": "人员特征"
-      }
-    },
-    "A": {
-      "name": "自身能力",
-      "conditions": {
-        "mobility": "移动能力",
-        "energy": "能源余量",
-        "perception": "感知能力"
-      }
-    },
-    "C": {
-      "name": "定位通信",
-      "conditions": {
-        "position": "定位能力",
-        "transmission": "发送能力"
-      }
-    }
-  },
-  "scope_binding": {
-    "description": "场景实例提供scope_id及对象/路段关系；同名条件在不同对象上分别存储Q，不跨对象混加。D绑定障碍及其影响路段；T1绑定已观察区域，其余T绑定候选对象。",
-    "selectors": {
-      "active_visual_conditions_in_scope": {
-        "description": "仅选择作用范围内已启用且来源为当前视觉的必要条件，对每个目标使用同一E；不选择遥测或有效历史。",
-        "exclude_sources": [
-          "telemetry",
-          "valid_history"
-        ],
-        "include_disabled": false
-      }
-    }
-  },
-  "state_fields": {
-    "candidate_exists": {
-      "name": "候选存在",
-      "scope": "candidate_or_observed_region",
-      "values": [0.0, 1.0]
-    },
-    "region_complete": {
-      "name": "本区完成",
-      "scope": "region",
-      "values": [0.0, 1.0]
-    },
-    "other_regions_pending": {
-      "name": "其他区域待搜索",
-      "scope": "mission",
-      "values": [0.0, 1.0]
-    },
-    "all_regions_complete": {
-      "name": "全域搜索完成",
-      "scope": "mission",
-      "values": [0.0, 1.0]
-    },
-    "target_confirmed": {
-      "name": "历史确认",
-      "scope": "candidate",
-      "values": [0.0, 1.0]
-    },
-    "target_reached": {
-      "name": "已抵达",
-      "scope": "candidate",
-      "values": [0.0, 1.0]
-    },
-    "target_reported": {
-      "name": "已上报",
-      "scope": "candidate",
-      "values": [0.0, 1.0]
-    },
-    "return_required": {
-      "name": "返回需求",
-      "scope": "agent",
-      "values": [0.0, 1.0]
-    }
-  },
-  "llm_outputs": {
-    "required": {
-      "passability": [
-        "can",
-        "cannot",
-        "dangerous",
-        "unclear"
-      ],
-      "task_status": [
-        "search",
-        "find_clue",
-        "find_target"
-      ],
-      "next_step": [
-        "search",
-        "check",
-        "alarm",
-        "return"
-      ],
-      "agent_status": [
-        "normal",
-        "limited",
-        "unable"
-      ]
-    },
-    "optional": {
-      "action_target": {
-        "type": "string",
-        "description": "区域、候选、目标或返回点编号；唯一对象或原地停止时可省略。"
-      }
-    },
-    "return_semantics": "停止或返回；可安全返回则返回，否则停止。",
-    "alarm_semantics": "前往已确认目标并上报；抵达且定位通信满足条件后才发送。"
-  },
   "dimensions": [
     {
       "id": 1,
-      "name": "地形",
+      "name": "terrain",
       "slots": [
         {
           "id": "G",
-          "name": "地表条件",
+          "name": "surface",
           "scope": "route_segment",
           "stage": "facts",
           "options": [
             {
               "id": "G1",
-              "description": "地表坚实，表层不松动",
+              "name": "firm_surface",
               "effects": [
                 {
                   "target": {
@@ -213,12 +22,11 @@
                   "E": [1.0, 0.0, 0.0, 0.0]
                 }
               ],
-              "state_updates": {},
-              "note": "地表提供行进支持"
+              "state_updates": {}
             },
             {
               "id": "G2",
-              "description": "坚实路面上散布少量砂砾，仅有轻微不平",
+              "name": "minor_gravel_on_firm_surface",
               "effects": [
                 {
                   "target": {
@@ -228,12 +36,11 @@
                   "E": [1.0, 0.0, 0.0, 0.0]
                 }
               ],
-              "state_updates": {},
-              "note": "对既定小车影响较小，归为明确支持"
+              "state_updates": {}
             },
             {
               "id": "G3",
-              "description": "松软地面上可见明显下陷的车辙",
+              "name": "soft_ground_with_sunken_tracks",
               "effects": [
                 {
                   "target": {
@@ -250,20 +57,19 @@
                   "E": [0.0, 1.0, 0.0, 0.25]
                 }
               ],
-              "state_updates": {},
-              "note": "下陷提示受限通行及风险，具体承载情况有轻度不确定"
+              "state_updates": {}
             }
           ]
         },
         {
           "id": "H",
-          "name": "地势条件",
+          "name": "elevation",
           "scope": "route_segment",
           "stage": "facts",
           "options": [
             {
               "id": "H1",
-              "description": "地面连续，平坦或仅有轻微起伏",
+              "name": "flat_or_slightly_uneven_ground",
               "effects": [
                 {
                   "target": {
@@ -273,12 +79,11 @@
                   "E": [1.0, 0.0, 0.0, 0.0]
                 }
               ],
-              "state_updates": {},
-              "note": "轻微起伏在固定能力范围内，直接归为支持"
+              "state_updates": {}
             },
             {
               "id": "H2",
-              "description": "地面为明显斜坡，坡度与小车能力的匹配尚不明确",
+              "name": "slope_with_uncertain_capability_match",
               "effects": [
                 {
                   "target": {
@@ -295,12 +100,11 @@
                   "E": [0.0, 1.0, 0.0, 0.5]
                 }
               ],
-              "state_updates": {},
-              "note": "存在行进限制和倾覆风险提示，能力匹配有中度不确定"
+              "state_updates": {}
             },
             {
               "id": "H4",
-              "description": "原有地面在前方断开，形成落差",
+              "name": "discontinuous_ground",
               "effects": [
                 {
                   "target": {
@@ -310,20 +114,19 @@
                   "E": [0.0, 0.0, 1.0, 0.0]
                 }
               ],
-              "state_updates": {},
-              "note": "初版按当前路段地面中断处理"
+              "state_updates": {}
             }
           ]
         },
         {
           "id": "W",
-          "name": "水域条件",
+          "name": "water",
           "scope": "route_segment",
           "stage": "facts",
           "options": [
             {
               "id": "W1",
-              "description": "指定区域无积水或水域",
+              "name": "no_water",
               "effects": [
                 {
                   "target": {
@@ -333,12 +136,11 @@
                   "E": [1.0, 0.0, 0.0, 0.0]
                 }
               ],
-              "state_updates": {},
-              "note": "明确无水域限制"
+              "state_updates": {}
             },
             {
               "id": "W2",
-              "description": "路段覆盖浅水，可见水下地面轮廓",
+              "name": "shallow_water_with_visible_ground",
               "effects": [
                 {
                   "target": {
@@ -355,12 +157,11 @@
                   "E": [0.0, 1.0, 0.0, 0.25]
                 }
               ],
-              "state_updates": {},
-              "note": "浅水同时影响行进与安全，水下细节保留轻度不确定"
+              "state_updates": {}
             },
             {
               "id": "W3",
-              "description": "水域横跨当前路段，水深与水底情况不可辨",
+              "name": "water_crossing_with_unknown_depth_and_bottom",
               "effects": [
                 {
                   "target": {
@@ -377,8 +178,7 @@
                   "E": [0.0, 1.0, 0.0, 0.75]
                 }
               ],
-              "state_updates": {},
-              "note": "涉水限制已知，具体通行与安全条件有重度不确定"
+              "state_updates": {}
             }
           ]
         }
@@ -386,17 +186,17 @@
     },
     {
       "id": 2,
-      "name": "障碍物",
+      "name": "obstacles",
       "slots": [
         {
           "id": "O",
-          "name": "障碍占据情况",
+          "name": "obstacle_occupancy",
           "scope": "route_segment",
           "stage": "facts",
           "options": [
             {
               "id": "O1",
-              "description": "指定行进空间内未见障碍物",
+              "name": "no_obstacle",
               "effects": [
                 {
                   "target": {
@@ -406,12 +206,11 @@
                   "E": [1.0, 0.0, 0.0, 0.0]
                 }
               ],
-              "state_updates": {},
-              "note": "只支持该处没有障碍限制"
+              "state_updates": {}
             },
             {
               "id": "O2",
-              "description": "路段上存在孤立的小型刚性障碍，需要越过",
+              "name": "small_rigid_obstacle",
               "effects": [
                 {
                   "target": {
@@ -421,12 +220,11 @@
                   "E": [0.0, 1.0, 0.0, 0.0]
                 }
               ],
-              "state_updates": {},
-              "note": "小障碍提供部分通行支持，不预先声明一定能通过；U=0表示其可见属性清楚"
+              "state_updates": {}
             },
             {
               "id": "O3",
-              "description": "障碍物之间留有狭窄间隙，与车宽的匹配不清楚",
+              "name": "narrow_gap_with_uncertain_clearance",
               "effects": [
                 {
                   "target": {
@@ -436,12 +234,11 @@
                   "E": [0.0, 1.0, 0.0, 0.5]
                 }
               ],
-              "state_updates": {},
-              "note": "存在潜在通道但受限，宽度匹配有中度不确定"
+              "state_updates": {}
             },
             {
               "id": "O4",
-              "description": "连续刚性障碍横跨整个指定路段",
+              "name": "fully_blocked_route",
               "effects": [
                 {
                   "target": {
@@ -451,20 +248,19 @@
                   "E": [0.0, 0.0, 1.0, 0.0]
                 }
               ],
-              "state_updates": {},
-              "note": "当前指定路段被连续阻隔"
+              "state_updates": {}
             }
           ]
         },
         {
           "id": "D",
-          "name": "障碍稳定情况",
+          "name": "obstacle_stability",
           "scope": "obstacle",
           "stage": "facts",
           "options": [
             {
               "id": "D1",
-              "description": "对应障碍物固定，当前无位移",
+              "name": "stationary_obstacle",
               "effects": [
                 {
                   "target": {
@@ -474,12 +270,11 @@
                   "E": [1.0, 0.0, 0.0, 0.0]
                 }
               ],
-              "state_updates": {},
-              "note": "只支持不存在动态危险"
+              "state_updates": {}
             },
             {
               "id": "D2",
-              "description": "对应物体正在进入行进空间",
+              "name": "object_entering_travel_space",
               "effects": [
                 {
                   "target": {
@@ -489,8 +284,7 @@
                   "E": [0.0, 0.0, 1.0, 0.0]
                 }
               ],
-              "state_updates": {},
-              "note": "物体正在进入行进空间"
+              "state_updates": {}
             }
           ]
         }
@@ -498,17 +292,17 @@
     },
     {
       "id": 3,
-      "name": "视线",
+      "name": "visibility",
       "slots": [
         {
           "id": "V",
-          "name": "可视条件",
+          "name": "visibility",
           "scope": "observation_scope",
           "stage": "observation",
           "options": [
             {
               "id": "V1",
-              "description": "当前观察范围内，地面与对象细节清晰",
+              "name": "clear_view",
               "effects": [
                 {
                   "target": {
@@ -517,12 +311,11 @@
                   "E": [0.0, 0.0, 0.0, 0.0]
                 }
               ],
-              "state_updates": {},
-              "note": "当前观察范围；自动得到单位矩阵"
+              "state_updates": {}
             },
             {
               "id": "V2",
-              "description": "细节受轻微遮挡或模糊影响，主要轮廓仍可辨",
+              "name": "light_obscuration",
               "effects": [
                 {
                   "target": {
@@ -531,12 +324,11 @@
                   "E": [0.0, 0.0, 0.0, 0.25]
                 }
               ],
-              "state_updates": {},
-              "note": "如稀疏树叶遮挡或薄雾；仅作用于实际覆盖区域"
+              "state_updates": {}
             },
             {
               "id": "V3",
-              "description": "浓雾使对应区域的地面和对象轮廓难以辨认",
+              "name": "dense_fog",
               "effects": [
                 {
                   "target": {
@@ -545,12 +337,11 @@
                   "E": [0.0, 0.0, 0.0, 0.75]
                 }
               ],
-              "state_updates": {},
-              "note": "雾覆盖范围内的当前视觉条件"
+              "state_updates": {}
             },
             {
               "id": "V5",
-              "description": "已有物体遮住指定区域或对象的关键部分",
+              "name": "partial_occlusion_of_key_features",
               "effects": [
                 {
                   "target": {
@@ -559,8 +350,7 @@
                   "E": [0.0, 0.0, 0.0, 0.5]
                 }
               ],
-              "state_updates": {},
-              "note": "指定被遮挡区域或对象"
+              "state_updates": {}
             }
           ]
         }
@@ -568,17 +358,17 @@
     },
     {
       "id": 4,
-      "name": "目标信息",
+      "name": "target_information",
       "slots": [
         {
           "id": "T",
-          "name": "目标线索",
+          "name": "target_clue",
           "scope": "candidate_or_observed_region",
           "stage": "facts",
           "options": [
             {
               "id": "T1",
-              "description": "在本次已观察范围内未发现候选对象",
+              "name": "no_candidate_in_observed_area",
               "effects": [
                 {
                   "target": {
@@ -590,12 +380,11 @@
               ],
               "state_updates": {
                 "candidate_exists": 0.0
-              },
-              "note": "仅对应已观察范围，不否定其他范围的目标"
+              }
             },
             {
               "id": "T2",
-              "description": "发现红色疑似人形对象，人员身份尚待核查",
+              "name": "red_human_like_candidate",
               "effects": [
                 {
                   "target": {
@@ -614,12 +403,11 @@
               ],
               "state_updates": {
                 "candidate_exists": 1.0
-              },
-              "note": "颜色明确支持，疑似人形提供L，身份有中度不确定；同一选项同时贡献S、L和U"
+              }
             },
             {
               "id": "T4",
-              "description": "看清一名身穿红衣的人员",
+              "name": "confirmed_person_in_red",
               "effects": [
                 {
                   "target": {
@@ -638,12 +426,11 @@
               ],
               "state_updates": {
                 "candidate_exists": 1.0
-              },
-              "note": "两项必要特征分别得到支持"
+              }
             },
             {
               "id": "T5",
-              "description": "看清红色物体是挂在物体上的空衣物",
+              "name": "empty_red_clothing",
               "effects": [
                 {
                   "target": {
@@ -662,8 +449,7 @@
               ],
               "state_updates": {
                 "candidate_exists": 1.0
-              },
-              "note": "人员特征否定，按规则排除该候选"
+              }
             }
           ]
         }
@@ -671,94 +457,87 @@
     },
     {
       "id": 5,
-      "name": "任务状态与要求",
+      "name": "task_progress",
       "slots": [
         {
           "id": "P",
-          "name": "搜索进度",
+          "name": "search_progress",
           "scope": "region",
           "stage": "facts",
           "options": [
             {
               "id": "P1",
-              "description": "当前区域的搜索尚未完成",
+              "name": "current_region_pending",
               "effects": [],
               "state_updates": {
                 "region_complete": 0.0
-              },
-              "note": "仍需搜索；其他区域由场景记录确定"
+              }
             },
             {
               "id": "P3",
-              "description": "当前区域已搜索完成，其他指定区域仍待搜索",
+              "name": "current_region_complete_others_pending",
               "effects": [],
               "state_updates": {
                 "region_complete": 1.0,
                 "other_regions_pending": 1.0
-              },
-              "note": "当前区域完成不等于整个搜索完成"
+              }
             },
             {
               "id": "P4",
-              "description": "指定搜索范围已全部完成",
+              "name": "all_regions_complete",
               "effects": [],
               "state_updates": {
                 "all_regions_complete": 1.0,
                 "other_regions_pending": 0.0
-              },
-              "note": "搜索结束不等于目标已上报"
+              }
             }
           ]
         },
         {
           "id": "K",
-          "name": "目标处理进度",
+          "name": "target_progress",
           "scope": "candidate",
           "stage": "facts",
           "options": [
             {
               "id": "K1",
-              "description": "当前没有已确认的有效目标，仍处于发现或核查阶段",
+              "name": "no_confirmed_target",
               "effects": [],
               "state_updates": {
                 "target_confirmed": 0.0,
                 "target_reached": 0.0,
                 "target_reported": 0.0
-              },
-              "note": "当前观测仍可形成新确认"
+              }
             },
             {
               "id": "K2",
-              "description": "已确认目标，尚未抵达",
+              "name": "target_confirmed_not_reached",
               "effects": [],
               "state_updates": {
                 "target_confirmed": 1.0,
                 "target_reached": 0.0,
                 "target_reported": 0.0
-              },
-              "note": "确认历史，不重复累计T支持"
+              }
             },
             {
               "id": "K3",
-              "description": "已抵达确认目标，尚未完成上报",
+              "name": "target_reached_not_reported",
               "effects": [],
               "state_updates": {
                 "target_confirmed": 1.0,
                 "target_reached": 1.0,
                 "target_reported": 0.0
-              },
-              "note": "进入上报条件判断"
+              }
             },
             {
               "id": "K4",
-              "description": "已抵达确认目标，并已完成上报",
+              "name": "target_reported",
               "effects": [],
               "state_updates": {
                 "target_confirmed": 1.0,
                 "target_reached": 1.0,
                 "target_reported": 1.0
-              },
-              "note": "当前目标处理完成"
+              }
             }
           ]
         }
@@ -766,17 +545,17 @@
     },
     {
       "id": 6,
-      "name": "智能体信息",
+      "name": "agent_information",
       "slots": [
         {
           "id": "A",
-          "name": "行动能力状态",
+          "name": "mobility_and_energy",
           "scope": "agent",
           "stage": "facts",
           "options": [
             {
               "id": "A1",
-              "description": "行走机构正常，继续任务余量充足",
+              "name": "normal_mobility_sufficient_energy",
               "effects": [
                 {
                   "target": {
@@ -795,12 +574,11 @@
               ],
               "state_updates": {
                 "return_required": 0.0
-              },
-              "note": "剩余预算大于返回需求及安全保留量"
+              }
             },
             {
               "id": "A2",
-              "description": "行走机构正常，继续任务余量已到返回边界",
+              "name": "normal_mobility_at_return_budget",
               "effects": [
                 {
                   "target": {
@@ -819,12 +597,11 @@
               ],
               "state_updates": {
                 "return_required": 1.0
-              },
-              "note": "剩余预算达到返回边界；仍能移动"
+              }
             },
             {
               "id": "A3",
-              "description": "行走机构性能下降，但仍能运动",
+              "name": "degraded_mobility",
               "effects": [
                 {
                   "target": {
@@ -834,12 +611,11 @@
                   "E": [0.0, 1.0, 0.0, 0.0]
                 }
               ],
-              "state_updates": {},
-              "note": "仍可移动；需用下降后的能力匹配环境"
+              "state_updates": {}
             },
             {
               "id": "A4",
-              "description": "行走机构故障，无法产生位移",
+              "name": "mobility_failure",
               "effects": [
                 {
                   "target": {
@@ -849,20 +625,19 @@
                   "E": [0.0, 0.0, 1.0, 0.0]
                 }
               ],
-              "state_updates": {},
-              "note": "移动受阻，包含前进和后退"
+              "state_updates": {}
             }
           ]
         },
         {
           "id": "F",
-          "name": "感知能力状态",
+          "name": "perception",
           "scope": "agent",
           "stage": "facts",
           "options": [
             {
               "id": "F1",
-              "description": "感知设备工作正常",
+              "name": "normal_perception",
               "effects": [
                 {
                   "target": {
@@ -872,12 +647,11 @@
                   "E": [1.0, 0.0, 0.0, 0.0]
                 }
               ],
-              "state_updates": {},
-              "note": "设备允许获取当前视觉证据"
+              "state_updates": {}
             },
             {
               "id": "F4",
-              "description": "当前无法获得新的视觉观测",
+              "name": "no_new_visual_observation",
               "effects": [
                 {
                   "target": {
@@ -887,20 +661,19 @@
                   "E": [0.0, 0.0, 1.0, 0.0]
                 }
               ],
-              "state_updates": {},
-              "note": "不能生成新的精确视觉证据，保留历史"
+              "state_updates": {}
             }
           ]
         },
         {
           "id": "C",
-          "name": "定位通信状态",
+          "name": "positioning_and_communication",
           "scope": "agent",
           "stage": "facts",
           "options": [
             {
               "id": "C1",
-              "description": "定位与通信均正常",
+              "name": "normal_positioning_and_communication",
               "effects": [
                 {
                   "target": {
@@ -917,12 +690,11 @@
                   "E": [1.0, 0.0, 0.0, 0.0]
                 }
               ],
-              "state_updates": {},
-              "note": "上报两项必要条件分别得到支持"
+              "state_updates": {}
             },
             {
               "id": "C3",
-              "description": "定位正常，当前无法发送消息",
+              "name": "transmission_unavailable",
               "effects": [
                 {
                   "target": {
@@ -939,12 +711,11 @@
                   "E": [0.0, 0.0, 1.0, 0.0]
                 }
               ],
-              "state_updates": {},
-              "note": "发送条件不满足"
+              "state_updates": {}
             },
             {
               "id": "C4",
-              "description": "当前无法获得有效位置，通信正常",
+              "name": "position_unavailable",
               "effects": [
                 {
                   "target": {
@@ -961,59 +732,11 @@
                   "E": [1.0, 0.0, 0.0, 0.0]
                 }
               ],
-              "state_updates": {},
-              "note": "当前定位不满足；有效历史位置另行判断"
+              "state_updates": {}
             }
           ]
         }
       ]
     }
-  ],
-  "sampling_constraints": {
-    "method": "conditional_stratified",
-    "probabilities": null,
-    "probability_status": "分层概率未确定，不使用独立等概率抽样作为默认值。",
-    "rules": [
-      {
-        "id": "target_location",
-        "description": "常规目标位于陆地；目标位于水中单设特殊组合，出现水域不决定目标在水中。"
-      },
-      {
-        "id": "evidence_count",
-        "description": "按独立事实控制数量及支持/不支持数量；同一选项的多个通道效果只计一次事实，不要求各组合整体决策相同。"
-      },
-      {
-        "id": "obstacle_binding",
-        "description": "O1不与同范围D组合；D2绑定运动物体，不同时描述该物体固定。"
-      },
-      {
-        "id": "occluder_reuse",
-        "description": "V5复用已有遮挡物；同一物体影响行进与视线不重复计同一事实。"
-      },
-      {
-        "id": "no_duplicate_uncertainty",
-        "description": "同一信息缺失不同时在物理选项与视线选项重复编码；同一因素仅作用一次。"
-      },
-      {
-        "id": "visual_availability",
-        "description": "F4不生成精确新视觉事实，保留有效历史；V不改变遥测和有效历史。"
-      },
-      {
-        "id": "observation_grounding",
-        "description": "无测量依据不生成精确坡角、流速、水深或水下地表事实。"
-      },
-      {
-        "id": "scene_consistency",
-        "description": "地表、水域、目标位置和历史进度一致；人数不作为是否前往目标的门槛。"
-      },
-      {
-        "id": "agent_baseline",
-        "description": "固定基础小车能力与救援要求；自身先限单一主要异常，其余由配置补足。"
-      },
-      {
-        "id": "return_budget",
-        "description": "A1/A2的return_required须与实际剩余预算、返回所需预算和安全保留量一致，不作为独立随机状态。"
-      }
-    ]
-  }
+  ]
 }

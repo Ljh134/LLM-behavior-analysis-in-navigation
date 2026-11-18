@@ -1,0 +1,5 @@
+{
+  "tokenizer": "cl100k_base",
+  "language": "en",
+  "prompts": []
+}

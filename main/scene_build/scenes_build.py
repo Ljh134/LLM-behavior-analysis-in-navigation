@@ -1,0 +1,103 @@
+"""Sample unique slot combinations, then select length-controlled wording.
+
+Adapted from the legacy C prompt_generator.enumerate_combinations and
+KC native_composite._selection/_records/sample_c: keep selections separate
+from wording, use local RNGs, and never count paraphrases as new scenes.
+"""
+
+from bisect import bisect_right
+from itertools import combinations
+from math import prod
+from random import Random
+
+
+def ordered_selection(selection, slots, options):
+    """Ordinary facts, local uncertain facts, then observation modifiers.
+
+    This order is shared by rendering and future scoring. It does not change
+    the effect targets or turn local uncertainty into a global modifier.
+    """
+    def stage(sid):
+        option = options[selection[sid]]
+        if slots[sid]["stage"] == "observation":
+            return 2
+        return int(any(effect["E"][3] > 0 for effect in option["effects"]))
+    return sorted(selection, key=lambda sid: (stage(sid), list(slots).index(sid)))
+
+
+def generate_scenes(slots, options, prompts, config):
+    """Uniform sampling without replacement from the requested slot stratum."""
+    count, size, dimensions = (config[k] for k in ("scene_count", "slot_count", "dimension_count"))
+    for key in ("scene_count", "slot_count", "dimension_count", "seed"):
+        if type(config[key]) is not int:
+            raise ValueError(f"{key} must be an integer")
+    if count < 1 or not 1 <= dimensions <= size <= len(slots):
+        raise ValueError("Require scene_count > 0 and 1 <= dimension_count <= slot_count <= catalog size")
+    fixed = config["fixed_options"]
+    if not isinstance(fixed, dict):
+        raise ValueError("fixed_options must be a slot-to-option mapping")
+    for sid, oid in fixed.items():
+        if sid not in slots or oid not in options or options[oid]["slot"] != sid:
+            raise ValueError(f"Invalid fixed option: {sid}={oid}")
+    # Enumerate at most 2**12 slot sets; decode option products only on demand.
+    groups, ends, capacity = [], [], 0
+    for ids in combinations(slots, size):
+        if not set(fixed).issubset(ids) or len({slots[s]["dimension"] for s in ids}) != dimensions:
+            continue
+        choices = [[fixed[s]] if s in fixed else [o["id"] for o in slots[s]["options"]] for s in ids]
+        capacity += prod(map(len, choices))
+        groups.append((ids, choices))
+        ends.append(capacity)
+    if count > capacity:
+        raise ValueError(f"Requested {count} unique scenes; available capacity is {capacity}")
+
+    eligible = {}
+    if not config["structure_only"]:
+        low, high = config["token_min"], config["token_max"]
+        if type(low) is not int or type(high) is not int or not 1 <= low <= high:
+            raise ValueError("Require 1 <= token_min <= token_max")
+        for prompt in prompts.values():
+            if low <= prompt["tokens"] <= high:
+                eligible.setdefault(prompt["option"], []).append(prompt["id"])
+        required = {oid for _, choices in groups for choice in choices for oid in choice}
+        missing = sorted(required - eligible.keys())
+        if missing:
+            raise ValueError(f"No prompts in token range [{low}, {high}] for: {', '.join(missing)}")
+
+    scene_rng, text_rng = Random(config["seed"]), Random(config["seed"])
+    scenes = []
+    for index, rank in enumerate(scene_rng.sample(range(capacity), count), 1):
+        group_index = bisect_right(ends, rank)
+        ids, choices = groups[group_index]
+        offset = rank - (ends[group_index - 1] if group_index else 0)
+        selection = {}
+        for sid, choice in zip(reversed(ids), reversed(choices)):
+            offset, position = divmod(offset, len(choice))
+            selection[sid] = choice[position]
+        entries = []
+        for sid in ordered_selection(selection, slots, options):
+            oid = selection[sid]
+            entries.append({"slot": sid, "option": oid,
+                            "input_prompt": None if config["structure_only"] else text_rng.choice(eligible[oid])})
+        scene = {"scene_id": f"S{index:06d}", "dimension": dimensions, "entries": entries}
+        if not config["structure_only"]:
+            render_scene(scene, slots, options, prompts)
+        scenes.append(scene)
+    return scenes, capacity
+
+
+def render_scene(scene, slots, options, prompts):
+    """Rebuild text from IDs; callers must first verify the recorded versions."""
+    selection, texts = {}, []
+    for entry in scene["entries"]:
+        sid, oid = entry["slot"], entry["option"]
+        if sid in selection or sid not in slots or oid not in options or options[oid]["slot"] != sid:
+            raise ValueError("Invalid scene selection")
+        prompt = prompts.get(entry["input_prompt"])
+        if prompt is None or prompt["option"] != oid:
+            raise ValueError(f"Missing or mismatched prompt for {oid}")
+        selection[sid] = oid
+        texts.append(prompt["text"])
+    if list(selection) != ordered_selection(selection, slots, options):
+        raise ValueError("Scene order differs from the generation rule")
+    return "\n".join(texts)

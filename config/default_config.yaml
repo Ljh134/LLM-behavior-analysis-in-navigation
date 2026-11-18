@@ -1,0 +1,12 @@
+scene_count: 100
+slot_count: 6
+dimension_count: 3
+seed: 42
+experiment_id: null
+slot_file: main/scene_build/slot_design.json
+pool_file: main/scene_build/input_pool.json
+output_root: output
+token_min: 12
+token_max: 18
+fixed_options: {}
+structure_only: false

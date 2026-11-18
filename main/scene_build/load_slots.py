@@ -5,6 +5,8 @@ import json
 import math
 from pathlib import Path
 
+CHANNELS = ("M", "R", "T", "A", "C")
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -30,6 +32,14 @@ def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"), object_pairs_hook=_unique_pairs)
 
 
+def validate_vector(vector, initial=False):
+    if (not isinstance(vector, list) or len(vector) != 4
+            or any(type(v) not in (int, float) or not math.isfinite(v) or v < 0 for v in vector)):
+        raise ValueError("Expected a finite nonnegative SLBU vector")
+    if initial and vector[3] not in (0, 0.25, 0.5, 0.75):
+        raise ValueError("Initial U must be 0, 0.25, 0.5 or 0.75")
+
+
 def load_slots(path):
     slots, options, dimensions = {}, {}, set()
     for dimension in read_json(project_path(path))["dimensions"]:
@@ -46,12 +56,24 @@ def load_slots(path):
                 oid = option["id"]
                 if oid in options:
                     raise ValueError(f"Duplicate option: {oid}")
+                if not option["effects"]:
+                    raise ValueError(f"Missing explicit matrix: {oid}")
                 for effect in option["effects"]:
-                    vector = effect["E"]
-                    if len(vector) != 4 or any(type(v) not in (int, float) or not math.isfinite(v) or v < 0 for v in vector):
-                        raise ValueError(f"Invalid SLBU vector: {oid}")
-                    if vector[3] not in (0, 0.25, 0.5, 0.75):
-                        raise ValueError(f"Invalid initial uncertainty: {oid}")
+                    matrix, target = effect["E"], effect["target"]
+                    if list(matrix) != list(CHANNELS):
+                        raise ValueError(f"Expected all five channels in M/R/T/A/C order: {oid}")
+                    for channel, vector in matrix.items():
+                        validate_vector(vector, initial=True)
+                        if any(vector) and target.get("channel") != channel:
+                            if target.get("selector") != "active_visual_conditions_in_scope" or channel not in ("M", "R", "T"):
+                                raise ValueError(f"Nonzero matrix column outside target: {oid}/{channel}")
+                    if target and "selector" not in target:
+                        if target.get("channel") not in CHANNELS or not target.get("condition"):
+                            raise ValueError(f"Invalid effect target: {oid}")
+                    elif "selector" in target and target["selector"] != "active_visual_conditions_in_scope":
+                        raise ValueError(f"Unknown selector: {oid}")
+                if any(type(v) not in (int, float) or v not in (0, 1) for v in option["state_updates"].values()):
+                    raise ValueError(f"Invalid state update: {oid}")
                 options[oid] = dict(option, slot=sid)
     if not slots:
         raise ValueError("Empty slot catalog")

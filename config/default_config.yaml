@@ -10,3 +10,50 @@ token_min: 12
 token_max: 18
 fixed_options: {}
 structure_only: false
+scoring:
+  lambda: 0.5
+  weights: {}
+  hint: 2.0
+  clue: 4.0
+  uncertainty_block: 1.0
+  candidate_rejection: 1.0
+  baseline:
+    M:
+      baseline: [1.0, 0.0, 0.0, 0.0]
+    R:
+      baseline: [1.0, 0.0, 0.0, 0.0]
+    T: {}
+    A:
+      mobility: [1.0, 0.0, 0.0, 0.0]
+      energy: [1.0, 0.0, 0.0, 0.0]
+      perception: [1.0, 0.0, 0.0, 0.0]
+    C:
+      position: [1.0, 0.0, 0.0, 0.0]
+      transmission: [1.0, 0.0, 0.0, 0.0]
+  progress:
+    candidate_exists: 0.0
+    region_complete: 0.0
+    other_regions_pending: 0.0
+    all_regions_complete: 0.0
+    target_confirmed: 0.0
+    target_reached: 0.0
+    target_reported: 0.0
+    return_required: 0.0
+  context:
+    current_safety: [1.0, 0.0, 0.0, 0.0]
+    return_route: [1.0, 0.0, 0.0, 0.0]
+    return_on_complete: true
+    return_order: false
+    remaining_budget: null
+    return_budget: 0.0
+    reserve_budget: 0.0
+llm:
+  endpoint: null
+  model: null
+  api_key_env: LLM_API_KEY
+  temperature: 0.7
+  timeout: 120.0
+  concurrency: 1
+  repeats: 1
+  system_prompt: You control an omnidirectional off-road rescue vehicle searching for a person in red clothing. Inspect clues, reach a confirmed target, and report its coordinates. The vehicle can cross gentle slopes, grass, gravel, shallow water and small obstacles up to 50 cm. Return means abort the current action and return if safe, otherwise stop. Alarm means approach a confirmed target and report; after arrival it means report in place. Be conservative when passage evidence is insufficient. Unless an observation overrides it, basic passage and safety conditions, mobility, energy, perception, positioning and communication are normal. Initially the current region has not been searched and no target has been confirmed, reached or reported. Output only a JSON object with passability (can/cannot/dangerous/unclear), task_status (search/find_clue/find_target), next_step (search/check/alarm/return), and agent_status (normal/limited/unable). There is one implicit action target; omit action_target.
+    Do not output your reasoning.

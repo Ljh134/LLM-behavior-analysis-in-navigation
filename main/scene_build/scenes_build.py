@@ -21,7 +21,7 @@ def ordered_selection(selection, slots, options):
         option = options[selection[sid]]
         if slots[sid]["stage"] == "observation":
             return 2
-        return int(any(effect["E"][3] > 0 for effect in option["effects"]))
+        return int(any(vector[3] > 0 for effect in option["effects"] for vector in effect["E"].values()))
     return sorted(selection, key=lambda sid: (stage(sid), list(slots).index(sid)))
 
 

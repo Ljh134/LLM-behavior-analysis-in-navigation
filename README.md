@@ -16,11 +16,11 @@
 主代码，分为两大部分，场景构建单独独立，其他分为：llm调用，llm返回结果的语法检查两个
 llm调用先通过`llm_calls/llm_tasks.py`包装任务、prompt等，再通过`llm_calls/llm_calls.py`发起调用。
 
-场景构建：`scene_build/slREADME.mdot_design.json`与`scene_build/input_pool.json`分别存放已经设计好的slot与输入语料库，以及掩码等后端数据。当前只设计掩码计算，权重组合为后续可能的发展方向，尚未确定。
+场景构建：`scene_build/slot_design.json`与`scene_build/input_pool.json`分别存放已经设计好的slot与输入语料库，以及掩码等后端数据。当前只设计掩码计算，权重组合为后续可能的发展方向，尚未确定。
 
 调用时由`scene_build/load_slots.py`统一读取与分发，LLM侧由`scene_build/scenes_build.py`检查场景组合并构建输入，场景组合记录到`output/<实验编号>/raw_config/scene.json`，再交给`llm_tasks.py`打包完整请求。
 
-模型原始响应先保存到`llm_outpREADME.mdut.json`，再由`result_check/result_check.py`检查JSON格式、必需字段和字段取值。`scene_build/credit_cal.py`根据场景及判定规则独立计算参考掩码，再与通过检查的模型决策比较，输出`scene_checking.json`；参考掩码不依赖模型输出。调用失败或格式错误也保留记录及状态，分析时明确统计口径，不静默丢弃。
+模型原始响应先保存到`llm_output.json`，再由`result_check/result_check.py`检查JSON格式、必需字段和字段取值。`scene_build/credit_cal.py`根据场景及判定规则独立计算参考掩码，再与通过检查的模型决策比较，输出`scene_checking.json`；参考掩码不依赖模型输出。调用失败或格式错误也保留记录及状态，分析时明确统计口径，不静默丢弃。
 
 slot的设计说明存储在`scene_build/slot_design.md`中，人工审核设计准确性。
 
@@ -81,3 +81,38 @@ config/default_config.yaml + 命令行参数
 - 3、output记录简洁性：主要针对`raw_config/scene.json`，不完整记录输入文本或输入token数，只保留输入组合，例如`dimension: 2`、slot编号、选项编号和`input_prompt: 3`。相关脚本根据组合编号和`raw_config/config.yaml`记录的版本查找语料及判定规则，不直接套用后来修改的当前版本。每批结果应绑定可恢复的代码、语料与规则版本，不能仅保存会随编辑变化的编号。
 - 4、地址采用相对地址，不要使用绝对地址。程序中的相对路径以`experiments/`项目根目录为基准解析，不依赖启动命令时的当前目录；本README中各模块小节的文件名相对于对应模块目录。
 - 5、本文档为动态文档，随时随着设计的变化变化，所有agent均有修改权限，并且目前为面向agent的文档，设计确定后，可以修改为面向一般reviewer的README文档
+
+
+## 当前实现入口（2026-11-18）
+
+`slot_design.json` 每个 effect 的 E 显式包含 M/R/T/A/C 五个 SLBU 向量；所有零向量保留。多必要条件分开计算，不把颜色与人员、移动与能源、定位与发送相加。P/K 保留完整零矩阵及进度更新。
+
+评分读取 `scoring` 配置：按固定顺序执行 `Q ← C(E)Q+E`，再按阻断优先判定四个输出。λ、解析后的判定权重、基础条件与进度均写入每批 `raw_config/config.yaml`。未观测的基础条件由配置补足，但不新增目标证据；视线只影响已启用的视觉条件。当前采用一个隐含场景/候选与统一观察范围，不建立对象系统。当前位置及返回路段使用独立固定背景，避免与前方路段混用。
+
+在 experiments 根目录执行：
+
+```bash
+# 语料尚未就绪也可以生成并计算参考结果。
+python3 -B launch/launch_scene_build.py --structure-only --experiment-id SCORE_0001
+python3 -B launch/launch_llm_calling.py --batch output/SCORE_0001 --mode reference
+
+# 对已保存的 llm_output.json 检查并评分。
+python3 -B launch/launch_llm_calling.py --batch output/SCORE_0001 --mode score --overwrite
+```
+
+`--mode reference` 不需要语料或响应；结果标记 not_called，并附参考答案、E/Q、分数与原因。`--mode score` 只读响应，不调用模型。已有 scene_checking.json 必须显式加 `--overwrite` 才能重新评分；原始响应不覆盖。
+
+`llm_output.json` 为数组，每条至少有 `scene_id`、`call_id`、`status`、`response`；status=ok 时 response 为模型返回 JSON 文本。调用失败、格式不合法、未知场景和真值未定义均保留，correct=null，不当成普通语义错误或静默丢弃。同一场景可有多个不同 call_id。action_target 在当前单目标模式下只检查格式，不计入四字段准确率。
+
+语料接入并提交后，可正常生成文本场景并调用：
+
+```bash
+python3 -B launch/launch_scene_build.py --experiment-id RUN_0001
+python3 -B launch/launch_llm_calling.py --batch output/RUN_0001 --mode call --model MODEL_ID --endpoint https://HOST/v1/chat/completions
+```
+
+凭据只从 `LLM_API_KEY` 环境变量读取（变量名可配置），不写入配置。模型和 endpoint 默认未设置。支持 temperature、concurrency、repeats；不自动重试，防止隐含重复调用。原始响应逐条先保存，再检查和评分。每次完整请求的输入 token 使用 API 返回的 prompt_tokens，记为 api_usage；接口未提供时记 unavailable，不以分段和或估算冒充实际值。语料 tokenizer 与 API 模型的 tokenizer 不混用。
+
+修改 `scoring.baseline/progress` 或固定安全背景时，应同步 `llm.system_prompt` 的基础假设文字；评分权重不进入模型输入。命令行覆盖的模型参数会回写本批 config.yaml。旧批版本不符时拒绝评分，需恢复其记录的 Git 版本；首版未记录评分版本的批次需重新生成。
+
+接口格式核对：[OpenAI Chat Completions API](https://developers.openai.com/api/reference/python/resources/chat/subresources/completions/methods/create)。这里只实现兼容 HTTP 接口，不绑定特定模型或服务商。

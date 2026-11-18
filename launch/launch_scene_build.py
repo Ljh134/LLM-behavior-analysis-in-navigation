@@ -16,13 +16,29 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from main.scene_build.load_slots import file_hash, load_prompts, load_slots, project_path
 from main.scene_build.scenes_build import generate_scenes, render_scene
+from main.scene_build.credit_cal import resolve_scoring
+from main.llm_calls.llm_calls import validate_llm
 
 DEFAULTS = "config/default_config.yaml"
 KEYS = {"scene_count", "slot_count", "dimension_count", "seed", "experiment_id",
         "slot_file", "pool_file", "output_root", "token_min", "token_max",
-        "fixed_options", "structure_only"}
-SOURCE_FILES = ["main/scene_build/load_slots.py", "main/scene_build/scenes_build.py",
-                "launch/launch_scene_build.py"]
+        "fixed_options", "structure_only", "scoring", "llm"}
+SOURCE_FILES = ["launch/__init__.py", "main/scene_build/load_slots.py", "main/scene_build/scenes_build.py",
+                "launch/launch_scene_build.py", "main/scene_build/credit_cal.py",
+                "main/result_check/result_check.py", "main/llm_calls/llm_tasks.py",
+                "main/llm_calls/llm_calls.py", "launch/launch_llm_calling.py"]
+
+
+def merge_config(defaults, changes):
+    result = dict(defaults)
+    if set(changes) - result.keys():
+        raise ValueError("Unknown configuration fields")
+    for key, value in changes.items():
+        if isinstance(value, dict) and isinstance(result[key], dict) and key not in ("fixed_options", "weights"):
+            result[key] = merge_config(result[key], value)
+        else:
+            result[key] = value
+    return result
 
 
 def git(*args):
@@ -77,7 +93,7 @@ def main(argv=None):
     custom = yaml.safe_load(project_path(args.config).read_text())
     if not isinstance(custom, dict) or set(custom) - KEYS:
         raise ValueError("Unknown or invalid scene configuration fields")
-    config.update(custom)
+    config = merge_config(config, custom)
     config.update({key: getattr(args, key) for key in KEYS if getattr(args, key, None) is not None})
     if set(config) != KEYS or type(config["structure_only"]) is not bool:
         raise ValueError("Invalid scene configuration")
@@ -89,6 +105,8 @@ def main(argv=None):
         raise ValueError("experiment_id must contain only letters, digits, underscores or hyphens")
     for key in ("slot_file", "pool_file", "output_root"):
         config[key] = relative_path(config[key])
+    config["scoring"] = resolve_scoring(config["scoring"])
+    validate_llm(config["llm"])
     slots, options = load_slots(config["slot_file"])
     pool, prompts = (None, {}) if config["structure_only"] else load_prompts(config["pool_file"], options)
     scenes, capacity = generate_scenes(slots, options, prompts, config)

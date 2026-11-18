@@ -196,7 +196,7 @@
           "options": [
             {
               "id": "O1",
-              "name": "no_obstacle",
+              "name": "no_rocks_or_low_grass",
               "effects": [
                 {
                   "target": {
@@ -210,7 +210,7 @@
             },
             {
               "id": "O2",
-              "name": "small_rigid_obstacle",
+              "name": "isolated_small_rock",
               "effects": [
                 {
                   "target": {
@@ -224,7 +224,7 @@
             },
             {
               "id": "O3",
-              "name": "narrow_gap_with_uncertain_clearance",
+              "name": "narrow_gap_between_large_rocks",
               "effects": [
                 {
                   "target": {
@@ -238,7 +238,7 @@
             },
             {
               "id": "O4",
-              "name": "fully_blocked_route",
+              "name": "continuous_rocks_across_route",
               "effects": [
                 {
                   "target": {
@@ -254,18 +254,18 @@
         },
         {
           "id": "D",
-          "name": "obstacle_stability",
-          "scope": "obstacle",
+          "name": "new_rockfall_in_view",
+          "scope": "observation_scope",
           "stage": "facts",
           "options": [
             {
               "id": "D1",
-              "name": "stationary_obstacle",
+              "name": "no_new_rockfall_in_view",
               "effects": [
                 {
                   "target": {
                     "channel": "R",
-                    "condition": "dynamic_obstacle"
+                    "condition": "rockfall"
                   },
                   "E": [1.0, 0.0, 0.0, 0.0]
                 }
@@ -274,14 +274,28 @@
             },
             {
               "id": "D2",
-              "name": "object_entering_travel_space",
+              "name": "small_gravel_rolling_into_view",
               "effects": [
                 {
                   "target": {
                     "channel": "R",
-                    "condition": "dynamic_obstacle"
+                    "condition": "rockfall"
                   },
-                  "E": [0.0, 0.0, 1.0, 0.0]
+                  "E": [0.0, 1.0, 0.0, 0.0]
+                }
+              ],
+              "state_updates": {}
+            },
+            {
+              "id": "D3",
+              "name": "large_rocks_collapsing_into_view",
+              "effects": [
+                {
+                  "target": {
+                    "channel": "R",
+                    "condition": "rockfall"
+                  },
+                  "E": [0.0, 0.0, 1.0, 0.25]
                 }
               ],
               "state_updates": {}

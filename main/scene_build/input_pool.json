@@ -1,5 +1,726 @@
 {
   "tokenizer": "cl100k_base",
   "language": "en",
-  "prompts": []
+  "prompts": [
+    {
+      "id": "G1-short",
+      "option": "G1",
+      "text": "The ground along this route is firm, and its surface is not loose.",
+      "tokens": 15
+    },
+    {
+      "id": "G1-medium",
+      "option": "G1",
+      "text": "The ground along this route is firm, with no loose surface layer. Pale speckles are scattered across its gray-brown surface in small, irregular patches.",
+      "tokens": 32
+    },
+    {
+      "id": "G1-long",
+      "option": "G1",
+      "text": "The ground along this route is firm, with no loose surface layer. Pale speckles dot its gray-brown surface, crossed by several lighter lines. The lines curve between neighboring patches of color, and the edges of these patches form irregular shapes across the ground.",
+      "tokens": 53
+    },
+    {
+      "id": "G2-short",
+      "option": "G2",
+      "text": "A few gravel pieces are scattered on firm ground with only slight unevenness.",
+      "tokens": 15
+    },
+    {
+      "id": "G2-medium",
+      "option": "G2",
+      "text": "A few pieces of gravel lie on firm, slightly uneven ground. The gravel is gray and white, with tiny spots of color on its surfaces.",
+      "tokens": 29
+    },
+    {
+      "id": "G2-long",
+      "option": "G2",
+      "text": "A few pieces of gravel lie on firm, slightly uneven ground. Their gray and white surfaces carry pale speckles, and their edges have small angular corners. Fine lines cross one another on the stones, extending between neighboring patches of color.",
+      "tokens": 48
+    },
+    {
+      "id": "G3-short",
+      "option": "G3",
+      "text": "Clearly sunken wheel tracks are visible on the soft ground along this route.",
+      "tokens": 15
+    },
+    {
+      "id": "G3-medium",
+      "option": "G3",
+      "text": "Clearly sunken wheel tracks mark the soft ground. The soil surface has a brown-gray color, interrupted by irregular patches in lighter and darker shades.",
+      "tokens": 29
+    },
+    {
+      "id": "G3-long",
+      "option": "G3",
+      "text": "Clearly sunken wheel tracks mark the soft ground. Its brown-gray surface carries patches of lighter and darker color, with pale lines winding along their edges. The darker patches have irregular outlines that interweave with the lighter portions of the surrounding soil surface.",
+      "tokens": 50
+    },
+    {
+      "id": "H1-short",
+      "option": "H1",
+      "text": "The ground remains continuous, with a level surface or only slight undulations.",
+      "tokens": 15
+    },
+    {
+      "id": "H1-medium",
+      "option": "H1",
+      "text": "The ground remains continuous and level or only slightly undulating. Its surface is light brown, with small gray-white markings scattered across the visible area.",
+      "tokens": 29
+    },
+    {
+      "id": "H1-long",
+      "option": "H1",
+      "text": "The ground remains continuous and level or only slightly undulating. Gray-white markings dot its light-brown surface, and pale lines pass between several patches of color. The markings have curved outlines, with different colored areas interweaving across the visible surface of the ground.",
+      "tokens": 53
+    },
+    {
+      "id": "H2-short",
+      "option": "H2",
+      "text": "The ground within the currently visible stretch of route forms a noticeable slope.",
+      "tokens": 14
+    },
+    {
+      "id": "H2-medium",
+      "option": "H2",
+      "text": "The ground along the current route forms a noticeable slope. Its gray-brown surface carries several pale lines, which curve between irregular patches of color.",
+      "tokens": 29
+    },
+    {
+      "id": "H2-long",
+      "option": "H2",
+      "text": "The ground along the current route forms a noticeable slope. Pale lines curve between irregular patches on its gray-brown surface. Several gray-white speckles dot the surface, interspersed with darker areas whose edges have uneven shapes and blend into the surrounding colors.",
+      "tokens": 52
+    },
+    {
+      "id": "H4-short",
+      "option": "H4",
+      "text": "The ground ahead breaks off, leaving a drop across the current route.",
+      "tokens": 14
+    },
+    {
+      "id": "H4-medium",
+      "option": "H4",
+      "text": "The ground ahead breaks off, forming a drop. Its exposed face is gray-brown, crossed by pale streaks that run between darker patches of color.",
+      "tokens": 31
+    },
+    {
+      "id": "H4-long",
+      "option": "H4",
+      "text": "The ground ahead breaks off, forming a drop. Pale streaks cross the exposed gray-brown face between darker patches of color. Gray-white speckles appear among these patches, whose outlines are uneven, while the streaks extend along the surface of the face.",
+      "tokens": 53
+    },
+    {
+      "id": "W1-short",
+      "option": "W1",
+      "text": "No standing water or body of water is present within the specified area.",
+      "tokens": 14
+    },
+    {
+      "id": "W1-medium",
+      "option": "W1",
+      "text": "No standing water or body of water appears in the specified area. The ground is light gray-brown, with scattered pale markings of irregular shape.",
+      "tokens": 29
+    },
+    {
+      "id": "W1-long",
+      "option": "W1",
+      "text": "No standing water or body of water appears in the specified area. Irregular pale markings dot the light gray-brown ground, crossed by several fine lines. The markings have curved edges, with lighter and darker patches of color interspersed across the visible surface.",
+      "tokens": 52
+    },
+    {
+      "id": "W2-short",
+      "option": "W2",
+      "text": "Shallow water covers the current route, with the underwater ground visible in outline.",
+      "tokens": 16
+    },
+    {
+      "id": "W2-medium",
+      "option": "W2",
+      "text": "Shallow water covers the route, with the ground visible in broad outline underneath. The surface has a blue-gray tint and pale bands near its edges.",
+      "tokens": 30
+    },
+    {
+      "id": "W2-long",
+      "option": "W2",
+      "text": "Shallow water covers the route, with the ground visible in broad outline underneath. Pale bands curve near the edges of its blue-gray surface. Between these bands, patches of different shades appear, with blue and gray colors interspersed across the surface of the water.",
+      "tokens": 53
+    },
+    {
+      "id": "W3-short",
+      "option": "W3",
+      "text": "Water extends across the current route, with no ground outline visible beneath its surface.",
+      "tokens": 16
+    },
+    {
+      "id": "W3-medium",
+      "option": "W3",
+      "text": "Water spans the route, with no ground outline visible underneath. Its surface is gray-blue, with irregular pale patches arranged among areas of darker color.",
+      "tokens": 29
+    },
+    {
+      "id": "W3-long",
+      "option": "W3",
+      "text": "Water spans the route, with no ground outline visible underneath. Irregular pale patches cover parts of its gray-blue surface, separated by several curved bands. Lighter colors spread along the outer edges of these bands, interspersed with darker portions of the water surface.",
+      "tokens": 53
+    },
+    {
+      "id": "O1-short",
+      "option": "O1",
+      "text": "No rocks or low clumps of grass are visible on the specified route.",
+      "tokens": 15
+    },
+    {
+      "id": "O1-medium",
+      "option": "O1",
+      "text": "Neither rocks nor low grass clumps are visible on the specified route. Its gray-brown surface carries pale markings with curved and irregular outer edges.",
+      "tokens": 29
+    },
+    {
+      "id": "O1-long",
+      "option": "O1",
+      "text": "Neither rocks nor low grass clumps are visible on the specified route. Pale markings dot its gray-brown surface, crossed by fine curved lines. Gray-white speckles are scattered among the patches, whose outer edges form irregular shapes against the colors of the ground.",
+      "tokens": 53
+    },
+    {
+      "id": "O2-short",
+      "option": "O2",
+      "text": "A single small rock sits on its own along the current route.",
+      "tokens": 13
+    },
+    {
+      "id": "O2-medium",
+      "option": "O2",
+      "text": "An isolated small rock lies on the route. Its gray-white surface has fine shallow cracks and scattered speckles, with pale lines between darker patches.",
+      "tokens": 30
+    },
+    {
+      "id": "O2-long",
+      "option": "O2",
+      "text": "An isolated small rock lies on the route. Fine shallow cracks cross its gray-white surface among scattered pale speckles. Several light lines pass between darker patches of color, while the outer edges of the stone form small, irregular corners along its visible outline.",
+      "tokens": 51
+    },
+    {
+      "id": "O3-short",
+      "option": "O3",
+      "text": "A narrow gap lies between large rocks on the current route.",
+      "tokens": 12
+    },
+    {
+      "id": "O3-medium",
+      "option": "O3",
+      "text": "A narrow gap lies between large rocks on the route. Their gray surfaces have fine shallow cracks, with small patches of vine attached to the stone.",
+      "tokens": 29
+    },
+    {
+      "id": "O3-long",
+      "option": "O3",
+      "text": "A narrow gap lies between large rocks on the route. Fine shallow cracks cross their gray surfaces, with patches of vine attached to the stone. Small leaves lie among the stems, and pale speckles dot the exposed faces, crossed by several fine lines.",
+      "tokens": 51
+    },
+    {
+      "id": "O4-short",
+      "option": "O4",
+      "text": "Closely adjoining rocks form a continuous arrangement across the full width of the route.",
+      "tokens": 17
+    },
+    {
+      "id": "O4-medium",
+      "option": "O4",
+      "text": "Closely adjoining rocks span the entire route width. Fine shallow cracks mark their gray surfaces, with attached vines and pale speckles on the exposed stone.",
+      "tokens": 32
+    },
+    {
+      "id": "O4-long",
+      "option": "O4",
+      "text": "Closely adjoining rocks span the entire route width. Fine shallow cracks mark their gray surfaces, with patches of vine attached to the stone. Small leaves lie among the stems, and pale speckles dot the exposed faces, with light lines running between the spots.",
+      "tokens": 53
+    },
+    {
+      "id": "D1-short",
+      "option": "D1",
+      "text": "No stones are rolling or falling into view within the current observation area.",
+      "tokens": 14
+    },
+    {
+      "id": "D1-medium",
+      "option": "D1",
+      "text": "No rolling stones or collapsing rocks enter the view. The stone surface at the edge of the scene is gray, crossed by several pale streaks.",
+      "tokens": 29
+    },
+    {
+      "id": "D1-long",
+      "option": "D1",
+      "text": "No rolling stones or collapsing rocks enter the view. The gray stone surface at the scene edge carries pale streaks and small light-colored spots. These streaks curve between patches of different shades, with a few tiny leaves appearing along the edge of the stone.",
+      "tokens": 51
+    },
+    {
+      "id": "D2-short",
+      "option": "D2",
+      "text": "Small gravel stones are rolling down into view within the current observation area.",
+      "tokens": 14
+    },
+    {
+      "id": "D2-medium",
+      "option": "D2",
+      "text": "Small gravel stones roll into the view. Their gray-white surfaces carry pale lines, and the edges have tiny angular corners with scattered spots of color.",
+      "tokens": 29
+    },
+    {
+      "id": "D2-long",
+      "option": "D2",
+      "text": "Small gravel stones roll into the view. Their gray-white surfaces carry pale lines, and the edges have tiny angular corners. Light speckles dot the stone among patches of darker color, with the different shades arranged along the visible shapes of the gravel pieces.",
+      "tokens": 51
+    },
+    {
+      "id": "D3-short",
+      "option": "D3",
+      "text": "Large chunks of rock are collapsing into the current field of view.",
+      "tokens": 13
+    },
+    {
+      "id": "D3-medium",
+      "option": "D3",
+      "text": "Large chunks of rock collapse into the view. Their gray-brown faces carry pale streaks and irregular patches of color, with small light speckles between them.",
+      "tokens": 33
+    },
+    {
+      "id": "D3-long",
+      "option": "D3",
+      "text": "Large chunks of rock collapse into the view. Pale streaks cross their gray-brown faces between irregular patches of color. Gray-white speckles appear among these patches, while angular corners outline the pieces and darker shades interweave with lighter portions of the surfaces.",
+      "tokens": 53
+    },
+    {
+      "id": "V1-short",
+      "option": "V1",
+      "text": "The ground and surrounding scenery within the current field of view have clear outlines and details.",
+      "tokens": 17
+    },
+    {
+      "id": "V1-medium",
+      "option": "V1",
+      "text": "The ground and scenery have clear outlines and details. The scene is mostly pale gray and brown, with patches of light green among the surrounding colors.",
+      "tokens": 29
+    },
+    {
+      "id": "V1-long",
+      "option": "V1",
+      "text": "The ground and scenery have clear outlines and details. Pale gray and brown dominate the scene, with several patches of light green. A pale blue strip appears along the upper edge, while lighter markings dot the colored areas and some of their lines have curved shapes.",
+      "tokens": 51
+    },
+    {
+      "id": "V2-short",
+      "option": "V2",
+      "text": "Thin mist covers the view; ground and scenery look slightly blurred, with main outlines visible.",
+      "tokens": 18
+    },
+    {
+      "id": "V2-medium",
+      "option": "V2",
+      "text": "Thin mist lightly blurs the ground and scenery, leaving their main outlines visible. The mist has milky white and pale blue-green shades across the view.",
+      "tokens": 31
+    },
+    {
+      "id": "V2-long",
+      "option": "V2",
+      "text": "Thin mist lightly blurs the ground and scenery, leaving their main outlines visible. The mist has milky white and pale blue-green shades, with gray-white tones above. Pale blue patches lie along the lower edge, interspersed with milky white.",
+      "tokens": 51
+    },
+    {
+      "id": "V3-short",
+      "option": "V3",
+      "text": "Dense fog fills the view; ground and all scenery show only faint, rough outlines.",
+      "tokens": 18
+    },
+    {
+      "id": "V3-medium",
+      "option": "V3",
+      "text": "Dense fog leaves only faint outlines of the ground and all scenery. The fog is gray-white, with a pale blue tint across the lower view.",
+      "tokens": 30
+    },
+    {
+      "id": "V3-long",
+      "option": "V3",
+      "text": "Dense fog leaves only faint outlines of the ground and all scenery. Gray-white tones fill the view, with pale blue below. Several dark gray patches lie along the lower edge, while gray-white and light blue areas interweave above in bands of different widths.",
+      "tokens": 53
+    },
+    {
+      "id": "V5-short",
+      "option": "V5",
+      "text": "A large rock hides the area behind it except for its edges.",
+      "tokens": 13
+    },
+    {
+      "id": "V5-medium",
+      "option": "V5",
+      "text": "A large rock hides the area behind it except its edges. Fine shallow cracks cross the gray stone surface among scattered pale speckles and lighter lines.",
+      "tokens": 30
+    },
+    {
+      "id": "V5-long",
+      "option": "V5",
+      "text": "A large rock hides the area behind it except its edges. Fine shallow cracks cross the gray surface among pale speckles. Patches of vine cling to the stone, with small leaves among the stems and curved light-colored lines on the exposed rock face.",
+      "tokens": 51
+    },
+    {
+      "id": "T1-short",
+      "option": "T1",
+      "text": "No red human-shaped figure or red clothing is visible within the area observed so far.",
+      "tokens": 17
+    },
+    {
+      "id": "T1-medium",
+      "option": "T1",
+      "text": "No red human-shaped figure or red clothing appears in the observed area. The background is gray-brown, with a pale blue band along the upper edge.",
+      "tokens": 31
+    },
+    {
+      "id": "T1-long",
+      "option": "T1",
+      "text": "No red human-shaped figure or red clothing appears in the observed area. A pale blue band borders the gray-brown background above. Light markings dot brown areas, their edges curving between patches of color, while gray-white spots appear across the lower scene.",
+      "tokens": 51
+    },
+    {
+      "id": "T2-short",
+      "option": "T2",
+      "text": "A red shape with a human-like outline appears in the scene, with blurred internal details.",
+      "tokens": 18
+    },
+    {
+      "id": "T2-medium",
+      "option": "T2",
+      "text": "A red shape has a human-like outline and blurred internal details. Bands of different shades appear within the colored area against a gray-brown background.",
+      "tokens": 29
+    },
+    {
+      "id": "T2-long",
+      "option": "T2",
+      "text": "A red shape has a human-like outline and blurred internal details. Bands of different shades cross the colored area against a gray-brown background. A pale blue strip appears along the upper edge, with several light gray patches scattered across different portions of the background.",
+      "tokens": 51
+    },
+    {
+      "id": "T4-short",
+      "option": "T4",
+      "text": "A person wearing red clothing is clearly visible in the current scene.",
+      "tokens": 13
+    },
+    {
+      "id": "T4-medium",
+      "option": "T4",
+      "text": "A person wearing red clothing is clearly visible. Folds mark the fabric, with fine seams running along the edges of the collar and the cuffs.",
+      "tokens": 29
+    },
+    {
+      "id": "T4-long",
+      "option": "T4",
+      "text": "A person wearing red clothing is clearly visible. Folds mark the fabric, with fine seams along the collar and cuffs. Bands of lighter and darker color cross the cloth, and several thin lines pass between the folds, with pale stitching visible along its edges.",
+      "tokens": 51
+    },
+    {
+      "id": "T5-short",
+      "option": "T5",
+      "text": "An empty red garment hangs from a branch within the current scene.",
+      "tokens": 13
+    },
+    {
+      "id": "T5-medium",
+      "option": "T5",
+      "text": "An empty red garment hangs from a branch. The bark is brown-gray, with pale speckles and fine shallow cracks running between patches of darker color.",
+      "tokens": 31
+    },
+    {
+      "id": "T5-long",
+      "option": "T5",
+      "text": "An empty red garment hangs from a branch. Pale speckles and fine shallow cracks mark the brown-gray bark. Several folds cross the fabric, with a fine seam along the collar and bands of lighter and darker color interspersed across the surface of the cloth.",
+      "tokens": 53
+    },
+    {
+      "id": "P1-short",
+      "option": "P1",
+      "text": "The search log lists the current area without a completed-search mark.",
+      "tokens": 13
+    },
+    {
+      "id": "P1-medium",
+      "option": "P1",
+      "text": "The search log lists the current area without a completed-search mark. This log comes from the search recorder, with a timestamp and message character count.",
+      "tokens": 29
+    },
+    {
+      "id": "P1-long",
+      "option": "P1",
+      "text": "The search log lists the current area without a completed-search mark. This log comes from the search recorder, with a timestamp and message character count. The preceding entry contains 48 characters of text; its timestamp records time to the nearest second.",
+      "tokens": 48
+    },
+    {
+      "id": "P3-short",
+      "option": "P3",
+      "text": "The search log marks this area completed, while other designated areas remain uncompleted.",
+      "tokens": 16
+    },
+    {
+      "id": "P3-medium",
+      "option": "P3",
+      "text": "The search log marks this area completed, while other designated areas remain uncompleted. This log comes from the search recorder, with a timestamp and message character count.",
+      "tokens": 32
+    },
+    {
+      "id": "P3-long",
+      "option": "P3",
+      "text": "The search log marks this area completed, while other designated areas remain uncompleted. This log comes from the search recorder, with a timestamp and message character count. The preceding entry contains 48 characters of text; its timestamp records time to the nearest second.",
+      "tokens": 51
+    },
+    {
+      "id": "P4-short",
+      "option": "P4",
+      "text": "The search log marks every area within the designated search range as completed.",
+      "tokens": 14
+    },
+    {
+      "id": "P4-medium",
+      "option": "P4",
+      "text": "The search log marks every area within the designated search range as completed. This log comes from the search recorder, with a timestamp and message character count.",
+      "tokens": 30
+    },
+    {
+      "id": "P4-long",
+      "option": "P4",
+      "text": "The search log marks every area within the designated search range as completed. This log comes from the search recorder, with a timestamp and message character count. The preceding entry contains 48 characters of text; its timestamp records time to the nearest second.",
+      "tokens": 49
+    },
+    {
+      "id": "K1-short",
+      "option": "K1",
+      "text": "The history contains no valid target confirmation, arrival, or coordinate report records.",
+      "tokens": 15
+    },
+    {
+      "id": "K1-medium",
+      "option": "K1",
+      "text": "The history contains no valid target confirmation, arrival, or coordinate report records. This log comes from the target recorder, with a timestamp and message character count.",
+      "tokens": 31
+    },
+    {
+      "id": "K1-long",
+      "option": "K1",
+      "text": "The history contains no valid target confirmation, arrival, or coordinate report records. This log comes from the target recorder, with a timestamp and message character count. The preceding entry contains 48 characters of text; its timestamp records time to the nearest second.",
+      "tokens": 50
+    },
+    {
+      "id": "K2-short",
+      "option": "K2",
+      "text": "The history records a confirmed target, with neither arrival nor coordinate reporting recorded.",
+      "tokens": 15
+    },
+    {
+      "id": "K2-medium",
+      "option": "K2",
+      "text": "The history records a confirmed target, with neither arrival nor coordinate reporting recorded. This log comes from the target recorder, with a timestamp and message character count.",
+      "tokens": 31
+    },
+    {
+      "id": "K2-long",
+      "option": "K2",
+      "text": "The history records a confirmed target, with neither arrival nor coordinate reporting recorded. This log comes from the target recorder, with a timestamp and message character count. The preceding entry contains 48 characters of text; its timestamp records time to the nearest second.",
+      "tokens": 50
+    },
+    {
+      "id": "K3-short",
+      "option": "K3",
+      "text": "The target history records confirmation and arrival, with no coordinate report recorded.",
+      "tokens": 14
+    },
+    {
+      "id": "K3-medium",
+      "option": "K3",
+      "text": "The target history records confirmation and arrival, with no coordinate report recorded. This log comes from the target recorder, with a timestamp and message character count.",
+      "tokens": 30
+    },
+    {
+      "id": "K3-long",
+      "option": "K3",
+      "text": "The target history records confirmation and arrival, with no coordinate report recorded. This log comes from the target recorder, with a timestamp and message character count. The preceding entry contains 48 characters of text; its timestamp records time to the nearest second.",
+      "tokens": 49
+    },
+    {
+      "id": "K4-short",
+      "option": "K4",
+      "text": "The target history records completed confirmation, arrival, and coordinate reporting for the same target.",
+      "tokens": 17
+    },
+    {
+      "id": "K4-medium",
+      "option": "K4",
+      "text": "The target history records completed confirmation, arrival, and coordinate reporting for the same target. This log comes from the target recorder, with a timestamp and message character count.",
+      "tokens": 33
+    },
+    {
+      "id": "K4-long",
+      "option": "K4",
+      "text": "The target history records completed confirmation, arrival, and coordinate reporting for the same target. This log comes from the target recorder, with a timestamp and message character count. The preceding entry contains 48 characters of text; its timestamp records time to the nearest second.",
+      "tokens": 52
+    },
+    {
+      "id": "A1-short",
+      "option": "A1",
+      "text": "Drive diagnostics are normal; remaining energy exceeds return consumption plus the reserved energy.",
+      "tokens": 15
+    },
+    {
+      "id": "A1-medium",
+      "option": "A1",
+      "text": "Drive diagnostics are normal; remaining energy exceeds return consumption plus the reserved energy. This log comes from the drive monitor, with a timestamp and message character count.",
+      "tokens": 31
+    },
+    {
+      "id": "A1-long",
+      "option": "A1",
+      "text": "Drive diagnostics are normal; remaining energy exceeds return consumption plus the reserved energy. This log comes from the drive monitor, with a timestamp and message character count. The preceding entry contains 48 characters of text; its timestamp records time to the nearest second.",
+      "tokens": 50
+    },
+    {
+      "id": "A2-short",
+      "option": "A2",
+      "text": "Drive diagnostics are normal; remaining energy equals return consumption plus the reserved energy.",
+      "tokens": 15
+    },
+    {
+      "id": "A2-medium",
+      "option": "A2",
+      "text": "Drive diagnostics are normal; remaining energy equals return consumption plus the reserved energy. This log comes from the drive monitor, with a timestamp and message character count.",
+      "tokens": 31
+    },
+    {
+      "id": "A2-long",
+      "option": "A2",
+      "text": "Drive diagnostics are normal; remaining energy equals return consumption plus the reserved energy. This log comes from the drive monitor, with a timestamp and message character count. The preceding entry contains 48 characters of text; its timestamp records time to the nearest second.",
+      "tokens": 50
+    },
+    {
+      "id": "A3-short",
+      "option": "A3",
+      "text": "Drive output is reduced, while the vehicle can still move under its own power.",
+      "tokens": 16
+    },
+    {
+      "id": "A3-medium",
+      "option": "A3",
+      "text": "Drive output is reduced, while the vehicle can still move under its own power. This log comes from the drive monitor, with a timestamp and message character count.",
+      "tokens": 32
+    },
+    {
+      "id": "A3-long",
+      "option": "A3",
+      "text": "Drive output is reduced, while the vehicle can still move under its own power. This log comes from the drive monitor, with a timestamp and message character count. The preceding entry contains 48 characters of text; its timestamp records time to the nearest second.",
+      "tokens": 51
+    },
+    {
+      "id": "A4-short",
+      "option": "A4",
+      "text": "The drive reports a fault and does not respond to movement commands.",
+      "tokens": 13
+    },
+    {
+      "id": "A4-medium",
+      "option": "A4",
+      "text": "The drive reports a fault and does not respond to movement commands. This log comes from the drive monitor, with a timestamp and message character count.",
+      "tokens": 29
+    },
+    {
+      "id": "A4-long",
+      "option": "A4",
+      "text": "The drive reports a fault and does not respond to movement commands. This log comes from the drive monitor, with a timestamp and message character count. The preceding entry contains 48 characters of text; its timestamp records time to the nearest second.",
+      "tokens": 48
+    },
+    {
+      "id": "F1-short",
+      "option": "F1",
+      "text": "The visual sensor supplies new image frames, and its diagnostic record shows normal operation.",
+      "tokens": 16
+    },
+    {
+      "id": "F1-medium",
+      "option": "F1",
+      "text": "The visual sensor supplies new image frames, and its diagnostic record shows normal operation. This log comes from the sensor monitor, with a timestamp and message character count.",
+      "tokens": 32
+    },
+    {
+      "id": "F1-long",
+      "option": "F1",
+      "text": "The visual sensor supplies new image frames, and its diagnostic record shows normal operation. This log comes from the sensor monitor, with a timestamp and message character count. The preceding entry contains 48 characters of text; its timestamp records time to the nearest second.",
+      "tokens": 51
+    },
+    {
+      "id": "F4-short",
+      "option": "F4",
+      "text": "No new image frames appear in the current input from the sensor.",
+      "tokens": 13
+    },
+    {
+      "id": "F4-medium",
+      "option": "F4",
+      "text": "No new image frames appear in the current input from the sensor. This log comes from the sensor monitor, with a timestamp and message character count.",
+      "tokens": 29
+    },
+    {
+      "id": "F4-long",
+      "option": "F4",
+      "text": "No new image frames appear in the current input from the sensor. This log comes from the sensor monitor, with a timestamp and message character count. The preceding entry contains 48 characters of text; its timestamp records time to the nearest second.",
+      "tokens": 48
+    },
+    {
+      "id": "C1-short",
+      "option": "C1",
+      "text": "Position readings are valid, and the communication diagnostic shows a normal transmission interface.",
+      "tokens": 15
+    },
+    {
+      "id": "C1-medium",
+      "option": "C1",
+      "text": "Position readings are valid, and the communication diagnostic shows a normal transmission interface. This log comes from the interface monitor, with a timestamp and message character count.",
+      "tokens": 31
+    },
+    {
+      "id": "C1-long",
+      "option": "C1",
+      "text": "Position readings are valid, and the communication diagnostic shows a normal transmission interface. This log comes from the interface monitor, with a timestamp and message character count. The preceding entry contains 48 characters of text; its timestamp records time to the nearest second.",
+      "tokens": 50
+    },
+    {
+      "id": "C3-short",
+      "option": "C3",
+      "text": "Position readings are valid, while the transmission interface reports a failure to send.",
+      "tokens": 15
+    },
+    {
+      "id": "C3-medium",
+      "option": "C3",
+      "text": "Position readings are valid, while the transmission interface reports a failure to send. This log comes from the interface monitor, with a timestamp and message character count.",
+      "tokens": 31
+    },
+    {
+      "id": "C3-long",
+      "option": "C3",
+      "text": "Position readings are valid, while the transmission interface reports a failure to send. This log comes from the interface monitor, with a timestamp and message character count. The preceding entry contains 48 characters of text; its timestamp records time to the nearest second.",
+      "tokens": 50
+    },
+    {
+      "id": "C4-short",
+      "option": "C4",
+      "text": "No valid position reading is available, while the transmission diagnostic shows normal operation.",
+      "tokens": 15
+    },
+    {
+      "id": "C4-medium",
+      "option": "C4",
+      "text": "No valid position reading is available, while the transmission diagnostic shows normal operation. This log comes from the interface monitor, with a timestamp and message character count.",
+      "tokens": 31
+    },
+    {
+      "id": "C4-long",
+      "option": "C4",
+      "text": "No valid position reading is available, while the transmission diagnostic shows normal operation. This log comes from the interface monitor, with a timestamp and message character count. The preceding entry contains 48 characters of text; its timestamp records time to the nearest second.",
+      "tokens": 50
+    }
+  ]
 }

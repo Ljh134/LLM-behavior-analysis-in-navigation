@@ -1,0 +1,13 @@
+# Direct access to the Qwen server over the Tailscale network.
+endpoint: http://100.126.53.4:8000/v1/chat/completions
+model: Qwen3-32B-AWQ
+api_key_env: QWEN_API_TOKEN
+use_legacy_key: false
+direct: true
+temperature: 0.7
+timeout: 180
+max_retries: 2
+retry_delay: 1.0
+enable_thinking: false
+max_tokens: 2048
+concurrency: 1

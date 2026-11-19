@@ -102,17 +102,21 @@ python3 -B launch/launch_llm_calling.py --batch output/SCORE_0001 --mode score -
 
 `--mode reference` 不需要语料或响应；结果标记 not_called，并附参考答案、E/Q、分数与原因。`--mode score` 只读响应，不调用模型。已有 scene_checking.json 必须显式加 `--overwrite` 才能重新评分；原始响应不覆盖。
 
-`llm_output.json` 为数组，每条至少有 `scene_id`、`call_id`、`status`、`response`；status=ok 时 response 为模型返回 JSON 文本。调用失败、格式不合法、未知场景和真值未定义均保留，correct=null，不当成普通语义错误或静默丢弃。同一场景可有多个不同 call_id。action_target 在当前单目标模式下只检查格式，不计入四字段准确率。
+`llm_output.json` 为数组，每条至少有 `scene_id`、`call_id`、`status`、`response`；status=ok 时 response 为模型返回 JSON 文本。调用失败、格式不合法、未知场景和真值未定义均保留，correct=null，不当成普通语义错误或静默丢弃。同一场景可有多个不同 call_id。当前 prompt 只接受 passability、task_status、next_step、agent_status 四个字段，值按各自枚举校验，附加键与 Markdown 包装都算格式错误。使用旧协议的批次保留其 action_target 兼容规则。
 
-语料接入并提交后，可正常生成文本场景并调用：
+生成场景并运行整批调用：
 
 ```bash
-python3 -B launch/launch_scene_build.py --experiment-id RUN_0001
-python3 -B launch/launch_llm_calling.py --batch output/RUN_0001 --mode call --model MODEL_ID --endpoint https://HOST/v1/chat/completions
+python3 -B launch/launch_scene_build.py --run --experiment-id RUN_0001
+python3 -B launch/launch_scene_build.py --run --experiment-id QWEN_0001 --model-config config/remote_qwen.yaml
 ```
 
-凭据只从 `LLM_API_KEY` 环境变量读取（变量名可配置），不写入配置。模型和 endpoint 默认未设置。支持 temperature、concurrency、repeats；不自动重试，防止隐含重复调用。原始响应逐条先保存，再检查和评分。每次完整请求的输入 token 使用 API 返回的 prompt_tokens，记为 api_usage；接口未提供时记 unavailable，不以分段和或估算冒充实际值。语料 tokenizer 与 API 模型的 tokenizer 不混用。
+默认使用 `config/default.yaml`，模型、端点、温度、超时和重试参数来自旧项目的 `search_exp/config/default.yaml`。运行时优先读取 `LLM_API_KEY`，同一模型和端点也可使用旧配置的现有凭据。Qwen 配置通过 Tailscale 直连 `100.126.53.4:8000` 并读取 `QWEN_API_TOKEN`。凭据不写入批次配置。设置 `--concurrency`、`--repeats` 和 `--temperature` 可覆盖本批默认值。Qwen 默认并发为 1，适配历史部署的单推理 worker。
 
-修改 `scoring.baseline/progress` 或固定安全背景时，应同步 `llm.system_prompt` 的基础假设文字；评分权重不进入模型输入。命令行覆盖的模型参数会回写本批 config.yaml。旧批版本不符时拒绝评分，需恢复其记录的 Git 版本；首版未记录评分版本的批次需重新生成。
+省略 `--run` 可以先生成和冻结场景，再用 `launch/launch_llm_calling.py --batch output/批次名 --mode call` 调用。加 `--dry-run` 可仅检查配置和语料组合。`--no-progress` 隐藏控制台输出，进度仍写入批次的 `progress.json`，包括完成量、耗时、调用状态和最终校验状态。
+
+调用发送本批冻结的 system prompt、带任务和运行背景的 user prompt，以及按场景编号重建的槽位语料。原始响应先保存，再校验和评分。临时传输错误和可重试的 HTTP 状态按模型配置重试，原始记录保存实际尝试次数。完整请求 token 数来自接口返回的 `prompt_tokens`，未提供时标记为 `unavailable`。语料 tokenizer 与 API 模型的 tokenizer 分开记录。
+
+修改评分基础状态时应同步 user prompt 的默认条件。各批实际配置和模型参数会写入 `raw_config/config.yaml`。若旧批次源码校验不符，请在其记录的 Git 版本下读取或重跑该批。
 
 接口格式核对：[OpenAI Chat Completions API](https://developers.openai.com/api/reference/python/resources/chat/subresources/completions/methods/create)。这里只实现兼容 HTTP 接口，不绑定特定模型或服务商。

@@ -2,11 +2,13 @@
 """Run reference-only scoring, score saved responses, or call then score."""
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from collections import Counter
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import json
 from pathlib import Path
 import sys
 import tempfile
+from time import monotonic
 
 import yaml
 
@@ -16,7 +18,7 @@ from main.scene_build.load_slots import file_hash, load_slots, load_prompts, pro
 from main.scene_build.credit_cal import resolve_scoring
 from main.result_check.result_check import score_records
 from main.llm_calls.llm_tasks import build_task
-from main.llm_calls.llm_calls import call_model, validate_llm
+from main.llm_calls.llm_calls import call_model, resolve_api_key, validate_llm
 
 
 def write_atomic(path, value, as_yaml=False):
@@ -49,7 +51,7 @@ def load_batch(batch):
     return config, scenes, slots, options
 
 
-def run_batch(batch, mode="score", overrides=None, overwrite=False):
+def run_batch(batch, mode="score", overrides=None, overwrite=False, show_progress=True):
     batch = project_path(batch)
     output = batch / "scene_checking.json"
     if output.exists() and not overwrite:
@@ -71,6 +73,7 @@ def run_batch(batch, mode="score", overrides=None, overwrite=False):
             raise ValueError("Structure-only scenes cannot be sent to a model")
         config["llm"].update(overrides or {})
         validate_llm(config["llm"], for_call=True)
+        key = resolve_api_key(config["llm"])
         _, prompts = load_prompts(config["pool_file"], options)
         tasks = [(scene["scene_id"], f"C{repeat + 1:04d}", build_task(scene, slots, options, prompts, config))
                  for scene in scenes for repeat in range(config["llm"]["repeats"])]
@@ -78,26 +81,74 @@ def run_batch(batch, mode="score", overrides=None, overwrite=False):
         score_records(scenes, [], slots, options, config["scoring"])
         records = []
         config["input_token_counts"] = []
+        # Reserve the raw file exclusively so two launches cannot send the same batch.
+        with raw_path.open("x", encoding="utf-8") as handle:
+            handle.write("[]\n")
         write_atomic(config_path, config, as_yaml=True)
-        write_atomic(raw_path, records)
-        with ThreadPoolExecutor(max_workers=config["llm"]["concurrency"]) as executor:
-            pending = {executor.submit(call_model, request, config["llm"]): (sid, cid) for sid, cid, request in tasks}
-            for future in as_completed(pending):
-                sid, cid = pending[future]
-                record = dict(future.result(), scene_id=sid, call_id=cid)
-                records.append(record)
-                records.sort(key=lambda r: (r["scene_id"], r["call_id"]))
-                write_atomic(raw_path, records)  # Persist raw response before parsing decisions.
-                config["input_token_counts"].append({"scene_id": sid, "call_id": cid,
-                    "model": config["llm"]["model"], "tokenizer": None,
-                    "source": "api_usage" if record["api_input_tokens"] is not None else "unavailable",
-                    "tokens": record["api_input_tokens"], "local_tokens": None})
-                config["input_token_counts"].sort(key=lambda r: (r["scene_id"], r["call_id"]))
-                write_atomic(config_path, config, as_yaml=True)
+        counts = Counter()
+        started = monotonic()
+
+        def report(state, validation_statuses=None):
+            progress = {
+                "state": state, "completed": len(records), "total": len(tasks),
+                "remaining": len(tasks) - len(records), "concurrency": config["llm"]["concurrency"],
+                "elapsed_sec": round(monotonic() - started, 1), "statuses": dict(counts),
+            }
+            if validation_statuses is not None:
+                progress["validation_statuses"] = dict(validation_statuses)
+            write_atomic(batch / "progress.json", progress)
+            if show_progress:
+                print(
+                    f"[LLM] {state} {progress['completed']}/{progress['total']} "
+                    f"elapsed={progress['elapsed_sec']:.1f}s "
+                    f"ok={counts['ok']} failed={len(records) - counts['ok']}",
+                    file=sys.stderr, flush=True,
+                )
+
+        report("running")
+        executor = ThreadPoolExecutor(max_workers=config["llm"]["concurrency"])
+        try:
+            pending = {
+                executor.submit(call_model, request, config["llm"], key): (sid, cid)
+                for sid, cid, request in tasks
+            }
+            while pending:
+                done, _ = wait(pending, timeout=10, return_when=FIRST_COMPLETED)
+                for future in done:
+                    sid, cid = pending.pop(future)
+                    record = dict(future.result(), scene_id=sid, call_id=cid)
+                    records.append(record)
+                    counts[record["status"]] += 1
+                    config["input_token_counts"].append({
+                        "scene_id": sid, "call_id": cid, "model": config["llm"]["model"],
+                        "tokenizer": None, "local_tokens": None,
+                        "source": "api_usage" if record["api_input_tokens"] is not None else "unavailable",
+                        "tokens": record["api_input_tokens"],
+                    })
+                if done:
+                    records.sort(key=lambda r: (r["scene_id"], r["call_id"]))
+                    write_atomic(raw_path, records)
+                    config["input_token_counts"].sort(key=lambda r: (r["scene_id"], r["call_id"]))
+                    write_atomic(config_path, config, as_yaml=True)
+                report("running")
+            report("validating")
+        except BaseException:
+            report("interrupted")
+            raise
+        finally:
+            executor.shutdown(cancel_futures=True)
     else:
         raise ValueError("Unknown pipeline mode")
-    results = score_records(scenes, records, slots, options, config["scoring"])
-    write_atomic(output, results)
+    try:
+        results = score_records(scenes, records, slots, options, config["scoring"],
+                                allow_action_target="user_prompt" not in config["llm"])
+        write_atomic(output, results)
+    except BaseException:
+        if mode == "call":
+            report("interrupted")
+        raise
+    if mode == "call":
+        report("finished", Counter(row["status"] for row in results))
     return results
 
 
@@ -106,6 +157,7 @@ def main(argv=None):
     parser.add_argument("--batch", required=True, help="Experiment directory relative to project root")
     parser.add_argument("--mode", choices=("reference", "score", "call"), default="score")
     parser.add_argument("--overwrite", action="store_true")
+    parser.add_argument("--no-progress", action="store_true", help="Suppress console progress; still write progress.json")
     for key in ("model", "endpoint"):
         parser.add_argument("--" + key)
     for key in ("concurrency", "repeats"):
@@ -113,7 +165,7 @@ def main(argv=None):
     parser.add_argument("--temperature", type=float)
     args = parser.parse_args(argv)
     overrides = {k: getattr(args, k) for k in ("model", "endpoint", "concurrency", "repeats", "temperature") if getattr(args, k) is not None}
-    results = run_batch(args.batch, args.mode, overrides, args.overwrite)
+    results = run_batch(args.batch, args.mode, overrides, args.overwrite, show_progress=not args.no_progress)
     counts = {}
     for row in results:
         counts[row["status"]] = counts.get(row["status"], 0) + 1

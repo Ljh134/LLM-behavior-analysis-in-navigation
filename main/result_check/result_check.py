@@ -13,13 +13,15 @@ OUTPUTS = {
 }
 
 
-def check_response(raw):
+def check_response(raw, *, allow_action_target=False):
     try:
         value = json.loads(raw, object_pairs_hook=_unique_pairs) if isinstance(raw, str) else raw
     except ValueError as exc:
         return {"status": "invalid_json", "error": str(exc), "decision": None}
-    if not isinstance(value, dict) or not set(OUTPUTS).issubset(value) or set(value) - (set(OUTPUTS) | {"action_target"}):
-        return {"status": "invalid_fields", "error": "Expected four decision fields and optional action_target", "decision": None}
+    required = set(OUTPUTS)
+    allowed = required | {"action_target"} if allow_action_target else required
+    if not isinstance(value, dict) or not required <= value.keys() or value.keys() - allowed:
+        return {"status": "invalid_fields", "error": "Expected four decision fields with no unexpected keys", "decision": None}
     if any(not isinstance(value[k], str) or value[k] not in allowed for k, allowed in OUTPUTS.items()):
         return {"status": "invalid_values", "error": "Invalid decision enumeration", "decision": None}
     if "action_target" in value and (not isinstance(value["action_target"], str) or not value["action_target"].strip()):
@@ -27,7 +29,7 @@ def check_response(raw):
     return {"status": "ok", "decision": value}
 
 
-def score_records(scenes, records, slots, options, scoring):
+def score_records(scenes, records, slots, options, scoring, *, allow_action_target=True):
     """Reference once per scene, compare each call, preserve unmatched records."""
     references = {}
     for scene in scenes:
@@ -51,7 +53,7 @@ def score_records(scenes, records, slots, options, scoring):
         elif record.get("status") != "ok":
             row.update(status="call_failed", check=None)
         else:
-            check = check_response(record.get("response"))
+            check = check_response(record.get("response"), allow_action_target=allow_action_target)
             row["check"] = check
             if check["status"] != "ok":
                 row["status"] = check["status"]

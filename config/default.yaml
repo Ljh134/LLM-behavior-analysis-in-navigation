@@ -1,0 +1,10 @@
+# Model settings from search_exp/config/default.yaml (models.llm).
+endpoint: http://38.92.24.59:3887/v1/chat/completions
+model: gpt-4.1
+api_key_env: LLM_API_KEY
+use_legacy_key: true
+temperature: 0.7
+timeout: 180
+max_retries: 2
+retry_delay: 1.0
+concurrency: 10

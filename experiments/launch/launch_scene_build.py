@@ -23,7 +23,7 @@ DEFAULTS = "config/default_config.yaml"
 DEFAULT_MODEL = "config/default.yaml"
 KEYS = {"scene_count", "slot_count", "dimension_count", "seed", "experiment_id",
         "slot_file", "pool_file", "output_root", "token_min", "token_max",
-        "fixed_options", "structure_only", "scoring", "llm"}
+        "fixed_options", "structure_only", "scoring", "llm", "analysis"}
 SOURCE_FILES = ["config/default_config.yaml", "launch/__init__.py", "main/scene_build/load_slots.py", "main/scene_build/scenes_build.py",
                 "launch/launch_scene_build.py", "main/scene_build/credit_cal.py",
                 "main/result_check/result_check.py", "main/llm_calls/llm_tasks.py",
@@ -61,7 +61,7 @@ def versions(config, require_committed=True):
         hashes[name] = file_hash(path)
         if require_committed:
             try:
-                saved = git("show", f"{commit}:{name}")
+                saved = git("show", f"{commit}:./{name}")
             except subprocess.CalledProcessError as exc:
                 raise ValueError(f"Commit source/data before generation: {name}") from exc
             if saved != path.read_bytes():

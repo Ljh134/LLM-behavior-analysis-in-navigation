@@ -3,7 +3,7 @@
 - 1、明确本实验目标，观点，设计，清楚我们应该做什么
 - 2、实验分为设计、实现、分析三大板块,三大板块代码，文件相对独立（这在我后续设计有所体现，不必单独设计）
 - 3、在本实验的全程，对于你们不了解的，不支持的，不确定的任何问题，在任何时候都应该提出来，但是不代表我们在全程都要一直不停的review，review保持一个合理水平。
-- 4、代码管理按照我现在这个版本来（有异议要提出），迭代前保存git分支并推送远程（git仓库已经建立并联通），不要随便在工作区内保存往期文件（各个版本实验结果除外），保持工作区的干净整洁。新实验的Git操作统一在`new_START/experiments/`独立仓库中执行；上级旧项目也有`.git`，且当前指向同一远程地址，不要混用两个仓库的提交和推送。
+- 4、代码管理按照我现在这个版本来（有异议要提出），迭代前保存git分支并推送远程（git仓库已经建立并联通），不要随便在工作区内保存往期文件（各个版本实验结果除外），保持工作区的干净整洁。新实验的 Git 根目录为 `new_START/`。程序路径仍以 `new_START/experiments/` 为根。上级旧项目也有 `.git`，不要混用两个仓库的提交和推送。
 - 5、关于记忆：claude 与GPT共享一个记忆目录，并且在那里交流，前面我已经让GPT进行了一次记忆重组，你们就按照新的来
 - 6、关于合作，实验三部分，每次只进行其中一个部分，在没有我的明确指令下，不要进行文件修改与任务切换
 
@@ -120,3 +120,18 @@ python3 -B launch/launch_scene_build.py --run --experiment-id QWEN_0001 --model-
 修改评分基础状态时应同步 user prompt 的默认条件。各批实际配置和模型参数会写入 `raw_config/config.yaml`。若旧批次源码校验不符，请在其记录的 Git 版本下读取或重跑该批。
 
 接口格式核对：[OpenAI Chat Completions API](https://developers.openai.com/api/reference/python/resources/chat/subresources/completions/methods/create)。这里只实现兼容 HTTP 接口，不绑定特定模型或服务商。
+
+## 分析已保存的批次
+
+在 experiments 根目录执行：
+
+```bash
+python3 -B launch/launch_result_analyzing.py --batch output/RUN_0001
+```
+
+用 `--token-bin-width` 调整完整输入 token 分箱宽度（默认 50），用 `--bootstrap-samples` 调整场景级重抽样次数（默认 1000，设为 0 可关闭区间）。`--seed` 默认 42，`--no-figures` 只写数据。默认值在 `config/default_config.yaml` 的 `analysis`，新批次保存该配置，命令行参数可覆盖。绘图依赖见 requirements.txt。
+
+- `processed_data.csv` 保存每条校验记录的参考值、模型值、字段匹配、错误字段数和完整请求 token 数。通过 `scene_id + call_id` 关联本批 token 记录。
+- `processed_data.yaml` 汇总调用状态、任一字段错误率、四项字段错误率和 0–4 个错误字段的分布。安全相关分歧单列参考不支持正常通行却预测 `can`，以及参考需要 `return` 却预测其他动作，两者各按符合参考条件的可评分调用计分。调用失败、格式错误和未定义参考等独立计数，语义错误率只用可评分调用作分母。
+- 另外报告场景等权错误率及场景级 bootstrap 95% 区间。同一 slot/选项与生效场景背景组成一组，不受文字版本、顺序或调用次数影响。少于两个可评分场景时不报区间。按维度数比较时分开报告不同槽位数，按 token 比较时再区分维度数、来源、模型和 tokenizer。分组提供描述性统计，槽位数不替代独立事实数。
+- 图保存在批次 `figure/`。F01 汇总状态和错误分布，F02 按输入维度数展示场景等权错误率，F03 按完整请求 token 分箱展示。F02/F03 只在相应分组有可评分数据时生成。偏好比较没有定义，保留 `perfernce_compair.py`。

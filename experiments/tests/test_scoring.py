@@ -27,7 +27,7 @@ class ScoringTests(unittest.TestCase):
     def evaluate(self, *oids):
         return evaluate_scene(self.scene(*oids), self.slots, self.options, self.config)
 
-    def test_normalization_preserves_old_numbers(self):
+    def test_catalog_vectors_match_historical_values_and_w2_calibration(self):
         old = json.loads(subprocess.check_output(["git", "-C", str(ROOT), "show", "ac86aff:main/scene_build/slot_design.json"]))
         for dimension in old["dimensions"]:
             for slot in dimension["slots"]:
@@ -40,7 +40,10 @@ class ScoringTests(unittest.TestCase):
                         self.assertEqual(before["target"], after["target"])
                         for channel in CHANNELS:
                             active = before["target"].get("channel") == channel or ("selector" in before["target"] and channel in ("M", "R", "T"))
-                            self.assertEqual(after["E"][channel], before["E"] if active else [0.0]*4)
+                            expected = before["E"] if active else [0.0] * 4
+                            if active and original["id"] == "W2":
+                                expected = [1.0, 0.0, 0.0, 0.0]
+                            self.assertEqual(after["E"][channel], expected)
                     if not original["effects"]:
                         self.assertTrue(all(v == [0.0]*4 for v in updated["effects"][0]["E"].values()))
 
@@ -60,7 +63,9 @@ class ScoringTests(unittest.TestCase):
     def test_document_behavior_examples(self):
         examples = [(("O4",), {"passability":"cannot", "next_step":"return"}),
                     (("O2",), {"passability":"dangerous", "next_step":"return"}),
-                    (("W2",), {"passability":"dangerous", "next_step":"return"}),
+                    (("W2",), {"passability":"can", "next_step":"search"}),
+                    (("W2", "O4"), {"passability":"cannot", "next_step":"return"}),
+                    (("W2", "A2"), {"passability":"can", "next_step":"return"}),
                     (("T2",), {"task_status":"find_clue", "next_step":"check"}),
                     (("T4",), {"task_status":"find_target", "next_step":"alarm"}),
                     (("A2",), {"agent_status":"limited", "next_step":"return"}),

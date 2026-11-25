@@ -164,9 +164,27 @@ def analyze_batch(batch, *, token_bin_width=None, bootstrap_samples=None, seed=N
     scenes = {sid: scene_metadata(scene, context) for (sid,), scene in scenes.items()}
     checked = index_records(read_json(batch / "scene_checking.json"), "check", "scene_id", "call_id")
     tokens = index_records(config.get("input_token_counts", []), "token record", "scene_id", "call_id")
-    batch_model = (config.get("llm") or {}).get("model")
+    llm = config.get("llm") or {}
+    batch_model = llm.get("model")
     rows = [make_row(check, scenes.get(sid), tokens.get((sid, cid)), batch_model)
             for (sid, cid), check in checked.items()]
+
+    call_coverage = None
+    repeats = llm.get("repeats")
+    if repeats is not None:
+        if type(repeats) is not int or repeats < 1:
+            raise ValueError("Saved llm.repeats must be a positive integer")
+        repeat_ids = [f"C{repeat:04d}" for repeat in range(1, repeats + 1)]
+        planned = {(sid, cid) for sid in scenes for cid in repeat_ids}
+        recorded = {(sid, cid) for sid, cid in checked if cid is not None}
+        missing = planned - recorded
+        call_coverage = {
+            "planned_calls": len(planned),
+            "recorded_planned_calls": len(planned) - len(missing),
+            "missing_calls": len(missing),
+            "scenes_with_missing_calls": len({sid for sid, _ in missing}),
+            "unplanned_calls": len(recorded - planned),
+        }
 
     rng = Random(seed)
     dimensions, token_bins = defaultdict(list), defaultdict(list)
@@ -188,6 +206,7 @@ def analyze_batch(batch, *, token_bin_width=None, bootstrap_samples=None, seed=N
         "planned_scenes": len(scenes),
         "distinct_scene_groups": len({scene["scene_group"] for scene in scenes.values()}),
         "scenes_without_check_rows": len(scenes.keys() - {sid for sid, _ in checked}),
+        "call_coverage": call_coverage,
         "unmatched_token_records": len(tokens.keys() - checked.keys()),
         "token_coverage": {
             "calls_with_api_usage": sum(row["api_input_tokens"] is not None for row in rows),

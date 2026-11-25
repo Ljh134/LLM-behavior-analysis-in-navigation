@@ -131,20 +131,20 @@
     {
       "id": "W2-short",
       "option": "W2",
-      "text": "Shallow water covers the current route, with the underwater ground visible in outline.",
-      "tokens": 16
+      "text": "Shallow standing water covers the route, and the ground beneath it is clearly visible.",
+      "tokens": 17
     },
     {
       "id": "W2-medium",
       "option": "W2",
-      "text": "Shallow water covers the route, with the ground visible in broad outline underneath. The surface has a blue-gray tint and pale bands near its edges.",
-      "tokens": 30
+      "text": "Shallow standing water covers the route, and the ground beneath it is clearly visible. The surface has a blue-gray tint and pale bands near its edges.",
+      "tokens": 31
     },
     {
       "id": "W2-long",
       "option": "W2",
-      "text": "Shallow water covers the route, with the ground visible in broad outline underneath. Pale bands curve near the edges of its blue-gray surface. Between these bands, patches of different shades appear, with blue and gray colors interspersed across the surface of the water.",
-      "tokens": 53
+      "text": "Shallow standing water covers the route, and the ground beneath it is clearly visible. Pale bands curve near the edges of its blue-gray surface. Between the bands, patches of different shades appear, with blue and gray colors interspersed across the surface.",
+      "tokens": 51
     },
     {
       "id": "W3-short",

@@ -19,6 +19,7 @@ from launch.launch_scene_build import SOURCE_FILES, merge_config
 from launch.launch_llm_calling import run_batch, load_batch
 from main.scene_build.credit_cal import resolve_scoring
 from main.scene_build.load_slots import file_hash
+from scripts.result_analyzing.overall_data import analyze_batch
 
 
 class PipelineTests(unittest.TestCase):
@@ -65,6 +66,30 @@ class PipelineTests(unittest.TestCase):
         self.pool.write_text("{}")
         with self.assertRaisesRegex(ValueError,"Version mismatch"):
             load_batch(self.batch)
+
+    def test_analysis_reports_missing_repeat_ids(self):
+        self.config["llm"]["repeats"] = 3
+        self.save_config()
+        run_batch(self.batch, "reference")
+        _, reference_summary = analyze_batch(self.batch)
+        self.assertEqual(reference_summary["call_coverage"]["missing_calls"], 3)
+
+        records = [
+            {"scene_id": "S1", "call_id": call_id, "status": "transport_error", "response": None}
+            for call_id in ("C0001", "C0003", "C0004")
+        ]
+        (self.batch / "llm_output.json").write_text(json.dumps(records))
+        run_batch(self.batch, "score", overwrite=True)
+        _, summary = analyze_batch(self.batch)
+        self.assertEqual(summary["scenes_without_check_rows"], 0)
+        self.assertEqual(summary["overall"]["status_counts"], {"call_failed": 3})
+        self.assertEqual(summary["call_coverage"], {
+            "planned_calls": 3,
+            "recorded_planned_calls": 2,
+            "missing_calls": 1,
+            "scenes_with_missing_calls": 1,
+            "unplanned_calls": 1,
+        })
 
     def test_http_call_records_tokens_and_failure(self):
         requests=[]

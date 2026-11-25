@@ -38,6 +38,7 @@ def main(argv=None):
         "rows": len(rows),
         "scored_calls": summary["overall"]["scored_calls"],
         "status_counts": summary["overall"]["status_counts"],
+        "call_coverage": summary["call_coverage"],
         "figures": figures,
     }, ensure_ascii=False))
 

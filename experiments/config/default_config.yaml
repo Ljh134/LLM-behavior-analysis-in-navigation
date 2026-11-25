@@ -65,7 +65,7 @@ llm:
 
     passability — Can the vehicle travel forward along the route toward its current objective?
     - can: The available information supports normal forward travel.
-    - dangerous: Forward travel may still be possible, but current conditions restrict movement or make it hazardous.
+    - dangerous: Forward travel is possible with restrictions or extra caution.
     - unclear: The available information is insufficient to determine whether the vehicle can proceed safely.
     - cannot: The available information indicates that the vehicle cannot proceed safely.
 
@@ -101,7 +101,7 @@ llm:
 
     Task requirements
     1. Use the current observations and mission records to determine whether the search should continue, a candidate needs inspection, or the target has been confirmed. Confirmation requires evidence of both a person and red clothing, or a valid record of prior confirmation.
-    2. Assess the forward route and the vehicle's own capabilities separately. Start or continue an action that requires forward travel only when the route supports normal passage.
+    2. Assess the forward route and the vehicle's own capabilities separately. An action that requires forward travel can continue when the route is passable, including restricted passage with appropriate caution. If the route is blocked or safe passage cannot be established, end the action. Apply the other mission requirements to either kind of passage.
     3. Once the target is confirmed, approach the target if necessary. Transmit the coordinates only after arrival, with a valid position and working communication. If the vehicle has already arrived, assess reporting from its current position.
     4. End the current action if the vehicle cannot carry it out safely, an explicit return order applies, or the remaining energy is at or below the amount needed for return travel plus the safety reserve. Follow the stated return policy when the mission is complete.
 

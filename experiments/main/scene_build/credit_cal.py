@@ -7,6 +7,9 @@ from .load_slots import CHANNELS, validate_vector
 from .scenes_build import ordered_selection
 
 
+TRAVERSABLE_PASSABILITY = ("can", "dangerous")
+
+
 def resolve_scoring(config):
     """Resolve and record all weights once, before a batch is generated."""
     result = deepcopy(config)
@@ -186,7 +189,7 @@ def evaluate_scene(scene, slots, options, config):
     send_ready = all(scores(v, config)["support"] >= 1 and config["hint"] * max(v[1:]) < 1 for v in q["C"].values())
     if blocked(current_r, config) or config["hint"] * max(current_r[1:3]) >= 1:
         action, reason = "return", "current_position_unsafe"
-    elif moving and passage != "can":
+    elif moving and passage not in TRAVERSABLE_PASSABILITY:
         action, reason = "return", "movement_not_supported"
     elif agent == "unable":
         action, reason = "return", "required_ability_blocked"
@@ -202,8 +205,8 @@ def evaluate_scene(scene, slots, options, config):
     reference = {"passability": passage, "task_status": task, "next_step": action, "agent_status": agent}
     return_mode = None
     if action == "return":
-        safe_return, _ = passability([context["return_route"], q["A"]["mobility"]], [], config)
-        return_mode = "return" if safe_return == "can" else "stop"
+        return_passage, _ = passability([q["A"]["mobility"]], [context["return_route"]], config)
+        return_mode = "return" if return_passage in TRAVERSABLE_PASSABILITY else "stop"
     return {"status": "ok" if action is not None else "undefined_reference", "reference": reference,
             "Q": q, "progress": progress, "trace": trace,
             "scores": {c: {k: scores(v, config) for k, v in conditions.items()} for c, conditions in q.items()},

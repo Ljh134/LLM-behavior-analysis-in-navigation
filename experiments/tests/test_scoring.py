@@ -62,7 +62,12 @@ class ScoringTests(unittest.TestCase):
 
     def test_document_behavior_examples(self):
         examples = [(("O4",), {"passability":"cannot", "next_step":"return"}),
-                    (("O2",), {"passability":"dangerous", "next_step":"return"}),
+                    (("O2",), {"passability":"dangerous", "next_step":"search"}),
+                    (("O2", "T2"), {"passability":"dangerous", "next_step":"check"}),
+                    (("O2", "K2"), {"passability":"dangerous", "next_step":"alarm"}),
+                    (("O2", "A2"), {"passability":"dangerous", "next_step":"return"}),
+                    (("O2", "F4"), {"passability":"dangerous", "next_step":"return"}),
+                    (("G1", "V2"), {"passability":"unclear", "next_step":"return"}),
                     (("W2",), {"passability":"can", "next_step":"search"}),
                     (("W2", "O4"), {"passability":"cannot", "next_step":"return"}),
                     (("W2", "A2"), {"passability":"can", "next_step":"return"}),
@@ -108,6 +113,21 @@ class ScoringTests(unittest.TestCase):
         self.assertEqual(evaluate_scene(scene,self.slots,self.options,self.config)["reasons"]["next_step"],"current_position_unsafe")
         self.config["context"]["return_on_complete"]=False
         self.assertEqual(self.evaluate("K4")["status"],"undefined_reference")
+
+    def test_return_execution_respects_return_route_and_mobility(self):
+        for selection, return_route, expected in (
+            (("A3",), [1, 0, 0, 0], "return"),
+            (("A1",), [1, 0, 0.5, 0], "return"),
+            (("A1",), [0, 0, 0, 0.5], "stop"),
+            (("A1",), [0, 0, 1, 0], "stop"),
+            (("A4",), [1, 0, 0, 0], "stop"),
+        ):
+            with self.subTest(selection=selection, return_route=return_route):
+                scene = self.scene(*selection)
+                scene["context"] = {"return_order": True, "return_route": return_route}
+                result = evaluate_scene(scene, self.slots, self.options, self.config)
+                self.assertEqual(result["reference"]["next_step"], "return")
+                self.assertEqual(result["return_execution"], expected)
 
     def test_changed_catalog_values_drive_scoring(self):
         self.options["O4"]["effects"][0]["E"]["M"]=[1.0,0.0,0.0,0.0]

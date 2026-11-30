@@ -4,6 +4,7 @@ import http.client
 import json
 import math
 import os
+from string import Formatter
 import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
@@ -18,6 +19,8 @@ LLM_KEYS = {"endpoint", "model", "api_key_env", "temperature", "timeout", "concu
 MODEL_KEYS = {"endpoint", "model", "api_key_env", "use_legacy_key", "temperature", "timeout",
               "max_retries", "retry_delay", "enable_thinking", "max_tokens", "concurrency", "repeats", "direct"}
 LLM_OPTIONAL = MODEL_KEYS | {"user_prompt"}
+BASE_PROMPT_FIELDS = {"scene_text", "operational_context"}
+GRAPH_PROMPT_FIELDS = {"mission_brief", "vehicle_profile", "instrument_description"}
 LEGACY_DEFAULT = ROOT.parents[1] / "search_exp/config/default.yaml"
 
 
@@ -58,9 +61,13 @@ def validate_llm(config, for_call=False):
         raise ValueError("system_prompt must not be empty")
     if "user_prompt" in config:
         template = config["user_prompt"]
-        if not isinstance(template, str) or any(template.count("{" + k + "}") != 1 for k in ("scene_text", "operational_context")):
-            raise ValueError("user_prompt must contain both template fields exactly once")
-        template.format(scene_text="", operational_context="")
+        if not isinstance(template, str):
+            raise ValueError("user_prompt must be a template string")
+        fields = [key for _, key, _, _ in Formatter().parse(template) if key is not None]
+        if (len(fields) != len(set(fields)) or set(fields) not in
+                (BASE_PROMPT_FIELDS, BASE_PROMPT_FIELDS | GRAPH_PROMPT_FIELDS)):
+            raise ValueError("user_prompt must contain each required template field exactly once")
+        template.format(**dict.fromkeys(fields, ""))
     for key in ("enable_thinking", "use_legacy_key", "direct"):
         if key in config and type(config[key]) is not bool:
             raise ValueError(f"{key} must be boolean")

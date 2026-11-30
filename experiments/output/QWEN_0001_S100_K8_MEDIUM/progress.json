@@ -1,0 +1,14 @@
+{
+  "state": "finished",
+  "completed": 100,
+  "total": 100,
+  "remaining": 0,
+  "concurrency": 1,
+  "elapsed_sec": 657.8,
+  "statuses": {
+    "ok": 100
+  },
+  "validation_statuses": {
+    "scored": 100
+  }
+}

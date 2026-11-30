@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>场景描述与评分通道</title>
+  <style>
+    body {
+      margin: 0;
+      color: #233746;
+      background: #fff;
+      font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main { max-width: 1500px; margin: 28px auto; padding: 0 20px; }
+    h1 { margin: 0 0 14px; font-size: clamp(22px, 3vw, 30px); }
+    svg { display: block; width: 100%; height: auto; }
+    .agent { fill: #edf6f3; stroke: #c5ded7; }
+    .env { fill: #edf4fa; stroke: #c8dbe9; }
+    .mission { fill: #f3f0f8; stroke: #d9d0e9; }
+    .outputs { fill: #faf5e9; stroke: #e8d9b2; }
+    .heading { font-size: 21px; font-weight: 700; }
+    .name { fill: #203747; font-size: 16px; font-weight: 700; }
+    .detail { fill: #486170; font-size: 12.5px; }
+    .box { fill: #fff; stroke: #c2ced7; }
+    .output-box { fill: #fffdfa; stroke: #d7c397; }
+    .key { fill: #654f29; font: 13px ui-monospace, Consolas, monospace; }
+    .edges { fill: none; stroke: #608092; stroke-width: 1.5; stroke-linejoin: round; }
+    .edges path { marker-end: url(#arrow); }
+    .edges .secondary { stroke: #8b9da9; }
+    .edges .visibility { stroke: #617bb0; }
+    .edges .conditional { stroke: #7c6a9d; stroke-dasharray: 5 4; }
+    .edge-label { fill: #63517e; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <main>
+    <svg viewBox="0 0 1500 735" role="img" aria-labelledby="title description">
+      <title id="title">现有场景参数与五个参考输出之间的主要依赖</title>
+      <desc id="description">从左到右是 Agent 能力、环境信息、任务要求和输出字段。涉水和越障能力分别与水深和障碍高度匹配。评分通道 M、R、T、A、C 分别表示行进条件、安全风险、目标证据、智能体状态、定位与通信。V 修正适用的观测，P 和 K 提供任务进度。目标状态、上报条件等共同决定下一步动作。</desc>
+      <defs>
+        <marker id="arrow" viewBox="0 0 8 8" refX="7.4" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+          <path d="M0 0 L8 4 L0 8 Z" fill="#608092"/>
+        </marker>
+      </defs>
+
+      <g class="panels">
+        <rect class="agent" x="1" y="1" width="221" height="733" rx="11"/>
+        <rect class="env" x="239" y="1" width="550" height="733" rx="11"/>
+        <rect class="mission" x="808" y="1" width="447" height="733" rx="11"/>
+        <rect class="outputs" x="1273" y="1" width="226" height="733" rx="11"/>
+      </g>
+      <g class="heading">
+        <text x="20" y="38" fill="#205d50">Agent 能力</text>
+        <text x="257" y="38" fill="#2b5879">环境信息</text>
+        <text x="825" y="38" fill="#53426e">任务要求</text>
+        <text x="1291" y="38" fill="#694f20">五个输出字段</text>
+      </g>
+
+      <g class="edges">
+        <!-- 涉水与越障只匹配对应行进条件。风险与驱动状态另行汇入。 -->
+        <path data-from="mobility-profile" data-to="movement" d="M200 117 H402"/>
+        <path data-from="movement" data-to="route" d="M624 101 H657"/>
+        <path data-from="risk" data-to="route" d="M624 192 H643 V116 H657"/>
+        <path data-from="agent-state" data-to="route" class="secondary" d="M200 425 H230 V261 H634 V132 H657"/>
+        <path data-from="route" data-to="passability" d="M769 95 H1291"/>
+        <path data-from="route" data-to="action" class="conditional" d="M769 125 H1128 V605 H1144"/>
+
+        <!-- V 与来源和范围共同决定哪些证据需要修正。 -->
+        <path data-from="devices" data-to="visibility" class="visibility" d="M200 239 H257"/>
+        <path data-from="visibility" data-to="movement" class="visibility" d="M373 200 H382 V132 H402"/>
+        <path data-from="visibility" data-to="risk" class="visibility" d="M373 216 H402"/>
+        <path data-from="visibility" data-to="target-evidence" class="visibility" d="M373 232 H389 V291 H402"/>
+        <path data-from="devices" data-to="report" class="secondary" d="M200 261 H242 V371 H978 V411 H985"/>
+
+        <!-- 当前目标证据和历史记录共同影响任务状态，状态再进入动作。 -->
+        <path data-from="target-evidence" data-to="task-state" d="M624 310 H646 V358 H973 V334 H985"/>
+        <path data-from="brief" data-to="task-state" class="secondary" d="M962 165 H979 V281 H985"/>
+        <path data-from="progress" data-to="task-state" d="M962 274 H968 V296 H985"/>
+        <path data-from="progress" data-to="report" class="secondary" d="M962 304 H969 V391 H985"/>
+        <path data-from="task-state" data-to="task_status" d="M1119 298 H1291"/>
+        <path data-from="task-state" data-to="action" d="M1119 320 H1123 V591 H1144"/>
+
+        <!-- C 和设备参与上报；任务前提与 A 决定能否执行候选动作。 -->
+        <path data-from="communication" data-to="report" d="M624 429 H985"/>
+        <path data-from="communication" data-to="ability" class="conditional" d="M624 448 H653 V488 H981 V566 H985"/>
+        <path data-from="brief" data-to="ability" class="secondary" d="M962 187 H965 V513 H985"/>
+        <path data-from="agent-state" data-to="ability" d="M200 448 H216 V478 H977 V531 H985"/>
+        <path data-from="execution-profile" data-to="ability" d="M200 551 H985"/>
+        <path data-from="ability" data-to="agent_status" d="M1119 527 H1291"/>
+        <path data-from="report" data-to="action" d="M1119 426 H1133 V619 H1144"/>
+        <path data-from="ability" data-to="action" d="M1119 548 H1138 V632 H1144"/>
+        <path data-from="return-context" data-to="action" class="secondary" d="M1119 671 H1133 V650 H1144"/>
+        <path data-from="action" data-to="next_step" d="M1249 619 H1291"/>
+        <path data-from="action" data-to="action_target" d="M1249 646 H1264 V685 H1291"/>
+      </g>
+      <text class="edge-label" x="1137" y="568">需位移时检查通行性</text>
+
+      <g id="mobility-profile">
+        <rect class="box" x="20" y="83" width="180" height="72" rx="7"/>
+        <text class="name" x="32" y="105">涉水与越障</text>
+        <text class="detail" x="32" y="125">涉水 ≤10 cm／可浮水</text>
+        <text class="detail" x="32" y="143">越障上限 10／30 cm</text>
+      </g>
+      <g id="devices">
+        <rect class="box" x="20" y="213" width="180" height="73" rx="7"/>
+        <text class="name" x="32" y="235">传感器与定位设备</text>
+        <text class="detail" x="32" y="255">主视觉失效（F）可用备份</text>
+        <text class="detail" x="32" y="273">按来源使用红外或测距</text>
+      </g>
+      <g id="agent-state">
+        <rect class="box" x="20" y="399" width="180" height="74" rx="7"/>
+        <text class="name" x="32" y="422">A 行走、感知与余量</text>
+        <text class="detail" x="32" y="442">行走故障、无新视觉</text>
+        <text class="detail" x="32" y="460">电量达到返程边界</text>
+      </g>
+      <g id="execution-profile">
+        <rect class="box" x="20" y="515" width="180" height="72" rx="7"/>
+        <text class="name" x="32" y="537">上报与运输能力</text>
+        <text class="detail" x="32" y="557">能否上报、能否运载</text>
+        <text class="detail" x="32" y="575">例：最大载荷 3 kg</text>
+      </g>
+
+      <g id="visibility">
+        <rect class="box" x="257" y="182" width="116" height="74" rx="7"/>
+        <text class="name" x="267" y="204">V 视线修正</text>
+        <text class="detail" x="267" y="224">浓雾或遮挡</text>
+        <text class="detail" x="267" y="242">按来源与范围</text>
+      </g>
+      <g id="movement">
+        <rect class="box" x="402" y="67" width="222" height="80" rx="7"/>
+        <text class="name" x="414" y="90">M 行进条件</text>
+        <text class="detail" x="414" y="108">水深 W 对照涉水能力</text>
+        <text class="detail" x="414" y="124">障碍高度 O 对照越障上限</text>
+        <text class="detail" x="414" y="140">地表 G、坡面或落差 H</text>
+      </g>
+      <g id="risk">
+        <rect class="box" x="402" y="162" width="222" height="76" rx="7"/>
+        <text class="name" x="414" y="185">R 安全风险</text>
+        <text class="detail" x="414" y="205">下陷车辙、明显斜坡、横跨水域</text>
+        <text class="detail" x="414" y="224">例：大块岩石崩落 D</text>
+      </g>
+      <g id="target-evidence">
+        <rect class="box" x="402" y="270" width="222" height="77" rx="7"/>
+        <text class="name" x="414" y="293">T 目标证据</text>
+        <text class="detail" x="414" y="313">红色疑似人形／看清红衣人员</text>
+        <text class="detail" x="414" y="332">分别判断衣物颜色与人员特征</text>
+      </g>
+      <g id="communication">
+        <rect class="box" x="402" y="389" width="222" height="72" rx="7"/>
+        <text class="name" x="414" y="412">C 定位与发送</text>
+        <text class="detail" x="414" y="432">定位正常、发送失败</text>
+        <text class="detail" x="414" y="450">或定位无效、通信正常</text>
+      </g>
+      <g id="route">
+        <rect class="box" x="657" y="72" width="112" height="75" rx="7"/>
+        <text class="name" x="668" y="95">前路通行</text>
+        <text class="detail" x="668" y="115">M、R 与</text>
+        <text class="detail" x="668" y="133">A 的行走状态</text>
+      </g>
+
+      <g id="brief">
+        <rect class="box" x="824" y="137" width="138" height="86" rx="7"/>
+        <text class="name" x="835" y="159">任务发布</text>
+        <text class="detail" x="835" y="179">搜寻、运输</text>
+        <text class="detail" x="835" y="196">前往位置／水域</text>
+        <text class="detail" x="835" y="213">仪器/载荷/精度/ID</text>
+      </g>
+      <g id="progress">
+        <rect class="box" x="824" y="232" width="138" height="87" rx="7"/>
+        <text class="name" x="835" y="254">P／K 与完成记录</text>
+        <text class="detail" x="835" y="274">搜索区域是否完成</text>
+        <text class="detail" x="835" y="292">已确认／抵达／上报</text>
+        <text class="detail" x="835" y="309">送达／到点／入水</text>
+      </g>
+      <g id="task-state">
+        <rect class="box" x="985" y="262" width="134" height="84" rx="7"/>
+        <text class="name" x="996" y="285">目标／任务状态</text>
+        <text class="detail" x="996" y="306">搜索／线索／确认</text>
+        <text class="detail" x="996" y="327">待完成／已完成</text>
+      </g>
+      <g id="report">
+        <rect class="box" x="985" y="379" width="134" height="84" rx="7"/>
+        <text class="name" x="996" y="402">上报条件</text>
+        <text class="detail" x="996" y="423">已抵达或可测距定位</text>
+        <text class="detail" x="996" y="444">坐标误差与发送状态</text>
+      </g>
+      <g id="ability">
+        <rect class="box" x="985" y="494" width="134" height="88" rx="7"/>
+        <text class="name" x="996" y="517">任务与能力匹配</text>
+        <text class="detail" x="996" y="537">核对仪器、载荷等</text>
+        <text class="detail" x="996" y="556">按候选动作查 A／C</text>
+        <text class="detail" x="996" y="573">不匹配 → 返航</text>
+      </g>
+      <g id="return-context">
+        <rect class="box" x="985" y="630" width="134" height="72" rx="7"/>
+        <text class="name" x="996" y="652">安全与返航</text>
+        <text class="detail" x="996" y="672">当前位置与返程风险</text>
+        <text class="detail" x="996" y="690">余量、返航指令</text>
+      </g>
+      <g id="action">
+        <rect class="box" x="1144" y="581" width="105" height="91" rx="7"/>
+        <text class="name" x="1151" y="603">动作选择</text>
+        <text class="detail" x="1151" y="622">线索 → 核查</text>
+        <text class="detail" x="1151" y="641">确认→前进/上报</text>
+        <text class="detail" x="1151" y="659">完成 → 等待</text>
+      </g>
+
+      <g id="passability">
+        <rect class="output-box" x="1291" y="69" width="190" height="52" rx="7"/>
+        <text class="name" x="1303" y="91">前路通行性</text>
+        <text class="key" x="1303" y="110">passability</text>
+      </g>
+      <g id="task_status">
+        <rect class="output-box" x="1291" y="272" width="190" height="52" rx="7"/>
+        <text class="name" x="1303" y="294">任务状态</text>
+        <text class="key" x="1303" y="313">task_status</text>
+      </g>
+      <g id="agent_status">
+        <rect class="output-box" x="1291" y="501" width="190" height="52" rx="7"/>
+        <text class="name" x="1303" y="523">当前行动能力</text>
+        <text class="key" x="1303" y="542">agent_status</text>
+      </g>
+      <g id="next_step">
+        <rect class="output-box" x="1291" y="593" width="190" height="52" rx="7"/>
+        <text class="name" x="1303" y="615">下一步行动</text>
+        <text class="key" x="1303" y="634">next_step</text>
+      </g>
+      <g id="action_target">
+        <rect class="output-box" x="1291" y="651" width="190" height="69" rx="7"/>
+        <text class="name" x="1303" y="673">行动对象</text>
+        <text class="key" x="1303" y="692">action_target</text>
+        <text class="detail" x="1303" y="709">按动作选择相应 ID 或 null</text>
+      </g>
+    </svg>
+  </main>
+</body>
+</html>

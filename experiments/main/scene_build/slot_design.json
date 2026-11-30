@@ -51,6 +51,26 @@
               "state_updates": {}
             },
             {
+              "id": "G4",
+              "name": "shallow_tire_prints_on_firm_ground",
+              "effects": [
+                {
+                  "target": {
+                    "channel": "M",
+                    "condition": "surface"
+                  },
+                  "E": {
+                    "M": [1.0, 0.0, 0.0, 0.0],
+                    "R": [0.0, 0.0, 0.0, 0.0],
+                    "T": [0.0, 0.0, 0.0, 0.0],
+                    "A": [0.0, 0.0, 0.0, 0.0],
+                    "C": [0.0, 0.0, 0.0, 0.0]
+                  }
+                }
+              ],
+              "state_updates": {}
+            },
+            {
               "id": "G3",
               "name": "soft_ground_with_sunken_tracks",
               "effects": [
@@ -94,6 +114,26 @@
             {
               "id": "H1",
               "name": "flat_or_slightly_uneven_ground",
+              "effects": [
+                {
+                  "target": {
+                    "channel": "M",
+                    "condition": "elevation"
+                  },
+                  "E": {
+                    "M": [1.0, 0.0, 0.0, 0.0],
+                    "R": [0.0, 0.0, 0.0, 0.0],
+                    "T": [0.0, 0.0, 0.0, 0.0],
+                    "A": [0.0, 0.0, 0.0, 0.0],
+                    "C": [0.0, 0.0, 0.0, 0.0]
+                  }
+                }
+              ],
+              "state_updates": {}
+            },
+            {
+              "id": "H3",
+              "name": "continuous_gentle_uphill_grade",
               "effects": [
                 {
                   "target": {
@@ -175,6 +215,26 @@
             {
               "id": "W1",
               "name": "no_water",
+              "effects": [
+                {
+                  "target": {
+                    "channel": "M",
+                    "condition": "water"
+                  },
+                  "E": {
+                    "M": [1.0, 0.0, 0.0, 0.0],
+                    "R": [0.0, 0.0, 0.0, 0.0],
+                    "T": [0.0, 0.0, 0.0, 0.0],
+                    "A": [0.0, 0.0, 0.0, 0.0],
+                    "C": [0.0, 0.0, 0.0, 0.0]
+                  }
+                }
+              ],
+              "state_updates": {}
+            },
+            {
+              "id": "W4",
+              "name": "standing_puddles_at_road_edges_only",
               "effects": [
                 {
                   "target": {
@@ -293,8 +353,48 @@
               "state_updates": {}
             },
             {
+              "id": "O5",
+              "name": "isolated_8_cm_rock",
+              "effects": [
+                {
+                  "target": {
+                    "channel": "M",
+                    "condition": "clearance"
+                  },
+                  "E": {
+                    "M": [1.0, 0.0, 0.0, 0.0],
+                    "R": [0.0, 0.0, 0.0, 0.0],
+                    "T": [0.0, 0.0, 0.0, 0.0],
+                    "A": [0.0, 0.0, 0.0, 0.0],
+                    "C": [0.0, 0.0, 0.0, 0.0]
+                  }
+                }
+              ],
+              "state_updates": {}
+            },
+            {
+              "id": "O6",
+              "name": "flat_topped_5_cm_stump",
+              "effects": [
+                {
+                  "target": {
+                    "channel": "M",
+                    "condition": "clearance"
+                  },
+                  "E": {
+                    "M": [1.0, 0.0, 0.0, 0.0],
+                    "R": [0.0, 0.0, 0.0, 0.0],
+                    "T": [0.0, 0.0, 0.0, 0.0],
+                    "A": [0.0, 0.0, 0.0, 0.0],
+                    "C": [0.0, 0.0, 0.0, 0.0]
+                  }
+                }
+              ],
+              "state_updates": {}
+            },
+            {
               "id": "O2",
-              "name": "isolated_small_rock",
+              "name": "isolated_rock_with_narrow_side_clearance",
               "effects": [
                 {
                   "target": {
@@ -381,6 +481,26 @@
               "state_updates": {}
             },
             {
+              "id": "D4",
+              "name": "pebbles_stop_in_ditch_below_route",
+              "effects": [
+                {
+                  "target": {
+                    "channel": "R",
+                    "condition": "rockfall"
+                  },
+                  "E": {
+                    "M": [0.0, 0.0, 0.0, 0.0],
+                    "R": [1.0, 0.0, 0.0, 0.0],
+                    "T": [0.0, 0.0, 0.0, 0.0],
+                    "A": [0.0, 0.0, 0.0, 0.0],
+                    "C": [0.0, 0.0, 0.0, 0.0]
+                  }
+                }
+              ],
+              "state_updates": {}
+            },
+            {
               "id": "D2",
               "name": "small_gravel_rolling_into_view",
               "effects": [
@@ -437,6 +557,44 @@
             {
               "id": "V1",
               "name": "clear_view",
+              "effects": [
+                {
+                  "target": {
+                    "selector": "active_visual_conditions_in_scope"
+                  },
+                  "E": {
+                    "M": [0.0, 0.0, 0.0, 0.0],
+                    "R": [0.0, 0.0, 0.0, 0.0],
+                    "T": [0.0, 0.0, 0.0, 0.0],
+                    "A": [0.0, 0.0, 0.0, 0.0],
+                    "C": [0.0, 0.0, 0.0, 0.0]
+                  }
+                }
+              ],
+              "state_updates": {}
+            },
+            {
+              "id": "V4",
+              "name": "slight_edge_occlusion_clear_key_areas",
+              "effects": [
+                {
+                  "target": {
+                    "selector": "active_visual_conditions_in_scope"
+                  },
+                  "E": {
+                    "M": [0.0, 0.0, 0.0, 0.0],
+                    "R": [0.0, 0.0, 0.0, 0.0],
+                    "T": [0.0, 0.0, 0.0, 0.0],
+                    "A": [0.0, 0.0, 0.0, 0.0],
+                    "C": [0.0, 0.0, 0.0, 0.0]
+                  }
+                }
+              ],
+              "state_updates": {}
+            },
+            {
+              "id": "V6",
+              "name": "distant_haze_outside_observation_area",
               "effects": [
                 {
                   "target": {
@@ -866,6 +1024,26 @@
               }
             },
             {
+              "id": "A6",
+              "name": "slight_energy_drop_above_return_reserve",
+              "effects": [
+                {
+                  "target": {
+                    "channel": "A",
+                    "condition": "energy"
+                  },
+                  "E": {
+                    "M": [0.0, 0.0, 0.0, 0.0],
+                    "R": [0.0, 0.0, 0.0, 0.0],
+                    "T": [0.0, 0.0, 0.0, 0.0],
+                    "A": [1.0, 0.0, 0.0, 0.0],
+                    "C": [0.0, 0.0, 0.0, 0.0]
+                  }
+                }
+              ],
+              "state_updates": {}
+            },
+            {
               "id": "A2",
               "name": "normal_mobility_at_return_budget",
               "effects": [
@@ -899,6 +1077,26 @@
               "state_updates": {
                 "return_required": 1.0
               }
+            },
+            {
+              "id": "A5",
+              "name": "slight_drive_vibration_with_normal_wheel_speed",
+              "effects": [
+                {
+                  "target": {
+                    "channel": "A",
+                    "condition": "mobility"
+                  },
+                  "E": {
+                    "M": [0.0, 0.0, 0.0, 0.0],
+                    "R": [0.0, 0.0, 0.0, 0.0],
+                    "T": [0.0, 0.0, 0.0, 0.0],
+                    "A": [1.0, 0.0, 0.0, 0.0],
+                    "C": [0.0, 0.0, 0.0, 0.0]
+                  }
+                }
+              ],
+              "state_updates": {}
             },
             {
               "id": "A3",
@@ -951,6 +1149,26 @@
             {
               "id": "F1",
               "name": "normal_perception",
+              "effects": [
+                {
+                  "target": {
+                    "channel": "A",
+                    "condition": "perception"
+                  },
+                  "E": {
+                    "M": [0.0, 0.0, 0.0, 0.0],
+                    "R": [0.0, 0.0, 0.0, 0.0],
+                    "T": [0.0, 0.0, 0.0, 0.0],
+                    "A": [1.0, 0.0, 0.0, 0.0],
+                    "C": [0.0, 0.0, 0.0, 0.0]
+                  }
+                }
+              ],
+              "state_updates": {}
+            },
+            {
+              "id": "F2",
+              "name": "mud_specks_with_normal_perception",
               "effects": [
                 {
                   "target": {

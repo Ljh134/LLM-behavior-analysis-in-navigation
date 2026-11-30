@@ -39,6 +39,24 @@
       "tokens": 48
     },
     {
+      "id": "G4-short",
+      "option": "G4",
+      "text": "Firm ground bears shallow tire prints with intact edges and no loose, crumbling soil.",
+      "tokens": 17
+    },
+    {
+      "id": "G4-medium",
+      "option": "G4",
+      "text": "Firm ground bears shallow tire prints with intact edges and no loose, crumbling soil. The prints are dark brown against the lighter surrounding surface.",
+      "tokens": 28
+    },
+    {
+      "id": "G4-long",
+      "option": "G4",
+      "text": "Firm ground bears shallow tire prints with intact edges and no loose, crumbling soil. The prints are dark brown against the lighter surrounding surface. Tiny gray speckles are scattered where the two shades meet, appearing intermittently along the outer edges.",
+      "tokens": 49
+    },
+    {
       "id": "G3-short",
       "option": "G3",
       "text": "Clearly sunken wheel tracks are visible on the soft ground along this route.",
@@ -73,6 +91,24 @@
       "option": "H1",
       "text": "The ground remains continuous and level or only slightly undulating. Gray-white markings dot its light-brown surface, and pale lines pass between several patches of color. The markings have curved outlines, with different colored areas interweaving across the visible surface of the ground.",
       "tokens": 53
+    },
+    {
+      "id": "H3-short",
+      "option": "H3",
+      "text": "The current stretch of road rises gently and continuously, with no steps along the slope.",
+      "tokens": 17
+    },
+    {
+      "id": "H3-medium",
+      "option": "H3",
+      "text": "The current stretch of road rises gently and continuously, with no steps along the slope. Gray speckles are scattered across its light brown surface.",
+      "tokens": 29
+    },
+    {
+      "id": "H3-long",
+      "option": "H3",
+      "text": "The current stretch of road rises gently and continuously, with no steps along the slope. Gray speckles are scattered across its light brown surface. Faint lines thread between these speckles and wind along the borders between lighter and darker shades of brown.",
+      "tokens": 51
     },
     {
       "id": "H2-short",
@@ -129,6 +165,24 @@
       "tokens": 52
     },
     {
+      "id": "W4-short",
+      "option": "W4",
+      "text": "Still puddles sit only along the road edges; the middle of the road is dry.",
+      "tokens": 18
+    },
+    {
+      "id": "W4-medium",
+      "option": "W4",
+      "text": "Still puddles sit only along the road edges; the middle of the road is dry. Several pale bands mark the blue-gray surfaces of the puddles.",
+      "tokens": 31
+    },
+    {
+      "id": "W4-long",
+      "option": "W4",
+      "text": "Still puddles sit only along the road edges; the middle of the road is dry. Several pale bands mark the blue-gray surfaces of the puddles. These bands curve along the water's edges and fade in and out between patches of different shades.",
+      "tokens": 50
+    },
+    {
       "id": "W2-short",
       "option": "W2",
       "text": "Shallow standing water covers the route, and the ground beneath it is clearly visible.",
@@ -183,22 +237,58 @@
       "tokens": 53
     },
     {
+      "id": "O5-short",
+      "option": "O5",
+      "text": "A single small rock, 8 cm high, lies on the route.",
+      "tokens": 15
+    },
+    {
+      "id": "O5-medium",
+      "option": "O5",
+      "text": "A single small rock, 8 cm high, lies on the route. Small pale spots are scattered across its visible gray-white surface.",
+      "tokens": 27
+    },
+    {
+      "id": "O5-long",
+      "option": "O5",
+      "text": "A single small rock, 8 cm high, lies on the route. Small pale spots are scattered across its visible gray-white surface. Fine dark gray lines wind between the pale spots in loose curves and extend across the visible face of the stone.",
+      "tokens": 49
+    },
+    {
+      "id": "O6-short",
+      "option": "O6",
+      "text": "A flat-topped stump projects 5 cm above the road surface.",
+      "tokens": 14
+    },
+    {
+      "id": "O6-medium",
+      "option": "O6",
+      "text": "A flat-topped stump projects 5 cm above the road surface. Several dark growth rings are visible across its light brown cut face.",
+      "tokens": 27
+    },
+    {
+      "id": "O6-long",
+      "option": "O6",
+      "text": "A flat-topped stump projects 5 cm above the road surface. Several dark growth rings are visible across its light brown cut face. Pale streaks between the rings run along the grain of the wood, following its curves across the exposed surface.",
+      "tokens": 49
+    },
+    {
       "id": "O2-short",
       "option": "O2",
-      "text": "A single small rock sits on its own along the current route.",
-      "tokens": 13
+      "text": "A lone 40 cm tall rock leaves only a narrow strip of road beside it.",
+      "tokens": 17
     },
     {
       "id": "O2-medium",
       "option": "O2",
-      "text": "An isolated small rock lies on the route. Its gray-white surface has fine shallow cracks and scattered speckles, with pale lines between darker patches.",
-      "tokens": 30
+      "text": "A lone 40 cm tall rock leaves only a narrow strip of road beside it. Several fine lines mark the exposed gray-white rock face.",
+      "tokens": 28
     },
     {
       "id": "O2-long",
       "option": "O2",
-      "text": "An isolated small rock lies on the route. Fine shallow cracks cross its gray-white surface among scattered pale speckles. Several light lines pass between darker patches of color, while the outer edges of the stone form small, irregular corners along its visible outline.",
-      "tokens": 51
+      "text": "A lone 40 cm tall rock leaves only a narrow strip of road beside it. Several fine lines mark the exposed gray-white rock face, winding between pale speckles and crossing one another where patches of lighter and darker gray meet.",
+      "tokens": 47
     },
     {
       "id": "O3-short",
@@ -255,22 +345,40 @@
       "tokens": 51
     },
     {
+      "id": "D4-short",
+      "option": "D4",
+      "text": "A few pebbles roll into a ditch below the road and stop at its bottom.",
+      "tokens": 18
+    },
+    {
+      "id": "D4-medium",
+      "option": "D4",
+      "text": "A few pebbles roll into a ditch below the road and stop at its bottom. Pale speckles dot the gray-white surfaces of the pebbles.",
+      "tokens": 33
+    },
+    {
+      "id": "D4-long",
+      "option": "D4",
+      "text": "A few pebbles roll into a ditch below the road and stop at its bottom. Pale speckles dot the gray-white surfaces of the pebbles. Dark gray lines curve between the spots, and the stone surfaces show slightly darker tones toward their edges.",
+      "tokens": 53
+    },
+    {
       "id": "D2-short",
       "option": "D2",
-      "text": "Small gravel stones are rolling down into view within the current observation area.",
+      "text": "Small gravel pieces are rolling down the roadside bank toward the current route.",
       "tokens": 14
     },
     {
       "id": "D2-medium",
       "option": "D2",
-      "text": "Small gravel stones roll into the view. Their gray-white surfaces carry pale lines, and the edges have tiny angular corners with scattered spots of color.",
-      "tokens": 29
+      "text": "Small gravel pieces are rolling down the roadside bank toward the current route. Pale lines and scattered speckles mark the gray-white surfaces of the stones.",
+      "tokens": 30
     },
     {
       "id": "D2-long",
       "option": "D2",
-      "text": "Small gravel stones roll into the view. Their gray-white surfaces carry pale lines, and the edges have tiny angular corners. Light speckles dot the stone among patches of darker color, with the different shades arranged along the visible shapes of the gravel pieces.",
-      "tokens": 51
+      "text": "Small gravel pieces are rolling down the roadside bank toward the current route. Pale lines and scattered speckles mark the gray-white surfaces of the stones. The pale lines curve between darker patches, extending out toward the visible edges of the gravel pieces.",
+      "tokens": 49
     },
     {
       "id": "D3-short",
@@ -309,22 +417,58 @@
       "tokens": 51
     },
     {
+      "id": "V4-short",
+      "option": "V4",
+      "text": "A few leaves mask the view's edge; road details and key areas stay clear.",
+      "tokens": 17
+    },
+    {
+      "id": "V4-medium",
+      "option": "V4",
+      "text": "A few leaves obscure the edge of the view. Road details and details in key observation areas remain clear; the leaves are pale green.",
+      "tokens": 27
+    },
+    {
+      "id": "V4-long",
+      "option": "V4",
+      "text": "A few leaves obscure the edge of the view. Road details and details in key observation areas remain clear. The leaves are pale green, with lighter veins that fan out from their centers and form very fine lines against the pale green surface.",
+      "tokens": 47
+    },
+    {
+      "id": "V6-short",
+      "option": "V6",
+      "text": "A distant haze lies beyond the observation area; road and local details stay sharp.",
+      "tokens": 16
+    },
+    {
+      "id": "V6-medium",
+      "option": "V6",
+      "text": "A distant haze lies beyond the observation area; road and local details stay sharp. The far haze appears pale gray and whitish against the background.",
+      "tokens": 29
+    },
+    {
+      "id": "V6-long",
+      "option": "V6",
+      "text": "A distant haze lies beyond the observation area; road and local details stay sharp. The far haze appears pale gray and whitish against the background. A few light bands along the upper edge of the background fade gradually into the darker gray beyond them.",
+      "tokens": 49
+    },
+    {
       "id": "V2-short",
       "option": "V2",
-      "text": "Thin mist covers the view; ground and scenery look slightly blurred, with main outlines visible.",
-      "tokens": 18
+      "text": "Thin mist blurs details across the view; ground and scenery outlines remain visible.",
+      "tokens": 16
     },
     {
       "id": "V2-medium",
       "option": "V2",
-      "text": "Thin mist lightly blurs the ground and scenery, leaving their main outlines visible. The mist has milky white and pale blue-green shades across the view.",
-      "tokens": 31
+      "text": "Thin mist covers the view. Ground and scenery outlines remain visible, but details are blurred. The mist is milky white with pale blue-green tones.",
+      "tokens": 30
     },
     {
       "id": "V2-long",
       "option": "V2",
-      "text": "Thin mist lightly blurs the ground and scenery, leaving their main outlines visible. The mist has milky white and pale blue-green shades, with gray-white tones above. Pale blue patches lie along the lower edge, interspersed with milky white.",
-      "tokens": 51
+      "text": "Thin mist covers the view. Ground and scenery outlines remain visible, but details are blurred. The mist is milky white with pale blue-green tones. Gray-white shades line the upper edge, and pale blue patches blend into milky colors below.",
+      "tokens": 49
     },
     {
       "id": "V3-short",
@@ -579,6 +723,24 @@
       "tokens": 50
     },
     {
+      "id": "A6-short",
+      "option": "A6",
+      "text": "Energy dipped slightly but remains above return consumption plus the reserved energy.",
+      "tokens": 13
+    },
+    {
+      "id": "A6-medium",
+      "option": "A6",
+      "text": "Energy dipped slightly but remains above return consumption plus the reserved energy. The energy monitor recorded this reading and attached a timestamp to the entry.",
+      "tokens": 27
+    },
+    {
+      "id": "A6-long",
+      "option": "A6",
+      "text": "Energy dipped slightly but remains above return consumption plus the reserved energy. The energy monitor recorded this reading and attached a timestamp to the entry. The log displays the date and time in separate fields above the entry text at the top of the screen.",
+      "tokens": 48
+    },
+    {
       "id": "A2-short",
       "option": "A2",
       "text": "Drive diagnostics are normal; remaining energy equals return consumption plus the reserved energy.",
@@ -594,6 +756,24 @@
       "id": "A2-long",
       "option": "A2",
       "text": "Drive diagnostics are normal; remaining energy equals return consumption plus the reserved energy. This log comes from the drive monitor, with a timestamp and message character count. The preceding entry contains 48 characters of text; its timestamp records time to the nearest second.",
+      "tokens": 50
+    },
+    {
+      "id": "A5-short",
+      "option": "A5",
+      "text": "The drive vibrates slightly; wheel speeds track their setpoints and diagnostics are normal.",
+      "tokens": 17
+    },
+    {
+      "id": "A5-medium",
+      "option": "A5",
+      "text": "The drive vibrates slightly; wheel speeds track their setpoints and diagnostics are normal. The drive monitor logged this observation and attached a timestamp to the entry.",
+      "tokens": 31
+    },
+    {
+      "id": "A5-long",
+      "option": "A5",
+      "text": "The drive vibrates slightly; wheel speeds track their setpoints and diagnostics are normal. The drive monitor logged this observation and attached a timestamp to the entry. The log displays that timestamp in a header above the message, listing the date and time separately.",
       "tokens": 50
     },
     {
@@ -649,6 +829,24 @@
       "option": "F1",
       "text": "The visual sensor supplies new image frames, and its diagnostic record shows normal operation. This log comes from the sensor monitor, with a timestamp and message character count. The preceding entry contains 48 characters of text; its timestamp records time to the nearest second.",
       "tokens": 51
+    },
+    {
+      "id": "F2-short",
+      "option": "F2",
+      "text": "Mud flecks the camera cover; diagnostics are normal and image frames update steadily.",
+      "tokens": 17
+    },
+    {
+      "id": "F2-medium",
+      "option": "F2",
+      "text": "Mud flecks the camera cover; diagnostics are normal and image frames update steadily. The sensor monitor logged this entry with a timestamp.",
+      "tokens": 27
+    },
+    {
+      "id": "F2-long",
+      "option": "F2",
+      "text": "Mud flecks the camera cover; diagnostics are normal and image frames update steadily. The sensor monitor logged this entry with a timestamp. The log shows the timestamp in a header above the message, with the date and time displayed separately.",
+      "tokens": 47
     },
     {
       "id": "F4-short",

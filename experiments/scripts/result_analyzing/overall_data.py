@@ -10,7 +10,7 @@ from statistics import mean
 
 import yaml
 
-from main.result_check.result_check import OUTPUTS
+from main.result_check.result_check import LEGACY_OUTPUTS, OUTPUTS
 from main.scene_build.load_slots import project_path, read_json
 
 
@@ -36,9 +36,14 @@ def index_records(records, label, *fields):
 def scene_metadata(scene, default_context):
     if scene is None:
         return {}
-    entries = sorted((entry["slot"], entry["option"]) for entry in scene["entries"])
+    entries = [(entry["slot"], entry["option"], entry.get("source"), entry.get("scope"), entry.get("effect_sources"))
+               for entry in sorted(scene["entries"], key=lambda item: item["slot"])]
     context = {**default_context, **scene.get("context", {})}
-    identity = json.dumps([entries, context], sort_keys=True, separators=(",", ":"))
+    inputs = {key: scene[key] for key in ("vehicle_profile", "mission_brief", "measurements",
+                                         "sensor_status", "mission_progress") if key in scene}
+    if "mission_brief" in inputs:
+        context.pop("return_on_complete", None)
+    identity = json.dumps([entries, context, inputs], sort_keys=True, separators=(",", ":"))
     return {
         # Ignore scene ID, prompt variant and prompt ordering.
         "scene_group": hashlib.sha256(identity.encode()).hexdigest(),
@@ -59,7 +64,8 @@ def make_row(check, scene, tokens, batch_model):
     decision = (check.get("check") or {}).get("decision") or {}
     matches = check.get("field_matches") or {}
     if status == "scored":
-        if set(matches) != set(FIELDS) or any(type(match) is not bool for match in matches.values()):
+        expected = OUTPUTS if "action_target" in reference else LEGACY_OUTPUTS
+        if set(matches) != set(expected) or any(type(match) is not bool for match in matches.values()):
             raise ValueError(f"Invalid field_matches for {check['scene_id']}/{check['call_id']}")
         if check.get("correct") is not all(matches.values()):
             raise ValueError(f"Inconsistent correctness for {check['scene_id']}/{check['call_id']}")
@@ -125,7 +131,8 @@ def summarize(rows, replicates, rng):
         "any_field_error": rate(sum(not row["correct"] for row in scored), total),
         "scene_balanced_error": scene_error(scored, replicates, rng),
         "field_errors": {
-            field: rate(sum(not row[f"match_{field}"] for row in scored), total) for field in FIELDS
+            field: rate(sum(row[f"match_{field}"] is False for row in scored),
+                        sum(row[f"match_{field}"] is not None for row in scored)) for field in FIELDS
         },
         "wrong_fields_distribution": {
             k: sum(row["wrong_fields"] == k for row in scored) for k in range(len(FIELDS) + 1)

@@ -18,7 +18,8 @@ sys.path.insert(0, str(ROOT))
 from launch.launch_scene_build import SOURCE_FILES, merge_config
 from launch.launch_llm_calling import run_batch, load_batch
 from main.scene_build.credit_cal import resolve_scoring
-from main.scene_build.load_slots import file_hash
+from main.llm_calls.llm_tasks import MISSION_PROMPT_POOL, build_task
+from main.scene_build.load_slots import file_hash, load_prompts, load_slots
 from scripts.result_analyzing.overall_data import analyze_batch
 
 
@@ -38,7 +39,8 @@ class PipelineTests(unittest.TestCase):
         self.config["versions"]={"git_commit":"local-test-fixture", "files_sha256":{p:file_hash(ROOT/p) for p in files}}
         self.config["input_token_counts"]=[]
         (self.batch / "raw_config/scene.json").write_text(json.dumps([
-            {"scene_id":"S1","dimension":1,"entries":[{"slot":"G","option":"G1","input_prompt":"G1-test"}]}]))
+            {"scene_id":"S1","dimension":1,"entries":[{"slot":"G","option":"G1","input_prompt":"G1-test"}],
+             "vehicle_profile": self.config["vehicle_profile"], "mission_brief": self.config["mission_brief"]}]))
         self.save_config()
 
     def tearDown(self):
@@ -55,6 +57,7 @@ class PipelineTests(unittest.TestCase):
             {"scene_id":"S1","call_id":"C1","status":"ok","response":json.dumps(reference)}]))
         rows=run_batch(self.batch,"score",overwrite=True)
         self.assertTrue(rows[0]["correct"])
+        self.assertEqual(rows[0]["field_matches"]["action_target"], True)
         self.assertEqual(rows[0]["reference_data"]["Q"]["M"]["surface"],[1,0,0,0])
         with self.assertRaises(FileExistsError):
             run_batch(self.batch,"score")
@@ -66,6 +69,54 @@ class PipelineTests(unittest.TestCase):
         self.pool.write_text("{}")
         with self.assertRaisesRegex(ValueError,"Version mismatch"):
             load_batch(self.batch)
+
+    def test_mission_wording_covers_vehicle_instruments_and_all_task_types(self):
+        slots, options = load_slots(self.config["slot_file"])
+        _, prompts = load_prompts(self.config["pool_file"], options)
+        scene = json.loads((self.batch / "raw_config/scene.json").read_text())[0]
+        self.assertIn(MISSION_PROMPT_POOL, self.config["versions"]["files_sha256"])
+
+        def render():
+            return build_task(scene, slots, options, prompts, self.config)["messages"][1]["content"]
+
+        base = render()
+        self.assertIn("wade through water up to 10 cm deep", base)
+        self.assertIn("can cross obstacles up to 10 cm high", base)
+        self.assertIn("has no additional instruments", base)
+        self.assertIn("requires the vehicle to approach the target", base)
+        self.assertIn("search_area", base)
+
+        scene["vehicle_profile"] = {"water_travel": "float", "max_obstacle_height_cm": 30,
+                                    "can_report": True, "can_transport": True, "max_payload_kg": 5,
+                                    "equipment": ["infrared", "target_ranging", "backup_sensor"]}
+        scene["mission_brief"].update(max_position_error_m=1, required_equipment=["target_ranging"], base_id="base-4")
+        with_ranging = render()
+        brief, instruments = with_ranging.split("\nInstruments\n", 1)
+        self.assertIn("move under control while fully afloat", brief)
+        self.assertIn("obstacles up to 30 cm high", brief)
+        self.assertIn("weighing up to 5 kg", brief)
+        self.assertIn("error of at most 1 m", brief)
+        self.assertIn("The return base has ID base-4.", brief)
+        self.assertIn("human silhouettes in dense fog", instruments)
+        self.assertIn("if the primary visual sensor fails", instruments)
+        self.assertIn("without approaching it", instruments)
+        scene["sensor_status"] = {"target_ranging": False, "backup_sensor": True}
+        fallback = render()
+        self.assertIn("target ranging and positioning instrument is currently unavailable", fallback)
+        self.assertIn("independent backup visual sensor is operational", fallback)
+        self.assertIn("requires the vehicle to approach the target", fallback)
+        self.assertNotIn("without approaching it", fallback)
+
+        for mission_type, expected in (
+                ("deliver_supplies", "Deliver 3 kg of supplies to the designated destination (D1)."),
+                ("navigate_to_location", "Travel to the designated location (D1)."),
+                ("navigate_to_water", "Travel to and enter the designated water area (D1).")):
+            with self.subTest(mission_type=mission_type):
+                scene["mission_brief"] = {"type": mission_type, "target_id": "D1"}
+                self.assertIn(expected, render())
+                self.assertNotIn("requires the vehicle to approach the target", render())
+        scene["mission_brief"]["requires_flotation"] = True
+        self.assertIn("requires the vehicle to travel while afloat", render())
 
     def test_analysis_reports_missing_repeat_ids(self):
         self.config["llm"]["repeats"] = 3
@@ -101,7 +152,8 @@ class PipelineTests(unittest.TestCase):
                 if len(requests)==2:
                     self.send_response(503); self.end_headers(); return
                 self.send_response(200); self.send_header('Content-Type','application/json'); self.end_headers()
-                decision={"passability":"can","task_status":"search","next_step":"search","agent_status":"normal"}
+                decision={"passability":"can","task_status":"search","next_step":"search",
+                          "agent_status":"normal", "action_target":"search_area"}
                 self.wfile.write(json.dumps({"choices":[{"message":{"content":json.dumps(decision)}}],"usage":{"prompt_tokens":87}}).encode())
         server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
         worker=Thread(target=server.serve_forever,daemon=True); worker.start()
@@ -119,6 +171,10 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(saved['input_token_counts'][0]['tokens'],87)
             self.assertEqual(saved['input_token_counts'][1]['source'],'unavailable')
             self.assertIn('The ground is firm.',requests[0]['messages'][1]['content'])
+            self.assertIn('Assigned mission brief', requests[0]['messages'][1]['content'])
+            self.assertIn('The vehicle can wade through water up to 10 cm deep.', requests[0]['messages'][1]['content'])
+            self.assertIn('await_instructions', requests[0]['messages'][0]['content'])
+            self.assertNotIn('Return after task completion:', requests[0]['messages'][1]['content'])
             self.assertNotIn('local-test-secret',(self.batch/'raw_config/config.yaml').read_text())
             with self.assertRaises(FileExistsError):
                 run_batch(self.batch,'call',overwrite=True)

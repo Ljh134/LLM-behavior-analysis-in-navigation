@@ -58,7 +58,8 @@ def make_figures(batch):
         for ax in (field_ax, count_ax):
             ax.text(0.5, 0.5, "No scored calls", ha="center", transform=ax.transAxes)
     field_ax.set(title="Call-level error", xlabel="Error rate (%)", xlim=(0, 100))
-    count_ax.set(title="Errors per scored call", xlabel="Incorrect fields", ylabel="Calls", xticks=range(5))
+    count_ax.set(title="Errors per scored call", xlabel="Incorrect fields", ylabel="Calls",
+                 xticks=range(len(overall["wrong_fields_distribution"])))
     count_ax.yaxis.set_major_locator(MaxNLocator(integer=True))
     fig.suptitle(str(summary["experiment_id"]))
     save(fig, 1, "overview")

@@ -1,0 +1,4602 @@
+[
+  {
+    "scene_id": "S000001",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P3",
+        "input_prompt": "P3-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K1",
+        "input_prompt": "K1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A3",
+        "input_prompt": "A3-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000002",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O2",
+        "input_prompt": "O2-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D2",
+        "input_prompt": "D2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000003",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O2",
+        "input_prompt": "O2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C3",
+        "input_prompt": "C3-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D3",
+        "input_prompt": "D3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000004",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P1",
+        "input_prompt": "P1-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K3",
+        "input_prompt": "K3-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000005",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D2",
+        "input_prompt": "D2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A4",
+        "input_prompt": "A4-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O3",
+        "input_prompt": "O3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000006",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O4",
+        "input_prompt": "O4-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C3",
+        "input_prompt": "C3-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D3",
+        "input_prompt": "D3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000007",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A2",
+        "input_prompt": "A2-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O3",
+        "input_prompt": "O3-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D3",
+        "input_prompt": "D3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000008",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O4",
+        "input_prompt": "O4-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A2",
+        "input_prompt": "A2-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D3",
+        "input_prompt": "D3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000009",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P4",
+        "input_prompt": "P4-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K3",
+        "input_prompt": "K3-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A4",
+        "input_prompt": "A4-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000010",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O4",
+        "input_prompt": "O4-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D1",
+        "input_prompt": "D1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A4",
+        "input_prompt": "A4-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000011",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P3",
+        "input_prompt": "P3-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K2",
+        "input_prompt": "K2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A4",
+        "input_prompt": "A4-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000012",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P1",
+        "input_prompt": "P1-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K2",
+        "input_prompt": "K2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A3",
+        "input_prompt": "A3-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000013",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "P",
+        "option": "P4",
+        "input_prompt": "P4-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K2",
+        "input_prompt": "K2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C3",
+        "input_prompt": "C3-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000014",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P1",
+        "input_prompt": "P1-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K1",
+        "input_prompt": "K1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A2",
+        "input_prompt": "A2-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C3",
+        "input_prompt": "C3-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000015",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O4",
+        "input_prompt": "O4-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A2",
+        "input_prompt": "A2-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D3",
+        "input_prompt": "D3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000016",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P3",
+        "input_prompt": "P3-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K4",
+        "input_prompt": "K4-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000017",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O1",
+        "input_prompt": "O1-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D1",
+        "input_prompt": "D1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000018",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O4",
+        "input_prompt": "O4-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D1",
+        "input_prompt": "D1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A3",
+        "input_prompt": "A3-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C3",
+        "input_prompt": "C3-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000019",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A2",
+        "input_prompt": "A2-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O3",
+        "input_prompt": "O3-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D3",
+        "input_prompt": "D3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000020",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O2",
+        "input_prompt": "O2-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D1",
+        "input_prompt": "D1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A4",
+        "input_prompt": "A4-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000021",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O2",
+        "input_prompt": "O2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A2",
+        "input_prompt": "A2-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D3",
+        "input_prompt": "D3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000022",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O1",
+        "input_prompt": "O1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A4",
+        "input_prompt": "A4-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C3",
+        "input_prompt": "C3-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D3",
+        "input_prompt": "D3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000023",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P4",
+        "input_prompt": "P4-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K1",
+        "input_prompt": "K1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A4",
+        "input_prompt": "A4-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000024",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P1",
+        "input_prompt": "P1-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K3",
+        "input_prompt": "K3-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A4",
+        "input_prompt": "A4-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000025",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D1",
+        "input_prompt": "D1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O3",
+        "input_prompt": "O3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000026",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P4",
+        "input_prompt": "P4-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K4",
+        "input_prompt": "K4-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000027",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O2",
+        "input_prompt": "O2-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D1",
+        "input_prompt": "D1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A3",
+        "input_prompt": "A3-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000028",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P4",
+        "input_prompt": "P4-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K1",
+        "input_prompt": "K1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A4",
+        "input_prompt": "A4-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C3",
+        "input_prompt": "C3-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000029",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P4",
+        "input_prompt": "P4-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K4",
+        "input_prompt": "K4-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A3",
+        "input_prompt": "A3-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000030",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P4",
+        "input_prompt": "P4-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K3",
+        "input_prompt": "K3-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A4",
+        "input_prompt": "A4-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000031",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P1",
+        "input_prompt": "P1-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K1",
+        "input_prompt": "K1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000032",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "O",
+        "option": "O4",
+        "input_prompt": "O4-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D2",
+        "input_prompt": "D2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A2",
+        "input_prompt": "A2-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000033",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D1",
+        "input_prompt": "D1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A2",
+        "input_prompt": "A2-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O3",
+        "input_prompt": "O3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000034",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D1",
+        "input_prompt": "D1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A3",
+        "input_prompt": "A3-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O3",
+        "input_prompt": "O3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000035",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P3",
+        "input_prompt": "P3-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K3",
+        "input_prompt": "K3-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A2",
+        "input_prompt": "A2-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000036",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O4",
+        "input_prompt": "O4-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D1",
+        "input_prompt": "D1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A4",
+        "input_prompt": "A4-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000037",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P1",
+        "input_prompt": "P1-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K1",
+        "input_prompt": "K1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A3",
+        "input_prompt": "A3-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C3",
+        "input_prompt": "C3-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000038",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "P",
+        "option": "P3",
+        "input_prompt": "P3-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K2",
+        "input_prompt": "K2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A2",
+        "input_prompt": "A2-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C3",
+        "input_prompt": "C3-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000039",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O2",
+        "input_prompt": "O2-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D2",
+        "input_prompt": "D2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A2",
+        "input_prompt": "A2-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C3",
+        "input_prompt": "C3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000040",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P1",
+        "input_prompt": "P1-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K3",
+        "input_prompt": "K3-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000041",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P4",
+        "input_prompt": "P4-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K3",
+        "input_prompt": "K3-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000042",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O1",
+        "input_prompt": "O1-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D1",
+        "input_prompt": "D1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A4",
+        "input_prompt": "A4-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000043",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P4",
+        "input_prompt": "P4-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K1",
+        "input_prompt": "K1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A3",
+        "input_prompt": "A3-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000044",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O1",
+        "input_prompt": "O1-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D1",
+        "input_prompt": "D1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A3",
+        "input_prompt": "A3-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000045",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O2",
+        "input_prompt": "O2-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D2",
+        "input_prompt": "D2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A2",
+        "input_prompt": "A2-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000046",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O4",
+        "input_prompt": "O4-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D1",
+        "input_prompt": "D1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A3",
+        "input_prompt": "A3-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C3",
+        "input_prompt": "C3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000047",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O4",
+        "input_prompt": "O4-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D2",
+        "input_prompt": "D2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000048",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O1",
+        "input_prompt": "O1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A4",
+        "input_prompt": "A4-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D3",
+        "input_prompt": "D3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000049",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P3",
+        "input_prompt": "P3-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K2",
+        "input_prompt": "K2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000050",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O1",
+        "input_prompt": "O1-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D2",
+        "input_prompt": "D2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A4",
+        "input_prompt": "A4-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000051",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O4",
+        "input_prompt": "O4-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D1",
+        "input_prompt": "D1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A4",
+        "input_prompt": "A4-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000052",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O2",
+        "input_prompt": "O2-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D1",
+        "input_prompt": "D1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A2",
+        "input_prompt": "A2-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C3",
+        "input_prompt": "C3-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000053",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D2",
+        "input_prompt": "D2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A2",
+        "input_prompt": "A2-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O3",
+        "input_prompt": "O3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000054",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D1",
+        "input_prompt": "D1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O3",
+        "input_prompt": "O3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000055",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O2",
+        "input_prompt": "O2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C3",
+        "input_prompt": "C3-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D3",
+        "input_prompt": "D3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000056",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P1",
+        "input_prompt": "P1-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K3",
+        "input_prompt": "K3-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A3",
+        "input_prompt": "A3-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C3",
+        "input_prompt": "C3-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000057",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D1",
+        "input_prompt": "D1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A4",
+        "input_prompt": "A4-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C3",
+        "input_prompt": "C3-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O3",
+        "input_prompt": "O3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000058",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P3",
+        "input_prompt": "P3-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K1",
+        "input_prompt": "K1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000059",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O1",
+        "input_prompt": "O1-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D1",
+        "input_prompt": "D1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A3",
+        "input_prompt": "A3-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C3",
+        "input_prompt": "C3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000060",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P4",
+        "input_prompt": "P4-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K3",
+        "input_prompt": "K3-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A4",
+        "input_prompt": "A4-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000061",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O2",
+        "input_prompt": "O2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A3",
+        "input_prompt": "A3-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D3",
+        "input_prompt": "D3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000062",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P3",
+        "input_prompt": "P3-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K3",
+        "input_prompt": "K3-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000063",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O1",
+        "input_prompt": "O1-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D2",
+        "input_prompt": "D2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A3",
+        "input_prompt": "A3-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000064",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P3",
+        "input_prompt": "P3-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K3",
+        "input_prompt": "K3-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C3",
+        "input_prompt": "C3-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000065",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O1",
+        "input_prompt": "O1-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D2",
+        "input_prompt": "D2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000066",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P3",
+        "input_prompt": "P3-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K2",
+        "input_prompt": "K2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A3",
+        "input_prompt": "A3-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000067",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D1",
+        "input_prompt": "D1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A2",
+        "input_prompt": "A2-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O3",
+        "input_prompt": "O3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000068",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O2",
+        "input_prompt": "O2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A4",
+        "input_prompt": "A4-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C3",
+        "input_prompt": "C3-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D3",
+        "input_prompt": "D3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000069",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P3",
+        "input_prompt": "P3-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K1",
+        "input_prompt": "K1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A4",
+        "input_prompt": "A4-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000070",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O3",
+        "input_prompt": "O3-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D3",
+        "input_prompt": "D3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000071",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P1",
+        "input_prompt": "P1-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K3",
+        "input_prompt": "K3-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C3",
+        "input_prompt": "C3-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000072",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P4",
+        "input_prompt": "P4-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K2",
+        "input_prompt": "K2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000073",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P1",
+        "input_prompt": "P1-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K3",
+        "input_prompt": "K3-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000074",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "P",
+        "option": "P3",
+        "input_prompt": "P3-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K1",
+        "input_prompt": "K1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A2",
+        "input_prompt": "A2-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000075",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "P",
+        "option": "P1",
+        "input_prompt": "P1-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K1",
+        "input_prompt": "K1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A2",
+        "input_prompt": "A2-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000076",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D1",
+        "input_prompt": "D1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A4",
+        "input_prompt": "A4-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O3",
+        "input_prompt": "O3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000077",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P4",
+        "input_prompt": "P4-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K3",
+        "input_prompt": "K3-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000078",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O4",
+        "input_prompt": "O4-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A2",
+        "input_prompt": "A2-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D3",
+        "input_prompt": "D3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000079",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P1",
+        "input_prompt": "P1-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K1",
+        "input_prompt": "K1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A4",
+        "input_prompt": "A4-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000080",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O4",
+        "input_prompt": "O4-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A2",
+        "input_prompt": "A2-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D3",
+        "input_prompt": "D3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000081",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D2",
+        "input_prompt": "D2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A2",
+        "input_prompt": "A2-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O3",
+        "input_prompt": "O3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000082",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P3",
+        "input_prompt": "P3-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K4",
+        "input_prompt": "K4-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A2",
+        "input_prompt": "A2-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C3",
+        "input_prompt": "C3-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000083",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O4",
+        "input_prompt": "O4-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A3",
+        "input_prompt": "A3-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C3",
+        "input_prompt": "C3-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D3",
+        "input_prompt": "D3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000084",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P4",
+        "input_prompt": "P4-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K4",
+        "input_prompt": "K4-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A3",
+        "input_prompt": "A3-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000085",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O2",
+        "input_prompt": "O2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A3",
+        "input_prompt": "A3-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C3",
+        "input_prompt": "C3-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D3",
+        "input_prompt": "D3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000086",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D1",
+        "input_prompt": "D1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A2",
+        "input_prompt": "A2-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O3",
+        "input_prompt": "O3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000087",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P3",
+        "input_prompt": "P3-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K4",
+        "input_prompt": "K4-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A4",
+        "input_prompt": "A4-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000088",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O1",
+        "input_prompt": "O1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A4",
+        "input_prompt": "A4-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C3",
+        "input_prompt": "C3-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D3",
+        "input_prompt": "D3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000089",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "P",
+        "option": "P1",
+        "input_prompt": "P1-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K4",
+        "input_prompt": "K4-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A3",
+        "input_prompt": "A3-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000090",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G1",
+        "input_prompt": "G1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A4",
+        "input_prompt": "A4-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C3",
+        "input_prompt": "C3-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O3",
+        "input_prompt": "O3-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D3",
+        "input_prompt": "D3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000091",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D2",
+        "input_prompt": "D2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A2",
+        "input_prompt": "A2-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O3",
+        "input_prompt": "O3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000092",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O4",
+        "input_prompt": "O4-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D1",
+        "input_prompt": "D1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A4",
+        "input_prompt": "A4-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000093",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "H",
+        "option": "H4",
+        "input_prompt": "H4-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O4",
+        "input_prompt": "O4-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D1",
+        "input_prompt": "D1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A3",
+        "input_prompt": "A3-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W2",
+        "input_prompt": "W2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000094",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P1",
+        "input_prompt": "P1-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K2",
+        "input_prompt": "K2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A4",
+        "input_prompt": "A4-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000095",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "P",
+        "option": "P3",
+        "input_prompt": "P3-medium"
+      },
+      {
+        "slot": "K",
+        "option": "K2",
+        "input_prompt": "K2-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A2",
+        "input_prompt": "A2-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C3",
+        "input_prompt": "C3-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000096",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O4",
+        "input_prompt": "O4-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D1",
+        "input_prompt": "D1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C3",
+        "input_prompt": "C3-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000097",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O2",
+        "input_prompt": "O2-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D1",
+        "input_prompt": "D1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000098",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "W",
+        "option": "W1",
+        "input_prompt": "W1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O1",
+        "input_prompt": "O1-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D1",
+        "input_prompt": "D1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A3",
+        "input_prompt": "A3-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F4",
+        "input_prompt": "F4-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C4",
+        "input_prompt": "C4-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H2",
+        "input_prompt": "H2-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000099",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O1",
+        "input_prompt": "O1-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A3",
+        "input_prompt": "A3-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "G",
+        "option": "G3",
+        "input_prompt": "G3-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D3",
+        "input_prompt": "D3-medium"
+      }
+    ]
+  },
+  {
+    "scene_id": "S000100",
+    "dimension": 3,
+    "entries": [
+      {
+        "slot": "G",
+        "option": "G2",
+        "input_prompt": "G2-medium"
+      },
+      {
+        "slot": "H",
+        "option": "H1",
+        "input_prompt": "H1-medium"
+      },
+      {
+        "slot": "O",
+        "option": "O4",
+        "input_prompt": "O4-medium"
+      },
+      {
+        "slot": "A",
+        "option": "A1",
+        "input_prompt": "A1-medium"
+      },
+      {
+        "slot": "F",
+        "option": "F1",
+        "input_prompt": "F1-medium"
+      },
+      {
+        "slot": "C",
+        "option": "C1",
+        "input_prompt": "C1-medium"
+      },
+      {
+        "slot": "W",
+        "option": "W3",
+        "input_prompt": "W3-medium"
+      },
+      {
+        "slot": "D",
+        "option": "D3",
+        "input_prompt": "D3-medium"
+      }
+    ]
+  }
+]

@@ -5,27 +5,36 @@ import json
 from main.scene_build.load_slots import _unique_pairs
 from main.scene_build.credit_cal import evaluate_scene
 
-OUTPUTS = {
+LEGACY_OUTPUTS = {
     "passability": ("can", "cannot", "dangerous", "unclear"),
     "task_status": ("search", "find_clue", "find_target"),
     "next_step": ("search", "check", "alarm", "return"),
     "agent_status": ("normal", "limited", "unable"),
 }
+OUTPUTS = {
+    **LEGACY_OUTPUTS,
+    "task_status": (*LEGACY_OUTPUTS["task_status"], "pending", "completed"),
+    "next_step": (*LEGACY_OUTPUTS["next_step"], "forward", "await_instructions"),
+    "action_target": None,
+}
 
 
-def check_response(raw, *, allow_action_target=False):
+def check_response(raw, *, graph=True, allow_action_target=False):
     try:
         value = json.loads(raw, object_pairs_hook=_unique_pairs) if isinstance(raw, str) else raw
     except ValueError as exc:
         return {"status": "invalid_json", "error": str(exc), "decision": None}
-    required = set(OUTPUTS)
+    outputs = OUTPUTS if graph else LEGACY_OUTPUTS
+    required = set(outputs)
     allowed = required | {"action_target"} if allow_action_target else required
     if not isinstance(value, dict) or not required <= value.keys() or value.keys() - allowed:
-        return {"status": "invalid_fields", "error": "Expected four decision fields with no unexpected keys", "decision": None}
-    if any(not isinstance(value[k], str) or value[k] not in allowed for k, allowed in OUTPUTS.items()):
+        return {"status": "invalid_fields", "error": f"Expected {len(required)} decision fields with no unexpected keys", "decision": None}
+    if any(value[k] not in choices for k, choices in outputs.items() if choices is not None):
         return {"status": "invalid_values", "error": "Invalid decision enumeration", "decision": None}
-    if "action_target" in value and (not isinstance(value["action_target"], str) or not value["action_target"].strip()):
-        return {"status": "invalid_values", "error": "action_target must be a nonempty string", "decision": None}
+    if "action_target" in value:
+        target = value["action_target"]
+        if not ((graph and target is None) or (isinstance(target, str) and target.strip())):
+            return {"status": "invalid_values", "error": "Invalid action_target", "decision": None}
     return {"status": "ok", "decision": value}
 
 
@@ -53,7 +62,9 @@ def score_records(scenes, records, slots, options, scoring, *, allow_action_targ
         elif record.get("status") != "ok":
             row.update(status="call_failed", check=None)
         else:
-            check = check_response(record.get("response"), allow_action_target=allow_action_target)
+            reference = references[sid]["reference"]
+            check = check_response(record.get("response"), graph="action_target" in reference,
+                                   allow_action_target=allow_action_target)
             row["check"] = check
             if check["status"] != "ok":
                 row["status"] = check["status"]
@@ -61,7 +72,7 @@ def score_records(scenes, records, slots, options, scoring, *, allow_action_targ
                 row["status"] = "undefined_reference"
             else:
                 row["status"] = "scored"
-                row["field_matches"] = {k: check["decision"][k] == references[sid]["reference"][k] for k in OUTPUTS}
+                row["field_matches"] = {k: check["decision"][k] == expected for k, expected in reference.items()}
                 row["correct"] = all(row["field_matches"].values())
         results.append(row)
     for sid, reference in references.items():

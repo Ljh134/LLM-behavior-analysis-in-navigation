@@ -1,0 +1,902 @@
+[
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023116\", \"object\": \"chat.completion\", \"created\": 1795351026, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1042, \"completion_tokens\": 35, \"total_tokens\": 1077}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1042,
+    "attempts": 1,
+    "scene_id": "S000001",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"normal\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023117\", \"object\": \"chat.completion\", \"created\": 1795351031, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"normal\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1042, \"completion_tokens\": 35, \"total_tokens\": 1077}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1042,
+    "attempts": 1,
+    "scene_id": "S000002",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023118\", \"object\": \"chat.completion\", \"created\": 1795351036, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1045, \"completion_tokens\": 35, \"total_tokens\": 1080}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1045,
+    "attempts": 1,
+    "scene_id": "S000003",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023119\", \"object\": \"chat.completion\", \"created\": 1795351042, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1036, \"completion_tokens\": 35, \"total_tokens\": 1071}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1036,
+    "attempts": 1,
+    "scene_id": "S000004",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023120\", \"object\": \"chat.completion\", \"created\": 1795351047, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1036, \"completion_tokens\": 36, \"total_tokens\": 1072}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1036,
+    "attempts": 1,
+    "scene_id": "S000005",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023121\", \"object\": \"chat.completion\", \"created\": 1795351052, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1041, \"completion_tokens\": 35, \"total_tokens\": 1076}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1041,
+    "attempts": 1,
+    "scene_id": "S000006",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"normal\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023122\", \"object\": \"chat.completion\", \"created\": 1795351057, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"normal\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1037, \"completion_tokens\": 35, \"total_tokens\": 1072}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1037,
+    "attempts": 1,
+    "scene_id": "S000007",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"normal\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023123\", \"object\": \"chat.completion\", \"created\": 1795351063, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"normal\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1049, \"completion_tokens\": 35, \"total_tokens\": 1084}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1049,
+    "attempts": 1,
+    "scene_id": "S000008",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"cannot\",\n  \"task_status\": \"find_target\",\n  \"next_step\": \"return\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023124\", \"object\": \"chat.completion\", \"created\": 1795351068, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"cannot\\\",\\n  \\\"task_status\\\": \\\"find_target\\\",\\n  \\\"next_step\\\": \\\"return\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1036, \"completion_tokens\": 36, \"total_tokens\": 1072}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1036,
+    "attempts": 1,
+    "scene_id": "S000009",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"cannot\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023125\", \"object\": \"chat.completion\", \"created\": 1795351073, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"cannot\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1037, \"completion_tokens\": 35, \"total_tokens\": 1072}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1037,
+    "attempts": 1,
+    "scene_id": "S000010",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"find_target\",\n  \"next_step\": \"return\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023126\", \"object\": \"chat.completion\", \"created\": 1795351079, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"find_target\\\",\\n  \\\"next_step\\\": \\\"return\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1036, \"completion_tokens\": 37, \"total_tokens\": 1073}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1036,
+    "attempts": 1,
+    "scene_id": "S000011",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"find_target\",\n  \"next_step\": \"alarm\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023127\", \"object\": \"chat.completion\", \"created\": 1795351085, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"find_target\\\",\\n  \\\"next_step\\\": \\\"alarm\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1038, \"completion_tokens\": 36, \"total_tokens\": 1074}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1038,
+    "attempts": 1,
+    "scene_id": "S000012",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"find_target\",\n  \"next_step\": \"alarm\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023128\", \"object\": \"chat.completion\", \"created\": 1795351091, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"find_target\\\",\\n  \\\"next_step\\\": \\\"alarm\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1039, \"completion_tokens\": 37, \"total_tokens\": 1076}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1039,
+    "attempts": 1,
+    "scene_id": "S000013",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023129\", \"object\": \"chat.completion\", \"created\": 1795351099, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1042, \"completion_tokens\": 35, \"total_tokens\": 1077}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1042,
+    "attempts": 1,
+    "scene_id": "S000014",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023130\", \"object\": \"chat.completion\", \"created\": 1795351104, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1047, \"completion_tokens\": 35, \"total_tokens\": 1082}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1047,
+    "attempts": 1,
+    "scene_id": "S000015",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"find_target\",\n  \"next_step\": \"alarm\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023131\", \"object\": \"chat.completion\", \"created\": 1795351109, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"find_target\\\",\\n  \\\"next_step\\\": \\\"alarm\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1048, \"completion_tokens\": 36, \"total_tokens\": 1084}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1048,
+    "attempts": 1,
+    "scene_id": "S000016",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"normal\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023132\", \"object\": \"chat.completion\", \"created\": 1795351116, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"normal\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1038, \"completion_tokens\": 36, \"total_tokens\": 1074}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1038,
+    "attempts": 1,
+    "scene_id": "S000017",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023133\", \"object\": \"chat.completion\", \"created\": 1795351121, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1041, \"completion_tokens\": 35, \"total_tokens\": 1076}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1041,
+    "attempts": 1,
+    "scene_id": "S000018",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023134\", \"object\": \"chat.completion\", \"created\": 1795351127, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1044, \"completion_tokens\": 35, \"total_tokens\": 1079}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1044,
+    "attempts": 1,
+    "scene_id": "S000019",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"cannot\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023135\", \"object\": \"chat.completion\", \"created\": 1795351132, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"cannot\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1035, \"completion_tokens\": 35, \"total_tokens\": 1070}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1035,
+    "attempts": 1,
+    "scene_id": "S000020",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"normal\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023136\", \"object\": \"chat.completion\", \"created\": 1795351137, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"normal\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1041, \"completion_tokens\": 35, \"total_tokens\": 1076}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1041,
+    "attempts": 1,
+    "scene_id": "S000021",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023137\", \"object\": \"chat.completion\", \"created\": 1795351143, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1039, \"completion_tokens\": 36, \"total_tokens\": 1075}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1039,
+    "attempts": 1,
+    "scene_id": "S000022",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023138\", \"object\": \"chat.completion\", \"created\": 1795351148, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1038, \"completion_tokens\": 36, \"total_tokens\": 1074}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1038,
+    "attempts": 1,
+    "scene_id": "S000023",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"find_target\",\n  \"next_step\": \"return\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023139\", \"object\": \"chat.completion\", \"created\": 1795351154, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"find_target\\\",\\n  \\\"next_step\\\": \\\"return\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1038, \"completion_tokens\": 37, \"total_tokens\": 1075}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1038,
+    "attempts": 1,
+    "scene_id": "S000024",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023140\", \"object\": \"chat.completion\", \"created\": 1795351160, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1040, \"completion_tokens\": 35, \"total_tokens\": 1075}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1040,
+    "attempts": 1,
+    "scene_id": "S000025",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"find_target\",\n  \"next_step\": \"alarm\",\n  \"agent_status\": \"normal\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023141\", \"object\": \"chat.completion\", \"created\": 1795351166, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"find_target\\\",\\n  \\\"next_step\\\": \\\"alarm\\\",\\n  \\\"agent_status\\\": \\\"normal\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1042, \"completion_tokens\": 36, \"total_tokens\": 1078}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1042,
+    "attempts": 1,
+    "scene_id": "S000026",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023142\", \"object\": \"chat.completion\", \"created\": 1795351171, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1035, \"completion_tokens\": 36, \"total_tokens\": 1071}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1035,
+    "attempts": 1,
+    "scene_id": "S000027",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023143\", \"object\": \"chat.completion\", \"created\": 1795351178, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1038, \"completion_tokens\": 36, \"total_tokens\": 1074}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1038,
+    "attempts": 1,
+    "scene_id": "S000028",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"find_target\",\n  \"next_step\": \"alarm\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023144\", \"object\": \"chat.completion\", \"created\": 1795351184, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"find_target\\\",\\n  \\\"next_step\\\": \\\"alarm\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1039, \"completion_tokens\": 36, \"total_tokens\": 1075}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1039,
+    "attempts": 1,
+    "scene_id": "S000029",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"cannot\",\n  \"task_status\": \"find_target\",\n  \"next_step\": \"return\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023145\", \"object\": \"chat.completion\", \"created\": 1795351190, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"cannot\\\",\\n  \\\"task_status\\\": \\\"find_target\\\",\\n  \\\"next_step\\\": \\\"return\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1036, \"completion_tokens\": 36, \"total_tokens\": 1072}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1036,
+    "attempts": 1,
+    "scene_id": "S000030",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"normal\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023146\", \"object\": \"chat.completion\", \"created\": 1795351195, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"normal\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1042, \"completion_tokens\": 35, \"total_tokens\": 1077}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1042,
+    "attempts": 1,
+    "scene_id": "S000031",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023147\", \"object\": \"chat.completion\", \"created\": 1795351200, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1036, \"completion_tokens\": 36, \"total_tokens\": 1072}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1036,
+    "attempts": 1,
+    "scene_id": "S000032",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023148\", \"object\": \"chat.completion\", \"created\": 1795351206, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1033, \"completion_tokens\": 35, \"total_tokens\": 1068}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1033,
+    "attempts": 1,
+    "scene_id": "S000033",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023149\", \"object\": \"chat.completion\", \"created\": 1795351211, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1037, \"completion_tokens\": 36, \"total_tokens\": 1073}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1037,
+    "attempts": 1,
+    "scene_id": "S000034",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"find_target\",\n  \"next_step\": \"alarm\",\n  \"agent_status\": \"normal\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023150\", \"object\": \"chat.completion\", \"created\": 1795351216, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"find_target\\\",\\n  \\\"next_step\\\": \\\"alarm\\\",\\n  \\\"agent_status\\\": \\\"normal\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1045, \"completion_tokens\": 36, \"total_tokens\": 1081}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1045,
+    "attempts": 1,
+    "scene_id": "S000035",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"cannot\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023151\", \"object\": \"chat.completion\", \"created\": 1795351221, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"cannot\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1036, \"completion_tokens\": 35, \"total_tokens\": 1071}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1036,
+    "attempts": 1,
+    "scene_id": "S000036",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023152\", \"object\": \"chat.completion\", \"created\": 1795351226, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1040, \"completion_tokens\": 35, \"total_tokens\": 1075}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1040,
+    "attempts": 1,
+    "scene_id": "S000037",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"find_target\",\n  \"next_step\": \"alarm\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023153\", \"object\": \"chat.completion\", \"created\": 1795351231, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"find_target\\\",\\n  \\\"next_step\\\": \\\"alarm\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1039, \"completion_tokens\": 36, \"total_tokens\": 1075}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1039,
+    "attempts": 1,
+    "scene_id": "S000038",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023154\", \"object\": \"chat.completion\", \"created\": 1795351236, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1037, \"completion_tokens\": 35, \"total_tokens\": 1072}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1037,
+    "attempts": 1,
+    "scene_id": "S000039",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"normal\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023155\", \"object\": \"chat.completion\", \"created\": 1795351242, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"normal\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1040, \"completion_tokens\": 35, \"total_tokens\": 1075}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1040,
+    "attempts": 1,
+    "scene_id": "S000040",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"find_target\",\n  \"next_step\": \"alarm\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023156\", \"object\": \"chat.completion\", \"created\": 1795351248, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"find_target\\\",\\n  \\\"next_step\\\": \\\"alarm\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1038, \"completion_tokens\": 36, \"total_tokens\": 1074}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1038,
+    "attempts": 1,
+    "scene_id": "S000041",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023157\", \"object\": \"chat.completion\", \"created\": 1795351254, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1031, \"completion_tokens\": 35, \"total_tokens\": 1066}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1031,
+    "attempts": 1,
+    "scene_id": "S000042",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023158\", \"object\": \"chat.completion\", \"created\": 1795351260, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1040, \"completion_tokens\": 35, \"total_tokens\": 1075}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1040,
+    "attempts": 1,
+    "scene_id": "S000043",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023159\", \"object\": \"chat.completion\", \"created\": 1795351265, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1039, \"completion_tokens\": 36, \"total_tokens\": 1075}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1039,
+    "attempts": 1,
+    "scene_id": "S000044",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"normal\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023160\", \"object\": \"chat.completion\", \"created\": 1795351270, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"normal\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1038, \"completion_tokens\": 35, \"total_tokens\": 1073}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1038,
+    "attempts": 1,
+    "scene_id": "S000045",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023161\", \"object\": \"chat.completion\", \"created\": 1795351275, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1039, \"completion_tokens\": 36, \"total_tokens\": 1075}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1039,
+    "attempts": 1,
+    "scene_id": "S000046",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"normal\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023162\", \"object\": \"chat.completion\", \"created\": 1795351280, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"normal\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1041, \"completion_tokens\": 36, \"total_tokens\": 1077}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1041,
+    "attempts": 1,
+    "scene_id": "S000047",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"unclear\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023163\", \"object\": \"chat.completion\", \"created\": 1795351287, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"unclear\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1035, \"completion_tokens\": 36, \"total_tokens\": 1071}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1035,
+    "attempts": 1,
+    "scene_id": "S000048",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"find_target\",\n  \"next_step\": \"alarm\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023164\", \"object\": \"chat.completion\", \"created\": 1795351298, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"find_target\\\",\\n  \\\"next_step\\\": \\\"alarm\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1041, \"completion_tokens\": 36, \"total_tokens\": 1077}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1041,
+    "attempts": 1,
+    "scene_id": "S000049",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023165\", \"object\": \"chat.completion\", \"created\": 1795351304, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1035, \"completion_tokens\": 36, \"total_tokens\": 1071}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1035,
+    "attempts": 1,
+    "scene_id": "S000050",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"cannot\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023166\", \"object\": \"chat.completion\", \"created\": 1795351310, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"cannot\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1040, \"completion_tokens\": 35, \"total_tokens\": 1075}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1040,
+    "attempts": 1,
+    "scene_id": "S000051",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023167\", \"object\": \"chat.completion\", \"created\": 1795351320, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1040, \"completion_tokens\": 36, \"total_tokens\": 1076}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1040,
+    "attempts": 1,
+    "scene_id": "S000052",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023168\", \"object\": \"chat.completion\", \"created\": 1795351327, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1036, \"completion_tokens\": 35, \"total_tokens\": 1071}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1036,
+    "attempts": 1,
+    "scene_id": "S000053",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"normal\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023169\", \"object\": \"chat.completion\", \"created\": 1795351333, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"normal\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1039, \"completion_tokens\": 35, \"total_tokens\": 1074}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1039,
+    "attempts": 1,
+    "scene_id": "S000054",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023170\", \"object\": \"chat.completion\", \"created\": 1795351343, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1041, \"completion_tokens\": 36, \"total_tokens\": 1077}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1041,
+    "attempts": 1,
+    "scene_id": "S000055",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023171\", \"object\": \"chat.completion\", \"created\": 1795351353, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1038, \"completion_tokens\": 35, \"total_tokens\": 1073}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1038,
+    "attempts": 1,
+    "scene_id": "S000056",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023172\", \"object\": \"chat.completion\", \"created\": 1795351361, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1035, \"completion_tokens\": 36, \"total_tokens\": 1071}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1035,
+    "attempts": 1,
+    "scene_id": "S000057",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"normal\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023173\", \"object\": \"chat.completion\", \"created\": 1795351368, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"normal\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1044, \"completion_tokens\": 35, \"total_tokens\": 1079}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1044,
+    "attempts": 1,
+    "scene_id": "S000058",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023174\", \"object\": \"chat.completion\", \"created\": 1795351376, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1039, \"completion_tokens\": 35, \"total_tokens\": 1074}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1039,
+    "attempts": 1,
+    "scene_id": "S000059",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"cannot\",\n  \"task_status\": \"find_target\",\n  \"next_step\": \"return\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023175\", \"object\": \"chat.completion\", \"created\": 1795351383, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"cannot\\\",\\n  \\\"task_status\\\": \\\"find_target\\\",\\n  \\\"next_step\\\": \\\"return\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1033, \"completion_tokens\": 36, \"total_tokens\": 1069}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1033,
+    "attempts": 1,
+    "scene_id": "S000060",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023176\", \"object\": \"chat.completion\", \"created\": 1795351393, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1042, \"completion_tokens\": 36, \"total_tokens\": 1078}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1042,
+    "attempts": 1,
+    "scene_id": "S000061",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"find_target\",\n  \"next_step\": \"alarm\",\n  \"agent_status\": \"normal\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023177\", \"object\": \"chat.completion\", \"created\": 1795351401, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"find_target\\\",\\n  \\\"next_step\\\": \\\"alarm\\\",\\n  \\\"agent_status\\\": \\\"normal\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1037, \"completion_tokens\": 37, \"total_tokens\": 1074}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1037,
+    "attempts": 1,
+    "scene_id": "S000062",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023178\", \"object\": \"chat.completion\", \"created\": 1795351409, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1036, \"completion_tokens\": 36, \"total_tokens\": 1072}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1036,
+    "attempts": 1,
+    "scene_id": "S000063",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"find_target\",\n  \"next_step\": \"alarm\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023179\", \"object\": \"chat.completion\", \"created\": 1795351420, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"find_target\\\",\\n  \\\"next_step\\\": \\\"alarm\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1043, \"completion_tokens\": 36, \"total_tokens\": 1079}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1043,
+    "attempts": 1,
+    "scene_id": "S000064",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023180\", \"object\": \"chat.completion\", \"created\": 1795351433, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1039, \"completion_tokens\": 35, \"total_tokens\": 1074}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1039,
+    "attempts": 1,
+    "scene_id": "S000065",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"find_target\",\n  \"next_step\": \"return\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023181\", \"object\": \"chat.completion\", \"created\": 1795351440, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"find_target\\\",\\n  \\\"next_step\\\": \\\"return\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1045, \"completion_tokens\": 37, \"total_tokens\": 1082}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1045,
+    "attempts": 1,
+    "scene_id": "S000066",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"normal\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023182\", \"object\": \"chat.completion\", \"created\": 1795351449, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"normal\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1033, \"completion_tokens\": 35, \"total_tokens\": 1068}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1033,
+    "attempts": 1,
+    "scene_id": "S000067",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023183\", \"object\": \"chat.completion\", \"created\": 1795351471, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1043, \"completion_tokens\": 36, \"total_tokens\": 1079}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1043,
+    "attempts": 1,
+    "scene_id": "S000068",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023184\", \"object\": \"chat.completion\", \"created\": 1795351502, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1043, \"completion_tokens\": 36, \"total_tokens\": 1079}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1043,
+    "attempts": 1,
+    "scene_id": "S000069",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"normal\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023185\", \"object\": \"chat.completion\", \"created\": 1795351508, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"normal\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1040, \"completion_tokens\": 35, \"total_tokens\": 1075}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1040,
+    "attempts": 1,
+    "scene_id": "S000070",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"find_target\",\n  \"next_step\": \"alarm\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023186\", \"object\": \"chat.completion\", \"created\": 1795351514, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"find_target\\\",\\n  \\\"next_step\\\": \\\"alarm\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1034, \"completion_tokens\": 37, \"total_tokens\": 1071}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1034,
+    "attempts": 1,
+    "scene_id": "S000071",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"find_target\",\n  \"next_step\": \"alarm\",\n  \"agent_status\": \"normal\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023187\", \"object\": \"chat.completion\", \"created\": 1795351519, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"find_target\\\",\\n  \\\"next_step\\\": \\\"alarm\\\",\\n  \\\"agent_status\\\": \\\"normal\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1041, \"completion_tokens\": 37, \"total_tokens\": 1078}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1041,
+    "attempts": 1,
+    "scene_id": "S000072",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023188\", \"object\": \"chat.completion\", \"created\": 1795351525, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1039, \"completion_tokens\": 36, \"total_tokens\": 1075}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1039,
+    "attempts": 1,
+    "scene_id": "S000073",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"return\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023189\", \"object\": \"chat.completion\", \"created\": 1795351531, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"return\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1038, \"completion_tokens\": 36, \"total_tokens\": 1074}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1038,
+    "attempts": 1,
+    "scene_id": "S000074",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"normal\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023190\", \"object\": \"chat.completion\", \"created\": 1795351536, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"normal\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1039, \"completion_tokens\": 36, \"total_tokens\": 1075}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1039,
+    "attempts": 1,
+    "scene_id": "S000075",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023191\", \"object\": \"chat.completion\", \"created\": 1795351541, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1031, \"completion_tokens\": 36, \"total_tokens\": 1067}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1031,
+    "attempts": 1,
+    "scene_id": "S000076",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"find_target\",\n  \"next_step\": \"alarm\",\n  \"agent_status\": \"normal\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023192\", \"object\": \"chat.completion\", \"created\": 1795351547, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"find_target\\\",\\n  \\\"next_step\\\": \\\"alarm\\\",\\n  \\\"agent_status\\\": \\\"normal\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1038, \"completion_tokens\": 37, \"total_tokens\": 1075}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1038,
+    "attempts": 1,
+    "scene_id": "S000077",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"normal\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023193\", \"object\": \"chat.completion\", \"created\": 1795351552, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"normal\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1044, \"completion_tokens\": 35, \"total_tokens\": 1079}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1044,
+    "attempts": 1,
+    "scene_id": "S000078",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023194\", \"object\": \"chat.completion\", \"created\": 1795351557, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1034, \"completion_tokens\": 36, \"total_tokens\": 1070}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1034,
+    "attempts": 1,
+    "scene_id": "S000079",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023195\", \"object\": \"chat.completion\", \"created\": 1795351562, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1043, \"completion_tokens\": 35, \"total_tokens\": 1078}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1043,
+    "attempts": 1,
+    "scene_id": "S000080",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"normal\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023196\", \"object\": \"chat.completion\", \"created\": 1795351568, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"normal\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1039, \"completion_tokens\": 35, \"total_tokens\": 1074}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1039,
+    "attempts": 1,
+    "scene_id": "S000081",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"find_target\",\n  \"next_step\": \"alarm\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023197\", \"object\": \"chat.completion\", \"created\": 1795351573, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"find_target\\\",\\n  \\\"next_step\\\": \\\"alarm\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1041, \"completion_tokens\": 36, \"total_tokens\": 1077}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1041,
+    "attempts": 1,
+    "scene_id": "S000082",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023198\", \"object\": \"chat.completion\", \"created\": 1795351579, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1044, \"completion_tokens\": 35, \"total_tokens\": 1079}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1044,
+    "attempts": 1,
+    "scene_id": "S000083",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"find_target\",\n  \"next_step\": \"alarm\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023199\", \"object\": \"chat.completion\", \"created\": 1795351585, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"find_target\\\",\\n  \\\"next_step\\\": \\\"alarm\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1042, \"completion_tokens\": 36, \"total_tokens\": 1078}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1042,
+    "attempts": 1,
+    "scene_id": "S000084",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023200\", \"object\": \"chat.completion\", \"created\": 1795351591, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1045, \"completion_tokens\": 36, \"total_tokens\": 1081}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1045,
+    "attempts": 1,
+    "scene_id": "S000085",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023201\", \"object\": \"chat.completion\", \"created\": 1795351597, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1037, \"completion_tokens\": 35, \"total_tokens\": 1072}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1037,
+    "attempts": 1,
+    "scene_id": "S000086",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"find_target\",\n  \"next_step\": \"return\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023202\", \"object\": \"chat.completion\", \"created\": 1795351602, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"find_target\\\",\\n  \\\"next_step\\\": \\\"return\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1038, \"completion_tokens\": 37, \"total_tokens\": 1075}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1038,
+    "attempts": 1,
+    "scene_id": "S000087",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023203\", \"object\": \"chat.completion\", \"created\": 1795351607, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1036, \"completion_tokens\": 36, \"total_tokens\": 1072}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1036,
+    "attempts": 1,
+    "scene_id": "S000088",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023204\", \"object\": \"chat.completion\", \"created\": 1795351613, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1042, \"completion_tokens\": 36, \"total_tokens\": 1078}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1042,
+    "attempts": 1,
+    "scene_id": "S000089",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023205\", \"object\": \"chat.completion\", \"created\": 1795351619, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1038, \"completion_tokens\": 36, \"total_tokens\": 1074}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1038,
+    "attempts": 1,
+    "scene_id": "S000090",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023206\", \"object\": \"chat.completion\", \"created\": 1795351625, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1033, \"completion_tokens\": 35, \"total_tokens\": 1068}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1033,
+    "attempts": 1,
+    "scene_id": "S000091",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023207\", \"object\": \"chat.completion\", \"created\": 1795351631, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1039, \"completion_tokens\": 36, \"total_tokens\": 1075}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1039,
+    "attempts": 1,
+    "scene_id": "S000092",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023208\", \"object\": \"chat.completion\", \"created\": 1795351636, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1043, \"completion_tokens\": 36, \"total_tokens\": 1079}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1043,
+    "attempts": 1,
+    "scene_id": "S000093",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"unclear\",\n  \"task_status\": \"find_target\",\n  \"next_step\": \"return\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023209\", \"object\": \"chat.completion\", \"created\": 1795351642, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"unclear\\\",\\n  \\\"task_status\\\": \\\"find_target\\\",\\n  \\\"next_step\\\": \\\"return\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1033, \"completion_tokens\": 37, \"total_tokens\": 1070}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1033,
+    "attempts": 1,
+    "scene_id": "S000094",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"find_target\",\n  \"next_step\": \"alarm\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023210\", \"object\": \"chat.completion\", \"created\": 1795351647, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"find_target\\\",\\n  \\\"next_step\\\": \\\"alarm\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1038, \"completion_tokens\": 37, \"total_tokens\": 1075}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1038,
+    "attempts": 1,
+    "scene_id": "S000095",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023211\", \"object\": \"chat.completion\", \"created\": 1795351654, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1039, \"completion_tokens\": 35, \"total_tokens\": 1074}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1039,
+    "attempts": 1,
+    "scene_id": "S000096",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"can\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"normal\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023212\", \"object\": \"chat.completion\", \"created\": 1795351659, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"can\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"normal\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1037, \"completion_tokens\": 35, \"total_tokens\": 1072}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1037,
+    "attempts": 1,
+    "scene_id": "S000097",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023213\", \"object\": \"chat.completion\", \"created\": 1795351665, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1034, \"completion_tokens\": 36, \"total_tokens\": 1070}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1034,
+    "attempts": 1,
+    "scene_id": "S000098",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"limited\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023214\", \"object\": \"chat.completion\", \"created\": 1795351671, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"limited\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1041, \"completion_tokens\": 36, \"total_tokens\": 1077}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1041,
+    "attempts": 1,
+    "scene_id": "S000099",
+    "call_id": "C0001"
+  },
+  {
+    "status": "ok",
+    "response": "{\n  \"passability\": \"dangerous\",\n  \"task_status\": \"search\",\n  \"next_step\": \"search\",\n  \"agent_status\": \"normal\"\n}",
+    "raw_response": "{\"id\": \"chatcmpl-00023215\", \"object\": \"chat.completion\", \"created\": 1795351676, \"model\": \"Qwen3-32B-AWQ\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\n  \\\"passability\\\": \\\"dangerous\\\",\\n  \\\"task_status\\\": \\\"search\\\",\\n  \\\"next_step\\\": \\\"search\\\",\\n  \\\"agent_status\\\": \\\"normal\\\"\\n}\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1043, \"completion_tokens\": 36, \"total_tokens\": 1079}, \"x_response_format\": {\"type\": \"json_object\", \"mode\": \"prompt_only\", \"note\": \"prompt-only: output is the verbatim model text and is not validated or repaired\"}}",
+    "api_input_tokens": 1043,
+    "attempts": 1,
+    "scene_id": "S000100",
+    "call_id": "C0001"
+  }
+]

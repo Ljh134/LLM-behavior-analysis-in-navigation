@@ -1,4 +1,4 @@
-"""Independent reference scoring from full five-channel input matrices."""
+"""Independent reference scoring for current graphs and frozen legacy scenes."""
 
 from copy import deepcopy
 import math
@@ -149,7 +149,16 @@ def accumulate(scene, slots, options, config):
 
 
 def evaluate_scene(scene, slots, options, config):
-    """One implicit scene/target; reference computation never reads model text."""
+    """Reference computation never reads model text."""
+    from .reference_graph import build_graph_reference, has_graph_inputs
+
+    if has_graph_inputs(scene):
+        return build_graph_reference(scene, slots, options, config)
+    return evaluate_legacy_scene(scene, slots, options, config)
+
+
+def evaluate_legacy_scene(scene, slots, options, config):
+    """Evaluate the four-field protocol for scenes from earlier batches."""
     q, progress, trace = accumulate(scene, slots, options, config)
     context = deepcopy(config["context"])
     overrides = scene.get("context", {})

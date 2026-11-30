@@ -27,6 +27,144 @@ class ScoringTests(unittest.TestCase):
     def evaluate(self, *oids):
         return evaluate_scene(self.scene(*oids), self.slots, self.options, self.config)
 
+    def graph_scene(self, *oids):
+        scene = self.scene(*oids)
+        defaults = yaml.safe_load((ROOT / "config/default_config.yaml").read_text())
+        scene.update(vehicle_profile=defaults["vehicle_profile"], mission_brief=defaults["mission_brief"])
+        return scene
+
+    def graph_result(self, scene):
+        return evaluate_scene(scene, self.slots, self.options, self.config)
+
+    def test_mild_disturbances_support_local_conditions_and_preserve_route_blocks(self):
+        examples = [
+            (("O5",), ("M", "clearance")),
+            (("D4",), ("R", "rockfall")),
+            (("V4", "G1"), ("M", "surface")),
+            (("F2",), ("A", "perception")),
+            (("A5",), ("A", "mobility")),
+        ]
+        for option_ids, (channel, condition) in examples:
+            with self.subTest(options=option_ids):
+                result = self.graph_result(self.graph_scene(*option_ids))
+                self.assertEqual(result["Q"][channel][condition], [1, 0, 0, 0])
+                self.assertEqual(result["reference"]["passability"], "can")
+                self.assertEqual(result["reference"]["agent_status"], "normal")
+                blocked_result = self.graph_result(self.graph_scene(*option_ids, "H4"))
+                self.assertEqual(blocked_result["reference"]["passability"], "cannot")
+                self.assertEqual(blocked_result["reference"]["next_step"], "return")
+                self.assertEqual(blocked_result["blocked_by"], ["condition.M.elevation"])
+
+    def test_mild_obstacle_and_restricted_options_remain_distinct(self):
+        for height in (10, 30):
+            for option_id, expected in (("O5", "can"), ("O2", "dangerous")):
+                with self.subTest(obstacle=option_id, capacity=height):
+                    scene = self.graph_scene(option_id)
+                    scene["vehicle_profile"]["max_obstacle_height_cm"] = height
+                    self.assertEqual(self.graph_result(scene)["reference"]["passability"], expected)
+        self.assertEqual(self.graph_result(self.graph_scene("D2"))["reference"]["passability"], "dangerous")
+        self.assertEqual(self.graph_result(self.graph_scene("G1", "V2"))["reference"]["passability"], "unclear")
+
+    def test_graph_water_match_only_removes_water_block(self):
+        scene = self.graph_scene("O4")
+        scene["measurements"] = {"water_depth_cm": {"value": 30, "source": "record"}}
+        before = self.graph_result(scene)
+        scene["vehicle_profile"]["water_travel"] = "float"
+        after = self.graph_result(scene)
+        self.assertEqual(before["graph"]["nodes"]["input.vehicle_profile"]["value"]["water_travel"], "wade_10_cm")
+        self.assertCountEqual(before["blocked_by"], ["matched.M.water", "condition.M.clearance"])
+        self.assertEqual(after["blocked_by"], ["condition.M.clearance"])
+        self.assertEqual(after["reference"]["passability"], "cannot")
+        order = {node: index for index, node in enumerate(after["graph"]["order"])}
+        for key, node in after["graph"]["nodes"].items():
+            self.assertTrue(all(order[parent] < order[key] for parent in node["inputs"]))
+
+    def test_graph_uses_brief_mismatch_before_route_and_reports_five_fields(self):
+        scene = self.graph_scene("G1")
+        scene["vehicle_profile"]["can_report"] = False
+        result = self.graph_result(scene)
+        self.assertEqual(result["reference"], {"passability": "can", "task_status": "search",
+                                               "next_step": "return", "agent_status": "unable",
+                                               "action_target": "base"})
+        self.assertEqual(result["mission_missing"], ["can_report"])
+        self.assertEqual(check_response(result["reference"])["status"], "ok")
+        self.assertEqual(check_response({**result["reference"], "next_step": "deliver"})["status"], "invalid_values")
+        incomplete = {key: value for key, value in result["reference"].items() if key != "action_target"}
+        self.assertEqual(check_response(incomplete)["status"], "invalid_fields")
+        scene["context"] = {"return_route": [0, 0, 1, 0]}
+        self.assertIsNone(self.graph_result(scene)["reference"]["action_target"])
+        scene["mission_brief"] = {"type": "deliver_supplies", "target_id": "drop_site", "payload_kg": 3}
+        result = self.graph_result(scene)
+        self.assertEqual(result["reference"]["next_step"], "return")
+        self.assertEqual(result["reference"]["task_status"], "pending")
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(check_response(result["reference"])["status"], "ok")
+        scene["vehicle_profile"]["can_transport"] = True
+        self.assertEqual(self.graph_result(scene)["reference"]["next_step"], "forward")
+        scene["mission_progress"] = {"destination_reached": True}
+        self.assertIsNone(self.graph_result(scene)["reference"]["next_step"])
+        scene["mission_progress"]["supplies_delivered"] = True
+        result = self.graph_result(scene)
+        self.assertEqual(result["reference"]["task_status"], "completed")
+        self.assertEqual(result["reference"]["next_step"], "await_instructions")
+        self.assertIsNone(result["reference"]["action_target"])
+        self.assertEqual(check_response(result["reference"])["status"], "ok")
+
+    def test_navigation_completion_uses_the_explicit_progress_record(self):
+        for kind, key in (("navigate_to_location", "destination_reached"), ("navigate_to_water", "entered_water")):
+            with self.subTest(kind=kind):
+                scene = self.graph_scene("G1")
+                scene["mission_brief"] = {"type": kind, "target_id": "destination"}
+                before = self.graph_result(scene)["reference"]
+                self.assertEqual((before["task_status"], before["next_step"]), ("pending", "forward"))
+                scene["mission_progress"] = {key: True}
+                after = self.graph_result(scene)["reference"]
+                self.assertEqual((after["task_status"], after["next_step"]), ("completed", "await_instructions"))
+                self.assertIsNone(after["action_target"])
+
+    def test_search_completion_waits_unless_return_is_required(self):
+        for done, status in (("K4", "find_target"), ("P4", "search")):
+            with self.subTest(done=done):
+                scene = self.graph_scene(done, "O4")
+                for legacy_flag in (True, False):
+                    scene["context"] = {"return_on_complete": legacy_flag}
+                    result = self.graph_result(scene)
+                    reference = result["reference"]
+                    self.assertEqual(reference["task_status"], status)
+                    self.assertEqual(reference["passability"], "cannot")
+                    self.assertEqual(reference["next_step"], "await_instructions")
+                    self.assertIsNone(reference["action_target"])
+                    self.assertIsNone(result["return_execution"])
+                    self.assertEqual(check_response(reference)["status"], "ok")
+                for overrides in ({"return_order": True}, {"remaining_budget": 0}, {"current_safety": [0, 0, 1, 0]}):
+                    scene["context"] = overrides
+                    result = self.graph_result(scene)
+                    self.assertEqual(result["reference"]["next_step"], "return")
+                    self.assertEqual(result["reference"]["action_target"], "base")
+        self.assertEqual(self.graph_result(self.graph_scene("K3"))["reference"]["next_step"], "alarm")
+        self.assertEqual(self.graph_result(self.graph_scene("P4", "T2"))["reference"]["next_step"], "check")
+
+    def test_graph_separates_forward_from_report(self):
+        scene = self.graph_scene("T4")
+        self.assertEqual(self.graph_result(scene)["reference"]["next_step"], "forward")
+        scene["vehicle_profile"]["equipment"] = ["target_ranging"]
+        self.assertEqual(self.graph_result(scene)["reference"]["next_step"], "alarm")
+        scene["mission_brief"]["max_position_error_m"] = 1
+        scene["measurements"] = {"target_position_error_m": {"value": 1.2, "source": "target_ranging"}}
+        self.assertEqual(self.graph_result(scene)["reference"]["next_step"], "forward")
+        scene["measurements"]["target_position_error_m"]["value"] = 0.8
+        self.assertEqual(self.graph_result(scene)["reference"]["next_step"], "alarm")
+
+    def test_graph_uses_only_available_observation_channels(self):
+        scene = self.graph_scene("T4", "V3", "F4")
+        scene["vehicle_profile"]["equipment"] = ["infrared", "backup_sensor"]
+        scene["entries"][0]["effect_sources"] = {"T.color": "record", "T.person": "infrared"}
+        result = self.graph_result(scene)
+        self.assertEqual(result["reference"]["task_status"], "find_target")
+        self.assertEqual(result["reference"]["next_step"], "forward")
+        scene["sensor_status"] = {"infrared": False}
+        self.assertEqual(self.graph_result(scene)["reference"]["task_status"], "find_clue")
+
     def test_catalog_vectors_match_historical_values_and_w2_calibration(self):
         old = json.loads(subprocess.check_output(["git", "-C", str(ROOT), "show", "ac86aff:main/scene_build/slot_design.json"]))
         for dimension in old["dimensions"]:
@@ -150,7 +288,7 @@ class ScoringTests(unittest.TestCase):
         self.assertIsNone(results[1]["correct"])
         self.assertEqual(score_records([scene],[],self.slots,self.options,self.config)[0]["status"],"not_called")
         self.assertEqual(check_response('{"next_step":"search","next_step":"return"}')["status"],"invalid_json")
-        self.assertEqual(check_response(dict(reference, agent_status="unknown"))["status"],"invalid_values")
+        self.assertEqual(check_response(dict(reference, agent_status="unknown"), graph=False)["status"],"invalid_values")
         wrong=dict(reference,next_step="return")
         row=score_records([scene],[dict(records[0],response=wrong)],self.slots,self.options,self.config)[0]
         self.assertFalse(row["correct"])

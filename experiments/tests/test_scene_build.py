@@ -17,6 +17,7 @@ class SceneBuildTests(unittest.TestCase):
     def setUp(self):
         self.slots, self.options = load_slots("main/scene_build/slot_design.json")
         self.config = yaml.safe_load((ROOT / "config/default_config.yaml").read_text())
+        self.config["structure_only"] = False
         self.prompts = {}
         for oid in self.options:
             for length in (15, 30):
@@ -36,15 +37,17 @@ class SceneBuildTests(unittest.TestCase):
             self.assertEqual(selection["W"], "W3")
             self.assertEqual(len(selection), 6)
             self.assertEqual(len({self.slots[s]["dimension"] for s in selection}), 3)
+            self.assertEqual(scene["mission_brief"], self.config["mission_brief"])
             identities.add(tuple(sorted(selection.items())))
         self.assertEqual(len(identities), 100)
 
     def test_full_small_space(self):
-        scenes, capacity = self.generate(scene_count=40, slot_count=1, dimension_count=1)
-        self.assertEqual(capacity, 40)
+        option_count = len(self.options)
+        scenes, capacity = self.generate(scene_count=option_count, slot_count=1, dimension_count=1)
+        self.assertEqual(capacity, option_count)
         self.assertEqual({s["entries"][0]["option"] for s in scenes}, set(self.options))
         with self.assertRaisesRegex(ValueError, "capacity"):
-            self.generate(scene_count=41, slot_count=1, dimension_count=1)
+            self.generate(scene_count=option_count + 1, slot_count=1, dimension_count=1)
 
     def test_length_does_not_change_semantics(self):
         short, _ = self.generate()

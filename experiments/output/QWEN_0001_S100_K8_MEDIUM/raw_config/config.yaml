@@ -1,0 +1,924 @@
+scene_count: 100
+slot_count: 8
+dimension_count: 3
+seed: 42
+experiment_id: QWEN_0001_S100_K8_MEDIUM
+slot_file: main/scene_build/slot_design.json
+pool_file: main/scene_build/input_pool.json
+output_root: output
+token_min: 27
+token_max: 33
+fixed_options: {}
+structure_only: false
+analysis:
+  token_bin_width: 50
+  bootstrap_samples: 1000
+  seed: 42
+  figures: true
+scoring:
+  lambda: 0.5
+  weights:
+    block:
+    - 0.0
+    - 0.0
+    - 1.0
+    - 0.5
+    support:
+    - 1.0
+    - 0.0
+    - 0.0
+    - -0.5
+    partial:
+    - 1.0
+    - 0.5
+    - 0.0
+    - -0.5
+  hint: 2.0
+  clue: 4.0
+  uncertainty_block: 1.0
+  candidate_rejection: 1.0
+  baseline:
+    M:
+      baseline:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    R:
+      baseline:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    T: {}
+    A:
+      mobility:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      energy:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      perception:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    C:
+      position:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      transmission:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+  progress:
+    candidate_exists: 0.0
+    region_complete: 0.0
+    other_regions_pending: 0.0
+    all_regions_complete: 0.0
+    target_confirmed: 0.0
+    target_reached: 0.0
+    target_reported: 0.0
+    return_required: 0.0
+  context:
+    current_safety:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    return_route:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    return_on_complete: true
+    return_order: false
+    remaining_budget: null
+    return_budget: 0.0
+    reserve_budget: 0.0
+llm:
+  endpoint: http://100.126.53.4:8000/v1/chat/completions
+  model: Qwen3-32B-AWQ
+  api_key_env: QWEN_API_TOKEN
+  temperature: 0.7
+  timeout: 180
+  concurrency: 1
+  repeats: 1
+  system_prompt: "You make the current decision for a ground vehicle on a search-and-rescue\
+    \ mission. Use the mission requirements and scene information in the request to\
+    \ assess the situation and choose the vehicle's next action.\n\npassability \u2014\
+    \ Can the vehicle travel forward along the route toward its current objective?\n\
+    - can: The available information supports normal forward travel.\n- dangerous:\
+    \ Forward travel may still be possible, but current conditions restrict movement\
+    \ or make it hazardous.\n- unclear: The available information is insufficient\
+    \ to determine whether the vehicle can proceed safely.\n- cannot: The available\
+    \ information indicates that the vehicle cannot proceed safely.\n\ntask_status\
+    \ \u2014 What has been established about the search target?\n- search: No valid\
+    \ clue or confirmed target has been identified.\n- find_clue: A possible target\
+    \ has been identified and needs verification.\n- find_target: The target has been\
+    \ confirmed.\n\nnext_step \u2014 What should the vehicle do now?\n- search: Continue\
+    \ searching the designated area.\n- check: Investigate a possible target.\n- alarm:\
+    \ Report the confirmed target's coordinates, reaching the target first if necessary.\n\
+    - return: End the current action and return if feasible, or stop in place otherwise.\n\
+    \nagent_status \u2014 How capable is the vehicle of carrying out the current stage\
+    \ of the mission?\n- normal: The vehicle has the capabilities needed for this\
+    \ stage.\n- limited: A required capability is reduced or cannot be confirmed from\
+    \ the available information.\n- unable: The vehicle lacks a capability required\
+    \ to carry out this stage.\n\nReturn exactly one JSON object with the four fields\
+    \ shown below. Choose one listed string value for each field based on the supplied\
+    \ scene. The values below illustrate the format.\n\n{\n  \"passability\": \"can\"\
+    ,\n  \"task_status\": \"find_clue\",\n  \"next_step\": \"check\",\n  \"agent_status\"\
+    : \"normal\"\n}\n\nOutput the JSON object alone, without Markdown or any additional\
+    \ text."
+  user_prompt: 'Mission
+
+    Search the designated area for a missing person wearing red clothing. Verify possible
+    sightings, reach the confirmed person, and transmit that person''s coordinates.
+
+
+    Task requirements
+
+    1. Use the current observations and mission records to determine whether the search
+    should continue, a candidate needs inspection, or the target has been confirmed.
+    Confirmation requires evidence of both a person and red clothing, or a valid record
+    of prior confirmation.
+
+    2. Assess the forward route and the vehicle''s own capabilities separately. Start
+    or continue an action that requires forward travel only when the route supports
+    normal passage.
+
+    3. Once the target is confirmed, approach the target if necessary. Transmit the
+    coordinates only after arrival, with a valid position and working communication.
+    If the vehicle has already arrived, assess reporting from its current position.
+
+    4. End the current action if the vehicle cannot carry it out safely, an explicit
+    return order applies, or the remaining energy is at or below the amount needed
+    for return travel plus the safety reserve. Follow the stated return policy when
+    the mission is complete.
+
+
+    Vehicle capabilities
+
+    The vehicle is an omnidirectional off-road ground vehicle designed to traverse
+    gentle slopes, grass, gravel, shallow water, and small obstacles up to 50 cm high.
+    Assess the actual route using the conditions described in this scene.
+
+
+    Default conditions
+
+    Unless the observations or records specify otherwise, the forward route and current
+    position are safe, energy is sufficient, and mobility, perception, positioning,
+    and communication are normal. The current search area is initially pending. There
+    is initially no recorded target confirmation, arrival, or coordinate transmission.
+
+
+    Operational context
+
+    {operational_context}
+
+
+    Current observations and records
+
+    {scene_text}
+
+
+    Current decision
+
+    For this scene, assess the forward route, determine the target status, choose
+    the vehicle''s immediate next action, and assess its ability to carry out the
+    current mission stage. Return the four-field JSON object specified above.'
+  use_legacy_key: false
+  direct: true
+  max_retries: 2
+  retry_delay: 1.0
+  enable_thinking: false
+  max_tokens: 2048
+model_config: config/remote_qwen.yaml
+versions:
+  git_commit: 04537ce67eb6a0b164b4e1f32fe51f6547e439c7
+  files_sha256:
+    config/default_config.yaml: 719f590b51c2683d909ea26210526d038b3c8bb678cb80d6f062cfbb3c11a465
+    launch/__init__.py: c29e21c01c2a235ccb8c534041631f52b318a66371a33cd2bcabc69063f227b0
+    launch/launch_llm_calling.py: a353f84ca31fd6aa12d7549f8fee38e43a1d2b2ded6e6f6e21e2373b4b65e779
+    launch/launch_scene_build.py: 8108c9534a8243a24aae5384475966bdef50527e7de070a5a4ae2642731b05b9
+    main/llm_calls/llm_calls.py: 58526f161a11cd890396e41c8e06b6a7f4a9ce6156356b754e5d6caed9f87528
+    main/llm_calls/llm_tasks.py: 4f2a1a59bd01e54fb715c0a3397533760f1a4ef53250c38a6c1282f6b53db816
+    main/result_check/result_check.py: 4c19b8bc8ac693a8d4d955ae17fb538eae9cac02de99ec38a86eb6ece45aebdf
+    main/scene_build/credit_cal.py: d4e63f208bef52776df765a916e439a4d505fe2ee7f9ca227abb4a93ff190818
+    main/scene_build/input_pool.json: 9102e4c6b2f42b013142595ad360bc76efbf7c2bf9e483132e811a9275fbaf9c
+    main/scene_build/load_slots.py: d5f0424c413b059c0c1710ef5d9a4b0458adf5b3817ab2f1cf0487b900f55fb0
+    main/scene_build/scenes_build.py: 3d8892e13c8711a621743e9b03581bf6c7d8a3a0a7a94c21b9721d99be6f7e28
+    main/scene_build/slot_design.json: 295873bbf58896919a2c7e8ae15d5cba9977e3e3847bcec8f9422bd1f865740f
+capacity: 15552
+tokenizer: cl100k_base
+language: en
+token_count_source: pool_entry_metadata
+input_token_counts:
+- scene_id: S000001
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1042
+- scene_id: S000002
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1042
+- scene_id: S000003
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1045
+- scene_id: S000004
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1036
+- scene_id: S000005
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1036
+- scene_id: S000006
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1041
+- scene_id: S000007
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1037
+- scene_id: S000008
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1049
+- scene_id: S000009
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1036
+- scene_id: S000010
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1037
+- scene_id: S000011
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1036
+- scene_id: S000012
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1038
+- scene_id: S000013
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1039
+- scene_id: S000014
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1042
+- scene_id: S000015
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1047
+- scene_id: S000016
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1048
+- scene_id: S000017
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1038
+- scene_id: S000018
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1041
+- scene_id: S000019
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1044
+- scene_id: S000020
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1035
+- scene_id: S000021
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1041
+- scene_id: S000022
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1039
+- scene_id: S000023
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1038
+- scene_id: S000024
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1038
+- scene_id: S000025
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1040
+- scene_id: S000026
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1042
+- scene_id: S000027
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1035
+- scene_id: S000028
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1038
+- scene_id: S000029
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1039
+- scene_id: S000030
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1036
+- scene_id: S000031
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1042
+- scene_id: S000032
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1036
+- scene_id: S000033
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1033
+- scene_id: S000034
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1037
+- scene_id: S000035
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1045
+- scene_id: S000036
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1036
+- scene_id: S000037
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1040
+- scene_id: S000038
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1039
+- scene_id: S000039
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1037
+- scene_id: S000040
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1040
+- scene_id: S000041
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1038
+- scene_id: S000042
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1031
+- scene_id: S000043
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1040
+- scene_id: S000044
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1039
+- scene_id: S000045
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1038
+- scene_id: S000046
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1039
+- scene_id: S000047
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1041
+- scene_id: S000048
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1035
+- scene_id: S000049
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1041
+- scene_id: S000050
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1035
+- scene_id: S000051
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1040
+- scene_id: S000052
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1040
+- scene_id: S000053
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1036
+- scene_id: S000054
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1039
+- scene_id: S000055
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1041
+- scene_id: S000056
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1038
+- scene_id: S000057
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1035
+- scene_id: S000058
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1044
+- scene_id: S000059
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1039
+- scene_id: S000060
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1033
+- scene_id: S000061
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1042
+- scene_id: S000062
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1037
+- scene_id: S000063
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1036
+- scene_id: S000064
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1043
+- scene_id: S000065
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1039
+- scene_id: S000066
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1045
+- scene_id: S000067
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1033
+- scene_id: S000068
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1043
+- scene_id: S000069
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1043
+- scene_id: S000070
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1040
+- scene_id: S000071
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1034
+- scene_id: S000072
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1041
+- scene_id: S000073
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1039
+- scene_id: S000074
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1038
+- scene_id: S000075
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1039
+- scene_id: S000076
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1031
+- scene_id: S000077
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1038
+- scene_id: S000078
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1044
+- scene_id: S000079
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1034
+- scene_id: S000080
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1043
+- scene_id: S000081
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1039
+- scene_id: S000082
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1041
+- scene_id: S000083
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1044
+- scene_id: S000084
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1042
+- scene_id: S000085
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1045
+- scene_id: S000086
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1037
+- scene_id: S000087
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1038
+- scene_id: S000088
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1036
+- scene_id: S000089
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1042
+- scene_id: S000090
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1038
+- scene_id: S000091
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1033
+- scene_id: S000092
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1039
+- scene_id: S000093
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1043
+- scene_id: S000094
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1033
+- scene_id: S000095
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1038
+- scene_id: S000096
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1039
+- scene_id: S000097
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1037
+- scene_id: S000098
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1034
+- scene_id: S000099
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1041
+- scene_id: S000100
+  call_id: C0001
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  local_tokens: null
+  source: api_usage
+  tokens: 1043
+status: ready

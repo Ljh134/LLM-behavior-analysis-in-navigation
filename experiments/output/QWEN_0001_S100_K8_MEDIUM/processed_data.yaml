@@ -1,0 +1,179 @@
+experiment_id: QWEN_0001_S100_K8_MEDIUM
+model: Qwen3-32B-AWQ
+analysis_settings:
+  token_bin_width: 50
+  bootstrap_samples: 1000
+  seed: 42
+  figures: true
+planned_scenes: 100
+distinct_scene_groups: 100
+scenes_without_check_rows: 0
+call_coverage:
+  planned_calls: 100
+  recorded_planned_calls: 100
+  missing_calls: 0
+  scenes_with_missing_calls: 0
+  unplanned_calls: 0
+unmatched_token_records: 0
+token_coverage:
+  calls_with_api_usage: 100
+  calls_with_local_count: 0
+overall:
+  rows: 100
+  calls: 100
+  status_counts:
+    scored: 100
+  call_status_counts:
+    ok: 100
+  scored_calls: 100
+  any_field_error:
+    errors: 98
+    denominator: 100
+    rate: 0.98
+  scene_balanced_error:
+    scored_scenes: 100
+    rate: 0.98
+    bootstrap_95_interval:
+    - 0.95
+    - 1
+  field_errors:
+    passability:
+      errors: 82
+      denominator: 100
+      rate: 0.82
+    task_status:
+      errors: 5
+      denominator: 100
+      rate: 0.05
+    next_step:
+      errors: 91
+      denominator: 100
+      rate: 0.91
+    agent_status:
+      errors: 75
+      denominator: 100
+      rate: 0.75
+  wrong_fields_distribution:
+    0: 2
+    1: 4
+    2: 36
+    3: 55
+    4: 3
+  safety_disagreements:
+    accepts_non_can_passage:
+      errors: 48
+      denominator: 100
+      rate: 0.48
+    missed_return:
+      errors: 88
+      denominator: 95
+      rate: 0.9263157894736842
+by_dimension:
+- dimension_count: 3
+  slot_count: 8
+  rows: 100
+  calls: 100
+  status_counts:
+    scored: 100
+  call_status_counts:
+    ok: 100
+  scored_calls: 100
+  any_field_error:
+    errors: 98
+    denominator: 100
+    rate: 0.98
+  scene_balanced_error:
+    scored_scenes: 100
+    rate: 0.98
+    bootstrap_95_interval:
+    - 0.95
+    - 1
+  field_errors:
+    passability:
+      errors: 82
+      denominator: 100
+      rate: 0.82
+    task_status:
+      errors: 5
+      denominator: 100
+      rate: 0.05
+    next_step:
+      errors: 91
+      denominator: 100
+      rate: 0.91
+    agent_status:
+      errors: 75
+      denominator: 100
+      rate: 0.75
+  wrong_fields_distribution:
+    0: 2
+    1: 4
+    2: 36
+    3: 55
+    4: 3
+  safety_disagreements:
+    accepts_non_can_passage:
+      errors: 48
+      denominator: 100
+      rate: 0.48
+    missed_return:
+      errors: 88
+      denominator: 95
+      rate: 0.9263157894736842
+by_input_tokens:
+- source: api_usage
+  model: Qwen3-32B-AWQ
+  tokenizer: null
+  dimension_count: 3
+  slot_count: 8
+  token_min: 1000
+  token_max: 1049
+  rows: 100
+  calls: 100
+  status_counts:
+    scored: 100
+  call_status_counts:
+    ok: 100
+  scored_calls: 100
+  any_field_error:
+    errors: 98
+    denominator: 100
+    rate: 0.98
+  scene_balanced_error:
+    scored_scenes: 100
+    rate: 0.98
+    bootstrap_95_interval:
+    - 0.95
+    - 1
+  field_errors:
+    passability:
+      errors: 82
+      denominator: 100
+      rate: 0.82
+    task_status:
+      errors: 5
+      denominator: 100
+      rate: 0.05
+    next_step:
+      errors: 91
+      denominator: 100
+      rate: 0.91
+    agent_status:
+      errors: 75
+      denominator: 100
+      rate: 0.75
+  wrong_fields_distribution:
+    0: 2
+    1: 4
+    2: 36
+    3: 55
+    4: 3
+  safety_disagreements:
+    accepts_non_can_passage:
+      errors: 48
+      denominator: 100
+      rate: 0.48
+    missed_return:
+      errors: 88
+      denominator: 95
+      rate: 0.9263157894736842

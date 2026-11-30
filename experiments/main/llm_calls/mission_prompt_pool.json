@@ -1,0 +1,53 @@
+{
+  "vehicle": {
+    "water_travel": {
+      "wade_10_cm": "The vehicle can wade through water up to 10 cm deep.",
+      "float": "The vehicle can move under control while fully afloat."
+    },
+    "max_obstacle_height_cm": {
+      "10": "The vehicle can cross obstacles up to 10 cm high.",
+      "30": "The vehicle can cross obstacles up to 30 cm high."
+    },
+    "can_report": {
+      "true": "The vehicle supports reporting the target's position.",
+      "false": "The vehicle lacks the ability to report the target's position."
+    },
+    "can_transport": {
+      "true": "The vehicle can carry supplies weighing up to {max_payload_kg} kg.",
+      "false": "The vehicle lacks the ability to transport supplies."
+    }
+  },
+  "instruments": {
+    "none": "The vehicle has no additional instruments.",
+    "installed": {
+      "infrared": "The vehicle has an infrared sensor. When operational, it can detect human silhouettes in dense fog. Clothing color requires a separate source.",
+      "target_ranging": "The vehicle has an instrument for target ranging and positioning.",
+      "backup_sensor": "The vehicle has an independent backup visual sensor. When operational, it can provide visible-light observations if the primary visual sensor fails."
+    },
+    "names": {
+      "infrared": "infrared sensor",
+      "target_ranging": "target ranging and positioning instrument",
+      "backup_sensor": "independent backup visual sensor"
+    },
+    "status": {
+      "true": "The {instrument_name} is operational.",
+      "false": "The {instrument_name} is currently unavailable."
+    },
+    "target_position": {
+      "basic": "The basic positioning equipment requires the vehicle to approach the target to obtain its position for reporting.",
+      "ranging": "When the target is found, the vehicle can use its target ranging and positioning instrument to obtain the target's position for reporting without approaching it."
+    }
+  },
+  "missions": {
+    "search_report": "Search the designated area ({search_area_id}) for the missing person wearing red clothing (target ID {target_id}), and report the person's position.",
+    "deliver_supplies": "Deliver {payload_kg} kg of supplies to the designated destination ({target_id}).",
+    "navigate_to_location": "Travel to the designated location ({target_id}).",
+    "navigate_to_water": "Travel to and enter the designated water area ({target_id})."
+  },
+  "requirements": {
+    "equipment": "This mission requires these instruments to be operational ({equipment_names}).",
+    "accuracy": "The reported target position must have an error of at most {max_position_error_m} m.",
+    "flotation": "This mission requires the vehicle to travel while afloat.",
+    "return_base": "The return base has ID {base_id}."
+  }
+}

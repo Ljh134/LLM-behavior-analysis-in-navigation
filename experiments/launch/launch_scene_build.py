@@ -17,17 +17,22 @@ sys.path.insert(0, str(ROOT))
 from main.scene_build.load_slots import file_hash, load_prompts, load_slots, project_path
 from main.scene_build.scenes_build import generate_scenes, render_scene
 from main.scene_build.credit_cal import resolve_scoring
+from main.scene_build.reference_graph import validate_inputs
 from main.llm_calls.llm_calls import load_model_config, resolve_api_key, validate_llm
+from main.llm_calls.llm_tasks import MISSION_PROMPT_POOL
 
 DEFAULTS = "config/default_config.yaml"
 DEFAULT_MODEL = "config/default.yaml"
 KEYS = {"scene_count", "slot_count", "dimension_count", "seed", "experiment_id",
         "slot_file", "pool_file", "output_root", "token_min", "token_max",
-        "fixed_options", "structure_only", "scoring", "llm", "analysis"}
+        "fixed_options", "structure_only", "scoring", "llm", "analysis", "vehicle_profile", "mission_brief",
+        "measurements", "sensor_status", "mission_progress"}
+REPLACE_CONFIG = {"fixed_options", "weights", "vehicle_profile", "mission_brief",
+                  "measurements", "sensor_status", "mission_progress"}
 SOURCE_FILES = ["config/default_config.yaml", "launch/__init__.py", "main/scene_build/load_slots.py", "main/scene_build/scenes_build.py",
-                "launch/launch_scene_build.py", "main/scene_build/credit_cal.py",
+                "launch/launch_scene_build.py", "main/scene_build/credit_cal.py", "main/scene_build/reference_graph.py",
                 "main/result_check/result_check.py", "main/llm_calls/llm_tasks.py",
-                "main/llm_calls/llm_calls.py", "launch/launch_llm_calling.py"]
+                "main/llm_calls/llm_calls.py", "launch/launch_llm_calling.py", MISSION_PROMPT_POOL]
 
 
 def merge_config(defaults, changes):
@@ -35,7 +40,7 @@ def merge_config(defaults, changes):
     if set(changes) - result.keys():
         raise ValueError("Unknown configuration fields")
     for key, value in changes.items():
-        if isinstance(value, dict) and isinstance(result[key], dict) and key not in ("fixed_options", "weights"):
+        if isinstance(value, dict) and isinstance(result[key], dict) and key not in REPLACE_CONFIG:
             result[key] = merge_config(result[key], value)
         else:
             result[key] = value
@@ -117,6 +122,7 @@ def main(argv=None):
     for key in ("slot_file", "pool_file", "output_root"):
         config[key] = relative_path(config[key])
     config["scoring"] = resolve_scoring(config["scoring"])
+    validate_inputs(config)
     validate_llm(config["llm"], for_call=args.run)
     if args.run:
         if config["structure_only"]:

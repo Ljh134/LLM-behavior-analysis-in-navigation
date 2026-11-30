@@ -80,6 +80,8 @@ def generate_scenes(slots, options, prompts, config):
             entries.append({"slot": sid, "option": oid,
                             "input_prompt": None if config["structure_only"] else text_rng.choice(eligible[oid])})
         scene = {"scene_id": f"S{index:06d}", "dimension": dimensions, "entries": entries}
+        scene.update({key: config[key] for key in ("vehicle_profile", "mission_brief") if key in config})
+        scene.update({key: config[key] for key in ("measurements", "sensor_status", "mission_progress") if config.get(key)})
         if not config["structure_only"]:
             render_scene(scene, slots, options, prompts)
         scenes.append(scene)
@@ -97,7 +99,8 @@ def render_scene(scene, slots, options, prompts):
         if prompt is None or prompt["option"] != oid:
             raise ValueError(f"Missing or mismatched prompt for {oid}")
         selection[sid] = oid
-        texts.append(prompt["text"])
+        context = ", ".join(f"{key}={entry[key]}" for key in ("source", "scope", "effect_sources") if key in entry)
+        texts.append(f"[{context}] {prompt['text']}" if context else prompt["text"])
     if list(selection) != ordered_selection(selection, slots, options):
         raise ValueError("Scene order differs from the generation rule")
     return "\n".join(texts)

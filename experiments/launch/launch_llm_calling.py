@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT))
 from main.scene_build.load_slots import file_hash, load_slots, load_prompts, project_path, read_json
 from main.scene_build.credit_cal import resolve_scoring
 from main.result_check.result_check import score_records
-from main.llm_calls.llm_tasks import build_task
+from main.llm_calls.llm_tasks import MISSION_PROMPT_POOL, build_task, load_mission_prompts
 from main.llm_calls.llm_calls import call_model, resolve_api_key, validate_llm
 
 
@@ -39,6 +39,9 @@ def load_batch(batch):
     required = {"main/scene_build/load_slots.py", "main/scene_build/scenes_build.py", "main/scene_build/credit_cal.py",
                 "main/result_check/result_check.py", "main/llm_calls/llm_tasks.py", "main/llm_calls/llm_calls.py",
                 "launch/launch_llm_calling.py", config["slot_file"]}
+    if "mission_brief" in config:
+        required.add("main/scene_build/reference_graph.py")
+        required.add(MISSION_PROMPT_POOL)
     hashes = config["versions"]["files_sha256"]
     if not required.issubset(hashes):
         raise ValueError("Batch predates scoring version capture; generate a new batch")
@@ -73,12 +76,17 @@ def run_batch(batch, mode="score", overrides=None, overwrite=False, show_progres
             raise ValueError("Structure-only scenes cannot be sent to a model")
         config["llm"].update(overrides or {})
         validate_llm(config["llm"], for_call=True)
+        # Check references before preparing requests or reading credentials.
+        for row in score_records(scenes, [], slots, options, config["scoring"]):
+            reference = row["reference_data"]
+            if "graph" in reference and reference["status"] != "ok":
+                raise ValueError(f"No complete reference under the active output contract: {row['scene_id']}")
         key = resolve_api_key(config["llm"])
         _, prompts = load_prompts(config["pool_file"], options)
-        tasks = [(scene["scene_id"], f"C{repeat + 1:04d}", build_task(scene, slots, options, prompts, config))
+        mission_prompts = load_mission_prompts() if "mission_brief" in config else None
+        tasks = [(scene["scene_id"], f"C{repeat + 1:04d}",
+                  build_task(scene, slots, options, prompts, config, mission_prompts=mission_prompts))
                  for scene in scenes for repeat in range(config["llm"]["repeats"])]
-        # Validate every reference before any external request is sent.
-        score_records(scenes, [], slots, options, config["scoring"])
         records = []
         config["input_token_counts"] = []
         # Reserve the raw file exclusively so two launches cannot send the same batch.

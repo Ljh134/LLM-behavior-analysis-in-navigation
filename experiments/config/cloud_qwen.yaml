@@ -1,0 +1,13 @@
+# Qwen AI Platform (China), standard API key and OpenAI-compatible Chat Completions.
+endpoint: https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions
+model: qwen3.5-27b
+api_key_env: QWEN_CLOUD_API_KEY
+use_legacy_key: false
+temperature: 0.7
+timeout: 180
+max_retries: 2
+retry_delay: 1.0
+enable_thinking: false
+max_tokens: 2048
+concurrency: 1
+repeats: 1

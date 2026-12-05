@@ -7,6 +7,7 @@ from copy import deepcopy
 from itertools import product
 import json
 from pathlib import Path
+import re
 import sys
 from tempfile import TemporaryDirectory
 
@@ -16,15 +17,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from launch.launch_llm_calling import write_atomic
-from launch.launch_scene_build import DEFAULTS, SOURCE_FILES, versions
+from launch.launch_scene_build import DEFAULTS, SOURCE_FILES, relative_path, versions
 from main.llm_calls.llm_calls import load_model_config, validate_llm
 from main.llm_calls.llm_tasks import build_task, load_mission_prompts
 from main.scene_build.credit_cal import evaluate_scene, resolve_scoring
 from main.scene_build.load_slots import load_prompts, load_slots
 from main.scene_build.scenes_build import generate_scenes, ordered_selection
 
-MODEL_CONFIG = "config/remote_qwen.yaml"
-PILOT = "QWEN_0002"
+DEFAULT_MODEL_CONFIG = "config/remote_qwen.yaml"
+DEFAULT_EXPERIMENT_ID = "QWEN_0002"
 BACKGROUNDS = tuple(product(("G1", "G2"), ("H1", "H3")))
 
 
@@ -113,8 +114,8 @@ def diagnostic_scenes(config, slots, options):
     return scenes, pairs
 
 
-def prepare(config):
-    destination = ROOT / "output" / PILOT
+def prepare(config, *, model_config, experiment_id):
+    destination = ROOT / "output" / experiment_id
     if destination.exists():
         raise FileExistsError(destination)
     frozen = versions(config)
@@ -133,8 +134,8 @@ def prepare(config):
     destination.parent.mkdir(parents=True, exist_ok=True)
     actions = Counter()
     unique_scenes = set()
-    with TemporaryDirectory(prefix=f".{PILOT}-", dir=destination.parent) as temp:
-        staged = Path(temp) / PILOT
+    with TemporaryDirectory(prefix=f".{experiment_id}-", dir=destination.parent) as temp:
+        staged = Path(temp) / experiment_id
         for name, settings, scenes, capacity, pairs in batches:
             expected = {case["scene_id"]: case["expected_next_step"] for pair in pairs for case in pair["cases"]}
             if len(scenes) != settings["scene_count"]:
@@ -154,8 +155,8 @@ def prepare(config):
             raw = staged / name / "raw_config"
             raw.mkdir(parents=True)
             recorded = dict(
-                settings, experiment_id=f"{PILOT}_{name}", output_root=f"output/{PILOT}",
-                model_config=MODEL_CONFIG, versions=frozen, capacity=capacity, status="ready",
+                settings, experiment_id=f"{experiment_id}_{name}", output_root=f"output/{experiment_id}",
+                model_config=model_config, versions=frozen, capacity=capacity, status="ready",
                 tokenizer=pool["tokenizer"], language=pool["language"],
                 token_count_source="pool_entry_metadata", input_token_counts=[],
             )
@@ -170,18 +171,23 @@ def prepare(config):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("files", "prepare"))
+    parser.add_argument("--model-config", default=DEFAULT_MODEL_CONFIG, help="Model YAML relative to experiments/")
+    parser.add_argument("--experiment-id", default=DEFAULT_EXPERIMENT_ID, help="Parent directory name under output/")
     args = parser.parse_args()
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", args.experiment_id):
+        parser.error("--experiment-id may contain only letters, digits, underscores and hyphens")
+    model_config = relative_path(args.model_config)
     config = yaml.safe_load((ROOT / DEFAULTS).read_text())
     if args.mode == "files":
-        paths = {*SOURCE_FILES, config["slot_file"], config["pool_file"], MODEL_CONFIG,
+        paths = {*SOURCE_FILES, config["slot_file"], config["pool_file"], model_config,
                  Path(__file__).resolve().relative_to(ROOT).as_posix()}
         print("\n".join(sorted(paths)))
         return
     config.update(scene_count=20, slot_count=6, token_min=27, token_max=33,
                   seed=42, fixed_options={}, structure_only=False)
-    config["llm"].update(load_model_config(ROOT / MODEL_CONFIG), concurrency=1, repeats=1, temperature=0.7)
+    config["llm"].update(load_model_config(ROOT / model_config), concurrency=1, repeats=1, temperature=0.7)
     config["scoring"] = resolve_scoring(config["scoring"])
-    prepare(config)
+    prepare(config, model_config=model_config, experiment_id=args.experiment_id)
 
 
 if __name__ == "__main__":

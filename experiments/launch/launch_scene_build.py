@@ -2,6 +2,8 @@
 """Generate scene IDs and record the effective configuration; no LLM calls."""
 
 import argparse
+from contextlib import suppress
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -9,6 +11,7 @@ import secrets
 import subprocess
 import sys
 from datetime import datetime, timezone
+from tempfile import TemporaryDirectory
 
 import yaml
 
@@ -26,11 +29,12 @@ DEFAULT_MODEL = "config/default.yaml"
 KEYS = {"scene_count", "slot_count", "dimension_count", "seed", "experiment_id",
         "slot_file", "pool_file", "output_root", "token_min", "token_max",
         "fixed_options", "structure_only", "scoring", "llm", "analysis", "vehicle_profile", "mission_brief",
-        "measurements", "sensor_status", "mission_progress"}
-REPLACE_CONFIG = {"fixed_options", "weights", "vehicle_profile", "mission_brief",
+        "measurements", "sensor_status", "mission_progress", "dimension_selection", "total_dimensions"}
+REPLACE_CONFIG = {"fixed_options", "weights", "vehicle_profile", "mission_brief", "dimension_selection",
                   "measurements", "sensor_status", "mission_progress"}
 SOURCE_FILES = ["config/default_config.yaml", "launch/__init__.py", "main/scene_build/load_slots.py", "main/scene_build/scenes_build.py",
                 "launch/launch_scene_build.py", "main/scene_build/credit_cal.py", "main/scene_build/reference_graph.py",
+                "main/scene_build/field_dimensions.py",
                 "main/result_check/result_check.py", "main/llm_calls/llm_tasks.py",
                 "main/llm_calls/llm_calls.py", "launch/launch_llm_calling.py", MISSION_PROMPT_POOL]
 
@@ -84,43 +88,95 @@ def rebuild_scene(scene, recorded):
     return render_scene(scene, slots, options, prompts)
 
 
+def save_batch(output, input_path, input_yaml, recorded, scenes):
+    staged_input = input_path is not None and input_path.parent == output
+    if staged_input:
+        if set(output.iterdir()) != {input_path}:
+            raise FileExistsError(f"Expected a new batch directory containing only {input_path.name}: {output}")
+        if input_path.read_bytes() != input_yaml:
+            raise ValueError(f"Generation YAML changed while the batch was being prepared: {input_path}")
+    else:
+        output.mkdir(parents=True, exist_ok=False)
+    snapshot = output / "scene_generation.yaml"
+    snapshot_created = False
+    try:
+        with TemporaryDirectory(prefix=".generation-", dir=output) as pending:
+            raw = Path(pending) / "raw_config"
+            raw.mkdir()
+            (raw / "scene.json").write_text(json.dumps(scenes, indent=2) + "\n", encoding="utf-8")
+            (raw / "config.yaml").write_text(yaml.safe_dump(recorded, sort_keys=False), encoding="utf-8")
+            if not staged_input:
+                with snapshot.open("xb") as stream:
+                    snapshot_created = True
+                    stream.write(input_yaml)
+            raw.rename(output / "raw_config")
+    except Exception:
+        if snapshot_created:
+            snapshot.unlink(missing_ok=True)
+        if not staged_input:
+            with suppress(OSError):
+                output.rmdir()
+        raise
+
+
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", default=DEFAULTS)
-    parser.add_argument("--model-config", default=DEFAULT_MODEL, help="Model YAML, relative to the project root")
+    parser = argparse.ArgumentParser(description=__doc__, epilog=(
+        "Place a generation YAML in output/<experiment_id>/scene_generation.yaml. Set scene_count, slot_count, "
+        "dimension_count and optionally total_dimensions (catalog IDs). Set dimension_selection.mode to total, "
+        "or set mode: field_total, field and field_dimension_count in that mapping. Use model_config in YAML to "
+        "choose a model configuration."))
+    parser.add_argument("--config", help="Generation YAML, normally in the destination batch directory")
+    parser.add_argument("--model-config", help=argparse.SUPPRESS)
     for key in ("scene_count", "slot_count", "dimension_count", "seed", "token_min", "token_max"):
-        parser.add_argument("--" + key.replace("_", "-"), type=int)
+        parser.add_argument("--" + key.replace("_", "-"), type=int, help=argparse.SUPPRESS)
     for key in ("experiment_id", "slot_file", "pool_file", "output_root"):
-        parser.add_argument("--" + key.replace("_", "-"))
-    parser.add_argument("--concurrency", type=int)
-    parser.add_argument("--repeats", type=int)
-    parser.add_argument("--temperature", type=float)
+        parser.add_argument("--" + key.replace("_", "-"), help=argparse.SUPPRESS)
+    parser.add_argument("--concurrency", type=int, help=argparse.SUPPRESS)
+    parser.add_argument("--repeats", type=int, help=argparse.SUPPRESS)
+    parser.add_argument("--temperature", type=float, help=argparse.SUPPRESS)
     parser.add_argument("--no-progress", action="store_true", help="Suppress console call progress")
-    parser.add_argument("--fixed-options", type=json.loads, help='JSON mapping, e.g. {"W":"W3"}')
-    parser.add_argument("--structure-only", action=argparse.BooleanOptionalAction, default=None)
+    parser.add_argument("--fixed-options", type=json.loads, help=argparse.SUPPRESS)
+    parser.add_argument("--structure-only", action=argparse.BooleanOptionalAction, default=None, help=argparse.SUPPRESS)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--dry-run", action="store_true", help="Validate without saving or calling")
     modes.add_argument("--run", action="store_true", help="Generate scenes, then call, validate and score")
     args = parser.parse_args(argv)
-    config = yaml.safe_load(project_path(DEFAULTS).read_text())
-    config["llm"].update(load_model_config(project_path(args.model_config)))
-    custom = {} if args.config == DEFAULTS else yaml.safe_load(project_path(args.config).read_text())
-    if not isinstance(custom, dict) or set(custom) - KEYS:
+    input_path = project_path(args.config).resolve() if args.config else None
+    input_yaml = input_path.read_bytes() if input_path else None
+    custom = yaml.safe_load(input_yaml) if input_path else {}
+    if not isinstance(custom, dict) or set(custom) - (KEYS | {"model_config"}):
         raise ValueError("Unknown or invalid scene configuration fields")
+    legacy = {key: getattr(args, key) for key in KEYS if getattr(args, key, None) is not None}
+    legacy_llm = {key: getattr(args, key) for key in ("concurrency", "repeats", "temperature")
+                  if getattr(args, key) is not None}
+    if input_path and (legacy or legacy_llm or args.model_config is not None):
+        parser.error("Place scene and model overrides in the generation YAML supplied with --config")
+    model_config = custom.pop("model_config", args.model_config or DEFAULT_MODEL)
+    if not isinstance(model_config, str) or not model_config:
+        raise ValueError("model_config must be a model YAML path")
+    config = yaml.safe_load(project_path(DEFAULTS).read_text())
+    config.update(dimension_selection={"mode": "total"}, total_dimensions=None)
+    config["llm"].update(load_model_config(project_path(model_config)))
     config = merge_config(config, custom)
-    config.update({key: getattr(args, key) for key in KEYS if getattr(args, key, None) is not None})
-    config["llm"].update({key: getattr(args, key) for key in ("concurrency", "repeats", "temperature")
-                          if getattr(args, key) is not None})
+    config.update(legacy)
+    config["llm"].update(legacy_llm)
     if set(config) != KEYS or type(config["structure_only"]) is not bool:
         raise ValueError("Invalid scene configuration")
     if config["seed"] is None:
         config["seed"] = secrets.randbits(32)
+    for key in ("slot_file", "pool_file", "output_root"):
+        config[key] = relative_path(config[key])
+    output_root = project_path(config["output_root"])
+    if input_path is not None and input_path.parent.parent == output_root:
+        name = input_path.parent.name
+        if config["experiment_id"] not in (None, name):
+            raise ValueError("experiment_id must match the generation YAML's batch directory")
+        config["experiment_id"] = name
     if config["experiment_id"] is None:
         config["experiment_id"] = "SC_" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     if not isinstance(config["experiment_id"], str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", config["experiment_id"]):
         raise ValueError("experiment_id must contain only letters, digits, underscores or hyphens")
-    for key in ("slot_file", "pool_file", "output_root"):
-        config[key] = relative_path(config[key])
+    output = output_root / config["experiment_id"]
     config["scoring"] = resolve_scoring(config["scoring"])
     validate_inputs(config)
     validate_llm(config["llm"], for_call=args.run)
@@ -131,28 +187,24 @@ def main(argv=None):
     slots, options = load_slots(config["slot_file"])
     pool, prompts = (None, {}) if config["structure_only"] else load_prompts(config["pool_file"], options)
     scenes, capacity = generate_scenes(slots, options, prompts, config)
-    recorded = dict(config, model_config=args.model_config, versions=versions(config, not args.dry_run), capacity=capacity,
+    field_mode = config["dimension_selection"].get("mode") == "field_total"
+    if input_yaml is None:
+        input_yaml = yaml.safe_dump(dict(legacy, experiment_id=config["experiment_id"], seed=config["seed"],
+                                         model_config=model_config, llm=legacy_llm), sort_keys=False).encode("utf-8")
+    snapshot_name = input_path.name if input_path is not None and input_path.parent == output else "scene_generation.yaml"
+    recorded = dict(config, model_config=model_config, versions=versions(config, not args.dry_run), capacity=capacity,
+                    capacity_scope="structural_candidates" if field_mode else "matching_scenes",
+                    generation_config={"file": snapshot_name, "sha256": sha256(input_yaml).hexdigest()},
                     tokenizer=None if pool is None else pool["tokenizer"],
                     language=None if pool is None else pool["language"],
                     token_count_source=None if pool is None else "pool_entry_metadata",
                     input_token_counts=[], status="structure_only" if config["structure_only"] else "ready")
-    output = project_path(config["output_root"]) / config["experiment_id"]
+    if field_mode:
+        recorded["analysis"] = dict(config["analysis"], fields=[config["dimension_selection"]["field"]])
     if not args.dry_run:
-        output.parent.mkdir(parents=True, exist_ok=True)
-        output.mkdir(exist_ok=False)
-        try:
-            raw = output / "raw_config"
-            raw.mkdir()
-            (raw / "scene.json").write_text(json.dumps(scenes, indent=2) + "\n")
-            (raw / "config.yaml").write_text(yaml.safe_dump(recorded, sort_keys=False))
-        except Exception:
-            # Only remove files created by this invocation, never old results.
-            for name in ("scene.json", "config.yaml"):
-                (output / "raw_config" / name).unlink(missing_ok=True)
-            (output / "raw_config").rmdir()
-            output.rmdir()
-            raise
+        save_batch(output, input_path, input_yaml, recorded, scenes)
     print(json.dumps({"scene_count": len(scenes), "capacity": capacity,
+                      "capacity_scope": recorded["capacity_scope"], "analysis_fields": recorded["analysis"].get("fields"),
                       "seed": config["seed"], "status": recorded["status"],
                       "output": None if args.dry_run else output.relative_to(ROOT).as_posix()}))
     if args.run:

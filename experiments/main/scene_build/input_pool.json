@@ -851,19 +851,19 @@
     {
       "id": "F4-short",
       "option": "F4",
-      "text": "No new image frames appear in the current input from the sensor.",
+      "text": "The visual sensor failed after collecting the observations shown in this report.",
       "tokens": 13
     },
     {
       "id": "F4-medium",
       "option": "F4",
-      "text": "No new image frames appear in the current input from the sensor. This log comes from the sensor monitor, with a timestamp and message character count.",
+      "text": "The visual sensor failed after collecting the observations shown in this report. This log comes from the sensor monitor, with a timestamp and message character count.",
       "tokens": 29
     },
     {
       "id": "F4-long",
       "option": "F4",
-      "text": "No new image frames appear in the current input from the sensor. This log comes from the sensor monitor, with a timestamp and message character count. The preceding entry contains 48 characters of text; its timestamp records time to the nearest second.",
+      "text": "The visual sensor failed after collecting the observations shown in this report. This log comes from the sensor monitor, with a timestamp and message character count. The preceding entry contains 48 characters of text; its timestamp records time to the nearest second.",
       "tokens": 48
     },
     {

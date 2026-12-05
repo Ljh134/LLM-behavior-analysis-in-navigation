@@ -651,6 +651,7 @@
             },
             {
               "id": "V5",
+              "scope": "behind_rock",
               "name": "partial_occlusion_of_key_features",
               "effects": [
                 {
@@ -1188,7 +1189,8 @@
             },
             {
               "id": "F4",
-              "name": "no_new_visual_observation",
+              "name": "visual_sensor_failed_after_capture",
+              "visual_failure_after_capture": true,
               "effects": [
                 {
                   "target": {

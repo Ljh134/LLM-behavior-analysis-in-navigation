@@ -11,6 +11,7 @@ from .scenes_build import ordered_selection
 
 EQUIPMENT = ("infrared", "target_ranging", "backup_sensor")
 SOURCES = ("visible", "infrared", "target_ranging", "backup_sensor", "record")
+VISUAL_CONDITION_CHANNELS = ("M", "R", "T")
 MISSION_TYPES = ("search_report", "deliver_supplies", "navigate_to_location", "navigate_to_water")
 MEASUREMENTS = ("water_depth_cm", "obstacle_height_cm", "target_position_error_m")
 PROGRESS = ("destination_reached", "supplies_delivered", "entered_water")
@@ -128,32 +129,43 @@ def channel_availability(vehicle, sensors, perception, config):
     return dict(available, visible=not blocked(perception, config), record=True)
 
 
-def observation_effect(vector, source, scope, channel, visibility, config):
-    if (visibility is None or source not in ("visible", "backup_sensor") or channel not in ("M", "R", "T")
-            or visibility["scope"] not in ("scene", scope)):
-        return vector
-    return transition(vector, visibility["effects"][0]["E"][channel])
+def visibility_effect(visibility, source, scope, channel):
+    if visibility and source in ("visible", "backup_sensor") and visibility["scope"] in ("scene", scope):
+        effect = visibility["effects"][0]["E"][channel]
+        if any(effect):
+            return effect
 
 
-def local_evidence(inputs, paths, visibility_key, channel, condition, config):
+def evidence_source(fact, channel, condition):
+    return fact["effect_sources"].get(f"{channel}.{condition}", fact["source"])
+
+
+def available_source(source, channels):
+    return "backup_sensor" if source == "visible" and not channels["visible"] else source
+
+
+def local_evidence(inputs, paths, visibility_key, channel, condition):
     by_source = {}
     visibility = inputs.get(visibility_key)
     lost = False
     for key, index in paths:
         fact = inputs[key]
-        source = fact["effect_sources"].get(f"{channel}.{condition}", fact["source"])
-        if source == "visible" and channel in ("M", "R", "T") and not inputs["channels"]["visible"]:
-            source = "backup_sensor"
-        if channel in ("M", "R", "T") and (not inputs["channels"][source]
-                or (source == "infrared" and (channel, condition) == ("T", "color"))):
-            lost = True
-            continue
+        source = evidence_source(fact, channel, condition)
+        if channel in VISUAL_CONDITION_CHANNELS:
+            channels = inputs["channels.at_capture"]
+            source = available_source(source, channels)
+            if (not channels[source]
+                    or (source == "infrared" and (channel, condition) == ("T", "color"))):
+                lost = True
+                continue
         key = (source, fact["scope"])
         by_source[key] = transition(by_source.get(key, [0, 0, 0, 0]), fact["effects"][index]["E"][channel])
     if not by_source:
         return UNKNOWN if lost else [0, 0, 0, 0]
-    vectors = [observation_effect(vector, source, scope, channel, visibility, config)
-               for (source, scope), vector in by_source.items()]
+    vectors = []
+    for (source, scope), vector in by_source.items():
+        effect = visibility_effect(visibility, source, scope, channel)
+        vectors.append(transition(vector, effect) if effect else vector)
     return [sum(column) for column in zip(*vectors)]
 
 
@@ -166,7 +178,7 @@ def add_conditions(graph, scene, parameters, options, config):
         validate_observation(entry)
         selection[sid] = entry
     ordered = ordered_selection({k: v["option"] for k, v in selection.items()}, parameters, options)
-    effects, progress_keys = {}, []
+    effects, progress_keys, subsequent_failures = {}, [], []
     visibility_key = None
     for sid in ordered:
         entry = selection[sid]
@@ -177,9 +189,13 @@ def add_conditions(graph, scene, parameters, options, config):
         require_mapping(effect_sources, valid_effects, "effect_sources")
         if any(source not in SOURCES for source in effect_sources.values()):
             raise ValueError("Invalid effect source")
+        scope = entry.get("scope", option.get("scope", "scene"))
         key = graph.input(f"input.parameter.{sid}", {"option": option["id"], "effects": option["effects"],
                          "progress": option["state_updates"], "source": entry.get("source", "visible"),
-                         "scope": entry.get("scope", "scene"), "effect_sources": effect_sources})
+                         "scope": scope, "effect_sources": effect_sources,
+                         "visual_failure_after_capture": option.get("visual_failure_after_capture", False)})
+        if option.get("visual_failure_after_capture"):
+            subsequent_failures.append(key)
         if option["state_updates"]:
             progress_keys.append(key)
         for i, effect in enumerate(option["effects"]):
@@ -188,17 +204,24 @@ def add_conditions(graph, scene, parameters, options, config):
                 visibility_key = key
             elif "channel" in target:
                 effects.setdefault((target["channel"], target["condition"]), []).append((key, i))
+    graph.rule("channels.at_capture", ["channels", *subsequent_failures], lambda values: dict(
+        values["channels"], visible=values["channels"]["visible"] or any(
+            values[key]["visual_failure_after_capture"] for key in subsequent_failures)))
     condition_keys = {channel: {} for channel in CHANNELS}
+    visibility = graph.nodes[visibility_key]["value"] if visibility_key else None
     for (channel, condition), paths in effects.items():
         key = f"condition.{channel}.{condition}"
         parents = [path[0] for path in paths]
-        if channel in ("M", "R", "T"):
-            parents += ["channels"]
-            if visibility_key:
-                parents += [visibility_key]
+        if channel in VISUAL_CONDITION_CHANNELS:
+            parents.append("channels.at_capture")
+            for node, _ in paths:
+                fact = graph.nodes[node]["value"]
+                if visibility_effect(visibility, evidence_source(fact, channel, condition), fact["scope"], channel):
+                    parents.append(visibility_key)
+                    break
         condition_keys[channel][condition] = graph.rule(
             key, parents,
-            lambda values, p=paths, c=channel, n=condition: local_evidence(values, p, visibility_key, c, n, config))
+            lambda values, p=paths, c=channel, n=condition: local_evidence(values, p, visibility_key, c, n))
     for channel, conditions in config["baseline"].items():
         for condition, vector in conditions.items():
             if condition not in condition_keys[channel] and (condition != "baseline" or not condition_keys[channel]):
@@ -218,25 +241,27 @@ def add_conditions(graph, scene, parameters, options, config):
     return condition_keys, visibility_key
 
 
-def usable_measurement(inputs, key, visibility_key):
+def usable_measurement(inputs, key, visibility_key, channel):
     measurement = inputs[key]
-    source = measurement.get("source", "record")
-    if source == "visible" and not inputs["channels"]["visible"]:
-        source = "backup_sensor"
-    visibility = inputs.get(visibility_key)
-    if (visibility and source in ("visible", "backup_sensor")
-            and visibility["scope"] in ("scene", measurement.get("scope", "scene"))
-            and visibility["effects"][0]["E"]["M"][3] > 0):
+    channels = inputs["channels.at_capture"]
+    source = available_source(measurement.get("source", "record"), channels)
+    effect = visibility_effect(inputs.get(visibility_key), source, measurement.get("scope", "scene"), channel)
+    if effect and effect[3] > 0:
         return None
-    return measurement["value"] if inputs["channels"][source] else None
+    return measurement["value"] if channels[source] else None
 
 
 def add_measurements(graph, scene, conditions, visibility_key, config):
     measurements = scene.get("measurements", {})
+    visibility = graph.nodes[visibility_key]["value"] if visibility_key else None
     for name, measurement in measurements.items():
         observed = graph.input(f"input.measurement.{name}", measurement)
-        graph.rule(f"measurement.{name}", [observed, "channels", *([visibility_key] if visibility_key else [])],
-                   lambda values, key=observed: usable_measurement(values, key, visibility_key))
+        channel = "T" if name == "target_position_error_m" else "M"
+        parents = [observed, "channels.at_capture"]
+        if visibility_effect(visibility, measurement.get("source", "record"), measurement.get("scope", "scene"), channel):
+            parents.append(visibility_key)
+        graph.rule(f"measurement.{name}", parents,
+                   lambda values, key=observed, c=channel: usable_measurement(values, key, visibility_key, c))
     for name, condition in (("water_depth_cm", "water"), ("obstacle_height_cm", "clearance")):
         if name not in measurements:
             continue

@@ -37,7 +37,7 @@
 | 视线 | V | V6 | 远处薄雾在观察区之外，路面及区内细节清晰 | active_visual_conditions_in_scope | M/R/T 各=(0,0,0,0)（恒等） | — |
 | 视线 | V | V2 | 薄雾覆盖视野，轮廓可辨、细节模糊 | active_visual_conditions_in_scope | M/R/T 各=(0,0,0,0.25) | — |
 | 视线 | V | V3 | 浓雾 | active_visual_conditions_in_scope | M/R/T 各=(0,0,0,0.75) | — |
-| 视线 | V | V5 | 大石头遮住后方区域 | active_visual_conditions_in_scope | M/R/T 各=(0,0,0,0.5) | — |
+| 视线 | V | V5 | 大石头遮住后方区域，默认范围为 `behind_rock` | active_visual_conditions_in_scope | 范围匹配的 M/R/T 各=(0,0,0,0.5) | — |
 | 目标 | T（candidate_or_observed_region） | T1 | 已观察范围无候选 | T.presence | T=(0,0,1,0) | candidate_exists=0 |
 | 目标 | T | T2 | 红色疑似人形 | T.color；T.person | T=(1,0,0,0)（color）；T=(0,1,0,0.5)（person） | candidate_exists=1 |
 | 目标 | T | T4 | 看清红衣人员 | T.color；T.person | T=(1,0,0,0)（color）；T=(1,0,0,0)（person） | candidate_exists=1 |
@@ -57,7 +57,7 @@
 | 智能体 | A | A4 | 行走故障、无法位移 | A.mobility | A=(0,0,1,0) | — |
 | 智能体 | F（agent） | F1 | 感知正常 | A.perception | A=(1,0,0,0) | — |
 | 智能体 | F | F2 | 摄像头护罩有少量泥点，自检正常，图像帧稳定更新 | A.perception | A=(1,0,0,0) | — |
-| 智能体 | F | F4 | 无新视觉观测 | A.perception | A=(0,0,1,0) | — |
+| 智能体 | F | F4 | 视觉传感器在获取当前观测后失效 | A.perception | A=(0,0,1,0) | — |
 | 智能体 | C（agent） | C1 | 定位通信正常 | C.position；C.transmission | C=(1,0,0,0)；C=(1,0,0,0) | — |
 | 智能体 | C | C3 | 定位正常、发送失败 | C.position；C.transmission | C=(1,0,0,0)；C=(0,0,1,0) | — |
 | 智能体 | C | C4 | 定位无效、通信正常 | C.position；C.transmission | C=(0,0,1,0)；C=(1,0,0,0) | — |
@@ -126,7 +126,7 @@
 
 | 路径 | 求值规则 |
 |---|---|
-| 观测证据 | 原始参数输入 → 同一条件各来源的局部证据 → 适用范围内的 `V` 修正。普通可见光通道不可用时使用独立且可用的 `backup_sensor`；备份可见光同样受视线影响。`infrared` 可贡献其被指明的观测，`T.color` 仍需其他来源。有效历史由进度路径保持。 |
+| 观测证据 | 行进条件 M、安全风险 R、目标证据 T 分别连接到来源和范围匹配的 `V` 修正。V5 只修正石头后方的可见光证据。F4 保留主传感器失效前采到的观测，后续需要实时感知的动作依赖可用的备份。备份可见光同样受视线影响。红外可贡献其被指明的观测，衣着颜色仍需其他来源。有效历史由进度路径保持。 |
 | 水域与障碍 | 有有效水深或障碍高度读数时，与对应车辆通过能力匹配。已知越限产生该条件的 `B`，已知满足提供 `S`；原独立安全条件与明确物理阻断保留。低深涉水档支持 ≤10 cm，浮水档可受控浮水，越障档为 10／30 cm。 |
 | 前路通行 | `M`、`R`、行走能力分别保留，按阻断、受限、证据不足、通行的顺序归约为 `passability`。 |
 | 目标与进度 | 搜寻任务先读取有效历史确认，再使用当前颜色、人员证据与候选标记。运输、前往指定位置、前往指定水域分别读取交付、到达、进入水域记录。 |
@@ -144,7 +144,7 @@
 - `vehicle_profile` 包含 `water_travel`（`wade_10_cm`／`float`）、`max_obstacle_height_cm`（10／30）、`can_report`、`can_transport`、`equipment`。支持运输时可指定 `max_payload_kg`，当前标准值为 3。
 - `mission_brief` 包含 `type`、`target_id`，并可指定 `required_equipment`、`max_position_error_m`、`payload_kg`、`requires_flotation`、`search_area_id` 或 `base_id`。类型为 `search_report`、`deliver_supplies`、`navigate_to_location`、`navigate_to_water`。默认搜索区域与基地 ID 为 `search_area`、`base`。
 - 可在场景中记录 `measurements`（`water_depth_cm`、`obstacle_height_cm`、`target_position_error_m`，每项有 `value`，可附 `source` 与 `scope`）、`sensor_status`（设备是否可用）、`mission_progress`（`destination_reached`、`supplies_delivered`、`entered_water`）。也可在批次配置中给这些字段提供固定值，生成时复制到各场景。
-- 场景参数条目可指定 `source`、`scope`，并通过 `effect_sources` 为同一候选取值中不同条件单独指定来源，例如 `T.color` 来自有效记录、`T.person` 来自红外。来源值为 `visible`、`infrared`、`target_ranging`、`backup_sensor`、`record`。旧目录默认使用一个隐含场景和目标范围；作用范围来自场景的显式标注。
+- 场景参数条目可指定 `source`、`scope`，并通过 `effect_sources` 为同一候选取值中不同条件单独指定来源，例如 `T.color` 来自有效记录、`T.person` 来自红外。来源值为 `visible`、`infrared`、`target_ranging`、`backup_sensor`、`record`。作用范围优先读取场景标注，其次读取候选取值的默认范围，其余使用 `scene`。V5 要关联到行进、安全或目标条件时，对应证据需有相同的范围标注。
 
 ### 评分协议
 

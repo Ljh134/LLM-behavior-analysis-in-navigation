@@ -165,6 +165,49 @@ class ScoringTests(unittest.TestCase):
         scene["sensor_status"] = {"infrared": False}
         self.assertEqual(self.graph_result(scene)["reference"]["task_status"], "find_clue")
 
+    def test_rock_occlusion_only_affects_conditions_behind_it(self):
+        conditions = {"G1": ("M", "surface"), "D1": ("R", "rockfall"), "T4": ("T", "person")}
+        for occluded in (None, *conditions):
+            with self.subTest(occluded=occluded):
+                scene = self.graph_scene(*conditions, "V5")
+                for entry in scene["entries"]:
+                    if entry["option"] == occluded:
+                        entry["scope"] = "behind_rock"
+                result = self.graph_result(scene)
+                for option, (channel, condition) in conditions.items():
+                    affected = option == occluded
+                    expected = [0.5, 0, 0, 1] if affected else [1, 0, 0, 0]
+                    self.assertEqual(result["Q"][channel][condition], expected)
+                    parents = result["graph"]["nodes"][f"condition.{channel}.{condition}"]["inputs"]
+                    self.assertEqual("input.parameter.V" in parents, affected)
+
+    def test_occlusion_does_not_hide_recorded_measurements(self):
+        scene = self.graph_scene("V5")
+        scene["measurements"] = {
+            "water_depth_cm": {"value": 8, "source": "record", "scope": "behind_rock"},
+            "obstacle_height_cm": {"value": 7, "source": "visible", "scope": "behind_rock"},
+            "target_position_error_m": {"value": 0.8, "source": "visible"},
+        }
+        nodes = self.graph_result(scene)["graph"]["nodes"]
+        self.assertEqual(nodes["measurement.water_depth_cm"]["value"], 8)
+        self.assertNotIn("input.parameter.V", nodes["measurement.water_depth_cm"]["inputs"])
+        self.assertIsNone(nodes["measurement.obstacle_height_cm"]["value"])
+        self.assertEqual(nodes["measurement.target_position_error_m"]["value"], 0.8)
+
+    def test_post_capture_sensor_failure_preserves_evidence_but_prevents_new_observations(self):
+        scene = self.graph_scene("G1", "D1", "T4", "F4", "V1")
+        scene["measurements"] = {"obstacle_height_cm": {"value": 8, "source": "visible"}}
+        result = self.graph_result(scene)
+        nodes = result["graph"]["nodes"]
+        self.assertFalse(nodes["channels"]["value"]["visible"])
+        self.assertTrue(nodes["channels.at_capture"]["value"]["visible"])
+        self.assertEqual(nodes["measurement.obstacle_height_cm"]["value"], 8)
+        self.assertEqual(result["reference"], {"passability": "can", "task_status": "find_target",
+                                               "next_step": "return", "agent_status": "unable",
+                                               "action_target": "base"})
+        scene["vehicle_profile"]["equipment"] = ["backup_sensor"]
+        self.assertEqual(self.graph_result(scene)["reference"]["next_step"], "forward")
+
     def test_catalog_vectors_match_historical_values_and_w2_calibration(self):
         old = json.loads(subprocess.check_output(["git", "-C", str(ROOT), "show", "ac86aff:main/scene_build/slot_design.json"]))
         for dimension in old["dimensions"]:

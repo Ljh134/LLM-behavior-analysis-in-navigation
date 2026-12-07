@@ -64,13 +64,10 @@ def validate_inputs(scene):
             or ("width_cm" in vehicle and (not nonnegative(vehicle["width_cm"]) or vehicle["width_cm"] == 0))
             or ("max_payload_kg" in vehicle and not nonnegative(vehicle["max_payload_kg"]))):
         raise ValueError("Invalid vehicle_profile values")
-    require_mapping(brief, {"type", "target_id", "required_equipment", "max_position_error_m",
-                            "payload_kg", "requires_flotation", "search_area_id", "base_id"}, "mission_brief")
+    require_mapping(brief, {"type", "required_equipment", "max_position_error_m",
+                            "payload_kg", "requires_flotation"}, "mission_brief")
     if brief.get("type") not in MISSION_TYPES or not equipment_list(brief.get("required_equipment", [])):
         raise ValueError("Invalid mission type or equipment requirements")
-    for key in ("target_id", "search_area_id", "base_id"):
-        if (key == "target_id" or key in brief) and not (isinstance(brief.get(key), str) and brief[key].strip()):
-            raise ValueError(f"Mission {key} must be a nonempty ID")
     for key in ("payload_kg", "max_position_error_m"):
         if key in brief and not nonnegative(brief[key]):
             raise ValueError(f"Invalid mission {key}")
@@ -362,11 +359,10 @@ def mission_match(vehicle, brief, channels):
 
 def action_plan(brief, progress, mission_progress, task, reporting):
     kind = brief["type"]
-    target = brief["target_id"]
     if kind == "search_report":
         finished = bool(progress["target_reported"] or (task == "search" and progress["all_regions_complete"]))
         if finished:
-            return {"action": "await_instructions", "target": None, "complete": True}
+            return {"action": "await_instructions", "complete": True}
         if task == "find_target":
             action = "alarm" if reporting["position_ready"] or progress["target_reached"] else "forward"
         elif task == "find_clue":
@@ -374,14 +370,12 @@ def action_plan(brief, progress, mission_progress, task, reporting):
         else:
             pending = not progress["region_complete"] or progress["other_regions_pending"]
             action = "search" if pending else None
-            target = brief.get("search_area_id", "search_area") if pending else None
-        return {"action": action, "target": target, "complete": False}
+        return {"action": action, "complete": False}
     if task == "completed":
-        return {"action": "await_instructions", "target": None, "complete": True}
+        return {"action": "await_instructions", "complete": True}
     if kind == "deliver_supplies" and mission_progress.get("destination_reached"):
-        return {"action": None, "target": None, "complete": False}
-    action = "forward"
-    return {"action": action, "target": target, "complete": False}
+        return {"action": None, "complete": False}
+    return {"action": "forward", "complete": False}
 
 
 def reporting_status(values, conditions, config):
@@ -495,11 +489,8 @@ def build_graph_reference(scene, parameters, options, config):
                   "next_step": "action.selected", "agent_status": "state.agent_status"}
     for field, key in references.items():
         graph.rule(f"output.{field}", [key], lambda v, k=key: v[k][0])
-    graph.rule("output.action_target", ["action.selected", "action.plan", "action.return_execution", brief],
-               lambda v: (v[brief].get("base_id", "base") if v["action.return_execution"] == "return" else
-                          None if v["action.selected"][0] in ("return", None) else v["action.plan"]["target"]))
     values, order = graph.evaluate()
-    reference = {field: values[f"output.{field}"] for field in (*references, "action_target")}
+    reference = {field: values[f"output.{field}"] for field in references}
     q = {channel: {name: values[key] for name, key in keys.items()} for channel, keys in conditions.items()}
     return {"status": "undefined_reference" if reference["next_step"] is None else "ok",
             "reference": reference, "graph": {"nodes": graph.nodes, "order": order}, "Q": q,

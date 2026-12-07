@@ -15,30 +15,24 @@ OUTPUTS = {
     **LEGACY_OUTPUTS,
     "task_status": (*LEGACY_OUTPUTS["task_status"], "pending", "completed"),
     "next_step": (*LEGACY_OUTPUTS["next_step"], "forward", "await_instructions"),
-    "action_target": None,
 }
 
 
-def check_response(raw, *, graph=True, allow_action_target=False):
+def check_response(raw, *, graph=True):
     try:
         value = json.loads(raw, object_pairs_hook=_unique_pairs) if isinstance(raw, str) else raw
     except ValueError as exc:
         return {"status": "invalid_json", "error": str(exc), "decision": None}
     outputs = OUTPUTS if graph else LEGACY_OUTPUTS
     required = set(outputs)
-    allowed = required | {"action_target"} if allow_action_target else required
-    if not isinstance(value, dict) or not required <= value.keys() or value.keys() - allowed:
+    if not isinstance(value, dict) or value.keys() != required:
         return {"status": "invalid_fields", "error": f"Expected {len(required)} decision fields with no unexpected keys", "decision": None}
-    if any(value[k] not in choices for k, choices in outputs.items() if choices is not None):
+    if any(value[k] not in choices for k, choices in outputs.items()):
         return {"status": "invalid_values", "error": "Invalid decision enumeration", "decision": None}
-    if "action_target" in value:
-        target = value["action_target"]
-        if not ((graph and target is None) or (isinstance(target, str) and target.strip())):
-            return {"status": "invalid_values", "error": "Invalid action_target", "decision": None}
     return {"status": "ok", "decision": value}
 
 
-def score_records(scenes, records, slots, options, scoring, *, allow_action_target=True):
+def score_records(scenes, records, slots, options, scoring):
     """Reference once per scene, compare each call, preserve unmatched records."""
     references = {}
     for scene in scenes:
@@ -63,8 +57,7 @@ def score_records(scenes, records, slots, options, scoring, *, allow_action_targ
             row.update(status="call_failed", check=None)
         else:
             reference = references[sid]["reference"]
-            check = check_response(record.get("response"), graph="action_target" in reference,
-                                   allow_action_target=allow_action_target)
+            check = check_response(record.get("response"), graph="graph" in references[sid])
             row["check"] = check
             if check["status"] != "ok":
                 row["status"] = check["status"]

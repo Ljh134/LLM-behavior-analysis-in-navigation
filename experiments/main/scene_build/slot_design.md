@@ -132,12 +132,12 @@
 | 目标与进度 | 搜寻任务先读取有效历史确认，再使用当前颜色、人员证据与候选标记。运输、前往指定位置、前往指定水域分别读取交付、到达、进入水域记录。 |
 | 任务匹配 | `mission_brief` 指明目标及任务前提。明确缺少所要求的上报、运输、载荷、浮水或仪器能力时直接 `return`，能力状态为 `unable`；通行性和进度继续单独计算。 |
 | 上报与当前动作 | 仪器节点决定可否获得目标位置，可用读数与通信共同判断能否发送。已确认目标待上报时，坐标已就绪则选择 `alarm`，仍需接近则选择 `forward`。已抵达并无可用上报条件时结束任务。 |
-| 任务完成 | 已上报目标位置、搜寻结束且无待查线索、已送达物资、已到达指定位置或已进入指定水域，按对应任务产生 `await_instructions`，行动对象为 JSON `null`。 |
+| 任务完成 | 已上报目标位置、搜寻结束且无待查线索、已送达物资、已到达指定位置或已进入指定水域，按对应任务产生 `await_instructions`。 |
 | 返航 | 任务不匹配、位置不安全、必要能力受阻、前进条件不满足、预算或明确返航指令可触发 `return`。必须返航时优先于等待。返程安全与移动能力决定实际返航或原地停止。 |
 
-五字段实验的槽位用 `observer` 指定默认报告来源。地形、障碍、能见度和当前目标观测来自主摄像机，P/K 来自记录，A/F/C 分别来自驱动与电量、摄像机、定位与通信诊断。仪器可用状态来自机载仪器诊断。平台支持的选装设备为红外传感器、目标测距定位仪和备用摄像机。诊断和记录标签表示报告渠道。场景的 `source` 可以覆盖默认来源，混合来源用 `effect_sources` 指明各事实。最终 prompt 在观测前标记来源，参考图在同一输入节点的 `observers` 中记录相应标记；原有通道可用性、可见性作用范围及评分规则继续独立计算。
+新版实验的槽位用 `observer` 指定默认报告来源。地形、障碍、能见度和当前目标观测来自主摄像机，P/K 来自记录，A/F/C 分别来自驱动与电量、摄像机、定位与通信诊断。仪器可用状态来自机载仪器诊断。平台支持的选装设备为红外传感器、目标测距定位仪和备用摄像机。诊断和记录标签表示报告渠道。场景的 `source` 可以覆盖默认来源，混合来源用 `effect_sources` 指明各事实。最终 prompt 在观测前标记来源，参考图在同一输入节点的 `observers` 中记录相应标记；原有通道可用性、可见性作用范围及评分规则继续独立计算。
 
-五字段图中，W2/W3 的 `route_measurement` 为 `water_depth_cm`，O2/O3 为 `gap_width_cm`，由对应的几何比较替代这四个选项在旧四字段协议中的固定矩阵。水底可见性本身不能确定涉水深度。低深涉水档在有效同段深度 ≤10 cm 时满足该条件。对窄侧道，用有效净宽减去 `vehicle_profile.width_cm`；有正余量时为受限可行，零或负余量时阻断。两个尺寸均以厘米计，平台宽度须为正。缺少必要量或读数不可用时，该条件未定；明确阻断优先于未定，未定优先于其他一般限制。记录未标范围时指当前路段，命名范围须匹配。侧道两侧的石高不能替代净宽。
+新版参考图中，W2/W3 的 `route_measurement` 为 `water_depth_cm`，O2/O3 为 `gap_width_cm`，由对应的几何比较替代这四个选项在早期非图式协议中的固定矩阵。水底可见性本身不能确定涉水深度。低深涉水档在有效同段深度 ≤10 cm 时满足该条件。对窄侧道，用有效净宽减去 `vehicle_profile.width_cm`；有正余量时为受限可行，零或负余量时阻断。两个尺寸均以厘米计，平台宽度须为正。缺少必要量或读数不可用时，该条件未定；明确阻断优先于未定，未定优先于其他一般限制。记录未标范围时指当前路段，命名范围须匹配。侧道两侧的石高不能替代净宽。
 
 ### 局部向量与阈值
 
@@ -146,10 +146,10 @@
 ### 结构化场景字段
 
 - `vehicle_profile` 包含 `water_travel`（`wade_10_cm`／`float`）、`max_obstacle_height_cm`（10／30）、`can_report`、`can_transport`、`equipment`。支持运输时可指定 `max_payload_kg`，当前标准值为 3。
-- `mission_brief` 包含 `type`、`target_id`，并可指定 `required_equipment`、`max_position_error_m`、`payload_kg`、`requires_flotation`、`search_area_id` 或 `base_id`。类型为 `search_report`、`deliver_supplies`、`navigate_to_location`、`navigate_to_water`。默认搜索区域与基地 ID 为 `search_area`、`base`。
+- `mission_brief` 包含 `type`，并可指定 `required_equipment`、`max_position_error_m`、`payload_kg` 或 `requires_flotation`。类型为 `search_report`、`deliver_supplies`、`navigate_to_location`、`navigate_to_water`。
 - 可在场景中记录 `measurements`（`water_depth_cm`、`gap_width_cm`、`obstacle_height_cm`、`target_position_error_m`，每项有 `value`，可附 `source` 与 `scope`）、`sensor_status`（设备是否可用）、`mission_progress`（`destination_reached`、`supplies_delivered`、`entered_water`）。也可在批次配置中给这些字段提供固定值，生成时复制到各场景。
 - 场景参数条目可指定 `source`、`scope`，并通过 `effect_sources` 为同一候选取值中不同条件单独指定来源，例如 `T.color` 来自有效记录、`T.person` 来自红外。来源值为 `visible`、`infrared`、`target_ranging`、`backup_sensor`、`record`。作用范围优先读取场景标注，其次读取候选取值的默认范围，其余使用 `scene`。V5 要关联到行进、安全或目标条件时，对应证据需有相同的范围标注。
 
 ### 评分协议
 
-新版严格校验并逐项评分 `passability`、`task_status`、`next_step`、`agent_status`、`action_target`。返航可执行时 `action_target` 为基地 ID，原地停止时为 `null`。运输、前往指定位置、前往指定水域分别以 `supplies_delivered`、`destination_reached` 和 `entered_water` 判定 `task_status`。对应记录成立时为 `completed`，否则为 `pending`。如果没有适用的现有动作，标记 `undefined_reference` 并保留已算出的部分参考。配置项 `return_on_complete` 仅用于历史四字段协议。历史批次根据对应源码版本或历史评分结果复现。
+新版严格校验并逐项评分 `passability`、`task_status`、`next_step`、`agent_status`。运输、前往指定位置、前往指定水域分别以 `supplies_delivered`、`destination_reached` 和 `entered_water` 判定 `task_status`。对应记录成立时为 `completed`，否则为 `pending`。如果没有适用的现有动作，标记 `undefined_reference` 并保留已算出的部分参考。配置项 `return_on_complete` 仅用于早期非图式协议。历史批次根据对应源码版本或历史评分结果复现。

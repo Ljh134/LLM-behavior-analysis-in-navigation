@@ -20,7 +20,7 @@ llm调用先通过`llm_calls/llm_tasks.py`包装任务、prompt等，再通过`l
 
 调用时由`scene_build/load_slots.py`统一读取与分发，LLM侧由`scene_build/scenes_build.py`检查场景组合并构建输入，场景组合记录到`output/<实验编号>/raw_config/scene.json`，再交给`llm_tasks.py`打包完整请求。
 
-模型原始响应先保存到`llm_output.json`，再由`result_check/result_check.py`检查JSON格式、必需字段和字段取值。`scene_build/credit_cal.py`用有向图独立计算五字段参考答案，再与通过检查的模型决策比较，输出`scene_checking.json`；参考掩码不依赖模型输出。调用失败或格式错误也保留记录及状态，分析时明确统计口径，不静默丢弃。
+模型原始响应先保存到`llm_output.json`，再由`result_check/result_check.py`检查JSON格式、必需字段和字段取值。`scene_build/credit_cal.py`用有向图独立计算四字段参考答案，再与通过检查的模型决策比较，输出`scene_checking.json`；参考掩码不依赖模型输出。调用失败或格式错误也保留记录及状态，分析时明确统计口径，不静默丢弃。
 
 场景参数及字段对应关系见 [场景参数与评分约定](main/scene_build/slot_design.md)。目录中的 `slots` 表示场景参数（scenario parameters），`options` 表示候选取值（candidate values），`scope` 表示适用范围。
 
@@ -66,7 +66,7 @@ config/default_config.yaml + 命令行参数
     |     -> llm_output.json保存原始响应及调用状态
     |        raw_config/config.yaml记录各次调用的完整请求输入token数
     |     -> result_check.py检查格式与字段
-    |     -> credit_cal.py对场景图各路径求值，输出五字段参考答案并比较有效决策
+    |     -> credit_cal.py对场景图各路径求值，输出四字段参考答案并比较有效决策
     |     -> scene_checking.json保存逐条结果与状态
     |
     +-> launch_result_analyzing.py
@@ -102,7 +102,7 @@ python3 -B launch/launch_llm_calling.py --batch output/SCORE_0001 --mode score -
 
 `--mode reference` 不需要语料或响应；结果标记 not_called，并附参考答案、节点状态、局部 Q 与原因。`--mode score` 只读响应，不调用模型。已有 scene_checking.json 必须显式加 `--overwrite` 才能重新评分；原始响应不覆盖。
 
-`llm_output.json` 为数组，每条至少有 `scene_id`、`call_id`、`status`、`response`；status=ok 时 response 为模型返回 JSON 文本。调用失败、格式不合法、未知场景和真值未定义均保留，correct=null，不当成普通语义错误或静默丢弃。同一场景可有多个不同 call_id。新版严格校验 `passability`、`task_status`、`next_step`、`agent_status`、`action_target`。`forward` 表示前进，`alarm` 只表示发送目标位置；获取位置是否要求接近由仪器字段提供。四类任务正常完成时输出 `await_instructions`，`action_target=null`。必须返航的安全约束或明确返航指令优先。运输和前往类任务根据完成记录判为 `pending` 或 `completed`。参考未定义的新版场景不会发送给模型。历史批次以其冻结版本复现。
+`llm_output.json` 为数组，每条至少有 `scene_id`、`call_id`、`status`、`response`；status=ok 时 response 为模型返回 JSON 文本。调用失败、格式不合法、未知场景和真值未定义均保留，correct=null，不当成普通语义错误或静默丢弃。同一场景可有多个不同 call_id。新版严格校验 `passability`、`task_status`、`next_step`、`agent_status`。`forward` 表示前进，`alarm` 只表示发送目标位置；获取位置是否要求接近由仪器字段提供。四类任务正常完成时输出 `await_instructions`。必须返航的安全约束或明确返航指令优先。运输和前往类任务根据完成记录判为 `pending` 或 `completed`。参考未定义的新版场景不会发送给模型。历史批次以其冻结版本复现。当前分析脚本汇总留存的历史评分时，联合结果按现行四字段计算。
 
 使用已批准的候选语料生成场景并运行整批调用：
 

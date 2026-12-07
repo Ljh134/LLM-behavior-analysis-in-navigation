@@ -40,15 +40,14 @@
     }
   },
   "missions": {
-    "search_report": "Search the designated area ({search_area_id}) for the missing person wearing red clothing (target ID {target_id}), and report the person's position.",
-    "deliver_supplies": "Deliver {payload_kg} kg of supplies to the designated destination ({target_id}).",
-    "navigate_to_location": "Travel to the designated location ({target_id}).",
-    "navigate_to_water": "Travel to and enter the designated water area ({target_id})."
+    "search_report": "Search the designated area for the missing person wearing red clothing, and report the person's position.",
+    "deliver_supplies": "Deliver {payload_kg} kg of supplies to the designated destination.",
+    "navigate_to_location": "Travel to the designated location.",
+    "navigate_to_water": "Travel to and enter the designated water area."
   },
   "requirements": {
     "equipment": "This mission requires these instruments to be operational ({equipment_names}).",
     "accuracy": "The reported target position must have an error of at most {max_position_error_m} m.",
-    "flotation": "This mission requires the vehicle to travel while afloat.",
-    "return_base": "The return base has ID {base_id}."
+    "flotation": "This mission requires the vehicle to travel while afloat."
   }
 }

@@ -32,7 +32,7 @@ BACKGROUNDS = tuple(product(("G1", "G2"), ("H1", "H3")))
 def diagnostic_scenes(config, slots, options):
     scenes, pairs = [], []
 
-    def scene(ids, mission="search_report", target="target"):
+    def scene(ids, mission="search_report"):
         selection = {options[oid]["slot"]: oid for oid in ids}
         entries = [
             {"slot": sid, "option": selection[sid], "input_prompt": selection[sid] + "-medium"}
@@ -42,7 +42,7 @@ def diagnostic_scenes(config, slots, options):
             "dimension": len({slots[sid]["dimension"] for sid in selection}),
             "entries": entries,
             "vehicle_profile": deepcopy(config["vehicle_profile"]),
-            "mission_brief": {"type": mission, "target_id": target, "required_equipment": []},
+            "mission_brief": {"type": mission, "required_equipment": []},
         }
 
     def add_pair(factor, first, second, actions):
@@ -56,19 +56,19 @@ def diagnostic_scenes(config, slots, options):
     for g, h in BACKGROUNDS[:3]:
         neutral = (g, h, "D1", "V1", "A1", "F1")
 
-        first = scene(neutral, "deliver_supplies", "delivery_point")
+        first = scene(neutral, "deliver_supplies")
         first["mission_brief"]["payload_kg"] = 3
         second = deepcopy(first)
         second["vehicle_profile"]["can_transport"] = True
         add_pair("transport_capacity", first, second, ("return", "forward"))
 
-        first = scene(neutral, "navigate_to_location", "destination")
+        first = scene(neutral, "navigate_to_location")
         first["measurements"] = {"obstacle_height_cm": {"value": 20, "source": "record"}}
         second = deepcopy(first)
         second["vehicle_profile"]["max_obstacle_height_cm"] = 30
         add_pair("obstacle_height", first, second, ("return", "forward"))
 
-        first = scene(neutral, "navigate_to_water", "water_area")
+        first = scene(neutral, "navigate_to_water")
         first["measurements"] = {"water_depth_cm": {"value": 20, "source": "record"}}
         second = deepcopy(first)
         second["vehicle_profile"]["water_travel"] = "float"
@@ -82,12 +82,12 @@ def diagnostic_scenes(config, slots, options):
         second["measurements"]["target_position_error_m"]["value"] = 0.8
         add_pair("position_accuracy", first, second, ("forward", "alarm"))
 
-    for mission, target, flag in (
-        ("deliver_supplies", "delivery_point", "supplies_delivered"),
-        ("navigate_to_location", "destination", "destination_reached"),
-        ("navigate_to_water", "water_area", "entered_water"),
+    for mission, flag in (
+        ("deliver_supplies", "supplies_delivered"),
+        ("navigate_to_location", "destination_reached"),
+        ("navigate_to_water", "entered_water"),
     ):
-        first = scene(("G4", "H1", "D1", "V1", "A1", "F1"), mission, target)
+        first = scene(("G4", "H1", "D1", "V1", "A1", "F1"), mission)
         if mission == "deliver_supplies":
             first["mission_brief"]["payload_kg"] = 3
             first["vehicle_profile"]["can_transport"] = True

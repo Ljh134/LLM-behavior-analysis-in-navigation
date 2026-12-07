@@ -18,7 +18,7 @@ def load_mission_prompts():
 
 def render_mission_inputs(scene, pool):
     profile = scene["vehicle_profile"]
-    brief = {"search_area_id": "search_area", "base_id": "base", "payload_kg": 3, **scene["mission_brief"]}
+    brief = {"payload_kg": 3, **scene["mission_brief"]}
     sensors = scene.get("sensor_status", {})
     equipment = profile["equipment"]
     vehicle = pool["vehicle"]
@@ -49,7 +49,6 @@ def render_mission_inputs(scene, pool):
         brief_text.append(requirements["accuracy"].format(**brief))
     if brief.get("requires_flotation"):
         brief_text.append(requirements["flotation"])
-    brief_text.append(requirements["return_base"].format(**brief))
     return {"vehicle_profile": "\n".join(profile_text), "mission_brief": "\n".join(brief_text),
             "instrument_description": "\n".join(instrument_text)}
 
@@ -59,7 +58,7 @@ def build_task(scene, slots, options, prompts, config, *, mission_prompts=None):
     graph_scene = has_graph_inputs(scene)
     template = llm.get("user_prompt", "")
     if graph_scene and "{mission_brief}" not in template:
-        raise ValueError("Graph scenes require the five-field user prompt")
+        raise ValueError("Graph scenes require the structured mission user prompt")
     text = render_scene(scene, slots, options, prompts)
     context = dict(config["scoring"]["context"], **scene.get("context", {}))
     context_text = []
@@ -92,7 +91,7 @@ def build_task(scene, slots, options, prompts, config, *, mission_prompts=None):
             if "mission_progress" in scene:
                 text += f"\n[{SOURCE_LABELS['record']}] mission_progress: " + json.dumps(scene["mission_progress"])
         elif "{mission_brief}" in template:
-            raise ValueError("The five-field prompt requires a vehicle profile and mission brief")
+            raise ValueError("The structured mission prompt requires a vehicle profile and mission brief")
         user = template.format(operational_context="\n".join(context_text), scene_text=text, **fields)
     else:
         user = "\n".join(context_text) + "\nObservations:\n" + text

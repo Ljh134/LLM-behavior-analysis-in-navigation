@@ -10,7 +10,7 @@ from statistics import mean
 
 import yaml
 
-from main.result_check.result_check import LEGACY_OUTPUTS, OUTPUTS
+from main.result_check.result_check import OUTPUTS
 from main.scene_build.load_slots import project_path, read_json
 
 
@@ -64,13 +64,14 @@ def make_row(check, scene, tokens, batch_model):
     decision = (check.get("check") or {}).get("decision") or {}
     matches = check.get("field_matches") or {}
     if status == "scored":
-        expected = OUTPUTS if "action_target" in reference else LEGACY_OUTPUTS
-        if set(matches) != set(expected) or any(type(match) is not bool for match in matches.values()):
+        if (matches.keys() != reference.keys() or not set(FIELDS) <= matches.keys()
+                or any(type(match) is not bool for match in matches.values())):
             raise ValueError(f"Invalid field_matches for {check['scene_id']}/{check['call_id']}")
         if check.get("correct") is not all(matches.values()):
             raise ValueError(f"Inconsistent correctness for {check['scene_id']}/{check['call_id']}")
         if scene is None:
             raise ValueError(f"Scored call references missing scene: {check['scene_id']}")
+        matches = {field: matches[field] for field in FIELDS}
     else:
         matches = {}
 
@@ -86,7 +87,7 @@ def make_row(check, scene, tokens, batch_model):
         "tokenizer": counts.get("tokenizer"),
         "api_input_tokens": token_count(counts.get("tokens")) if counts.get("source") == "api_usage" else None,
         "local_input_tokens": token_count(counts.get("local_tokens")),
-        "correct": check["correct"] if status == "scored" else None,
+        "correct": all(matches.values()) if status == "scored" else None,
         "wrong_fields": sum(not match for match in matches.values()) if status == "scored" else None,
     }
     for field in FIELDS:

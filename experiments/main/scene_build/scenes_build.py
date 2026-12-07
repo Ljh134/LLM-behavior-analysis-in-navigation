@@ -45,7 +45,7 @@ def field_filter(config, slots, options, catalog_dimensions):
     if type(count) is not int or not 0 <= count <= config["dimension_count"]:
         raise ValueError("Require 0 <= field_dimension_count <= dimension_count")
     if not {"vehicle_profile", "mission_brief"} <= config.keys():
-        raise ValueError("Field dimension selection requires the five-field reference graph")
+        raise ValueError("Field dimension selection requires the structured mission reference graph")
     exact = dimension_set(selection.get("related_dimensions"), count, catalog_dimensions, "related_dimensions")
     budget = selection.get("max_candidates", max(10000, 50 * config["scene_count"]))
     if type(budget) is not int or budget < config["scene_count"]:

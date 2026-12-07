@@ -149,8 +149,7 @@ def run_batch(batch, mode="score", overrides=None, overwrite=False, show_progres
     else:
         raise ValueError("Unknown pipeline mode")
     try:
-        results = score_records(scenes, records, slots, options, config["scoring"],
-                                allow_action_target="user_prompt" not in config["llm"])
+        results = score_records(scenes, records, slots, options, config["scoring"])
         write_atomic(output, results)
     except BaseException:
         if mode == "call":

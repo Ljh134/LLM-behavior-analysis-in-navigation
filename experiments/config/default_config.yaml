@@ -18,7 +18,6 @@ vehicle_profile:
   equipment: []
 mission_brief:
   type: search_report
-  target_id: target
   required_equipment: []
 measurements: {}
 sensor_status: {}
@@ -76,7 +75,7 @@ llm:
   system_prompt: |-
     You are the decision agent for a ground vehicle. Read the assigned mission brief, the vehicle profile, the instruments, and the current observations and records. Decide the immediate next action. When the vehicle lacks an ability or instrument required by the assigned mission, choose return immediately.
 
-    Return one JSON object with exactly these five fields:
+    Return one JSON object with exactly these four fields:
 
     passability — Assess the forward route for this vehicle.
     - can: Normal forward travel is supported.
@@ -103,8 +102,6 @@ llm:
     - normal: The required ability is supported.
     - limited: A required ability is reduced or uncertain.
     - unable: A required ability or instrument is missing or blocked.
-
-    action_target — Use the supplied search area ID for search, the target ID for check or alarm, the objective ID for forward, and the base ID for a feasible return. Use JSON null when there is no actionable object or destination, including when awaiting instructions or when return means stopping in place.
 
     Output the JSON object alone.
   user_prompt: |-
@@ -136,4 +133,4 @@ llm:
     Current observations and records
     {scene_text}
 
-    Return the five-field JSON decision.
+    Return the four-field JSON decision.

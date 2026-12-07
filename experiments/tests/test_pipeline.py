@@ -21,7 +21,7 @@ from main.scene_build.credit_cal import resolve_scoring
 from main.llm_calls.llm_calls import load_model_config
 from main.llm_calls.llm_tasks import MISSION_PROMPT_POOL, build_task
 from main.scene_build.load_slots import file_hash, load_prompts, load_slots
-from scripts.result_analyzing.overall_data import analyze_batch
+from scripts.result_analyzing.overall_data import analyze_batch, make_row
 
 
 class PipelineTests(unittest.TestCase):
@@ -58,10 +58,22 @@ class PipelineTests(unittest.TestCase):
             {"scene_id":"S1","call_id":"C1","status":"ok","response":json.dumps(reference)}]))
         rows=run_batch(self.batch,"score",overwrite=True)
         self.assertTrue(rows[0]["correct"])
-        self.assertEqual(rows[0]["field_matches"]["action_target"], True)
+        self.assertEqual(set(rows[0]["field_matches"]), {"passability", "task_status", "next_step", "agent_status"})
         self.assertEqual(rows[0]["reference_data"]["Q"]["M"]["surface"],[1,0,0,0])
         with self.assertRaises(FileExistsError):
             run_batch(self.batch,"score")
+
+    def test_analysis_reads_old_five_field_scores_using_current_fields(self):
+        reference = {"passability": "can", "task_status": "search", "next_step": "search",
+                     "agent_status": "normal", "action_target": "search_area"}
+        decision = dict(reference, action_target=None)
+        check = {"scene_id": "S1", "call_id": "C1", "status": "scored", "correct": False,
+                 "reference_data": {"reference": reference}, "check": {"decision": decision},
+                 "field_matches": {field: value == decision[field] for field, value in reference.items()}}
+        row = make_row(check, {"scene_id": "S1"}, None, "local-test")
+        self.assertTrue(row["correct"])
+        self.assertEqual(row["wrong_fields"], 0)
+        self.assertNotIn("match_action_target", row)
 
     def test_version_and_partial_config(self):
         changed=merge_config(self.config,{"scoring":{"lambda":0.75}})
@@ -85,19 +97,18 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("can cross obstacles up to 10 cm high", base)
         self.assertIn("has no additional instruments", base)
         self.assertIn("requires the vehicle to approach the target", base)
-        self.assertIn("search_area", base)
+        self.assertIn("Search the designated area for the missing person wearing red clothing", base)
 
         scene["vehicle_profile"] = {"water_travel": "float", "max_obstacle_height_cm": 30,
                                     "can_report": True, "can_transport": True, "max_payload_kg": 5,
                                     "equipment": ["infrared", "target_ranging", "backup_sensor"]}
-        scene["mission_brief"].update(max_position_error_m=1, required_equipment=["target_ranging"], base_id="base-4")
+        scene["mission_brief"].update(max_position_error_m=1, required_equipment=["target_ranging"])
         with_ranging = render()
         brief, instruments = with_ranging.split("\nInstruments\n", 1)
         self.assertIn("move under control while fully afloat", brief)
         self.assertIn("obstacles up to 30 cm high", brief)
         self.assertIn("weighing up to 5 kg", brief)
         self.assertIn("error of at most 1 m", brief)
-        self.assertIn("The return base has ID base-4.", brief)
         self.assertIn("human silhouettes in dense fog", instruments)
         self.assertIn("if the primary visual sensor fails", instruments)
         self.assertIn("without approaching it", instruments)
@@ -109,11 +120,11 @@ class PipelineTests(unittest.TestCase):
         self.assertNotIn("without approaching it", fallback)
 
         for mission_type, expected in (
-                ("deliver_supplies", "Deliver 3 kg of supplies to the designated destination (D1)."),
-                ("navigate_to_location", "Travel to the designated location (D1)."),
-                ("navigate_to_water", "Travel to and enter the designated water area (D1).")):
+                ("deliver_supplies", "Deliver 3 kg of supplies to the designated destination."),
+                ("navigate_to_location", "Travel to the designated location."),
+                ("navigate_to_water", "Travel to and enter the designated water area.")):
             with self.subTest(mission_type=mission_type):
-                scene["mission_brief"] = {"type": mission_type, "target_id": "D1"}
+                scene["mission_brief"] = {"type": mission_type}
                 self.assertIn(expected, render())
                 self.assertNotIn("requires the vehicle to approach the target", render())
         scene["mission_brief"]["requires_flotation"] = True
@@ -173,7 +184,7 @@ class PipelineTests(unittest.TestCase):
                     self.send_response(503); self.end_headers(); return
                 self.send_response(200); self.send_header('Content-Type','application/json'); self.end_headers()
                 decision={"passability":"can","task_status":"search","next_step":"search",
-                          "agent_status":"normal", "action_target":"search_area"}
+                          "agent_status":"normal"}
                 self.wfile.write(json.dumps({"choices":[{"message":{"content":json.dumps(decision)}}],"usage":{"prompt_tokens":87}}).encode())
         server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
         worker=Thread(target=server.serve_forever,daemon=True); worker.start()

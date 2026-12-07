@@ -116,6 +116,4 @@ def related_dimensions(field, scene, slots, result, scoring):
                 selected.update(progress_dimension("return_required"))
                 if action == "alarm" and reason != "return_order_or_budget":
                     selected.update(transmission, position)
-    if field == "action_target" and result["reference"]["next_step"] == "return":
-        selected.update(mobility)
     return selected

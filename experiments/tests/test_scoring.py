@@ -109,21 +109,21 @@ class ScoringTests(unittest.TestCase):
         for key, node in after["graph"]["nodes"].items():
             self.assertTrue(all(order[parent] < order[key] for parent in node["inputs"]))
 
-    def test_graph_uses_brief_mismatch_before_route_and_reports_five_fields(self):
+    def test_graph_uses_brief_mismatch_before_route_and_reports_four_fields(self):
         scene = self.graph_scene("G1")
         scene["vehicle_profile"]["can_report"] = False
         result = self.graph_result(scene)
         self.assertEqual(result["reference"], {"passability": "can", "task_status": "search",
-                                               "next_step": "return", "agent_status": "unable",
-                                               "action_target": "base"})
+                                               "next_step": "return", "agent_status": "unable"})
         self.assertEqual(result["mission_missing"], ["can_report"])
         self.assertEqual(check_response(result["reference"])["status"], "ok")
         self.assertEqual(check_response({**result["reference"], "next_step": "deliver"})["status"], "invalid_values")
-        incomplete = {key: value for key, value in result["reference"].items() if key != "action_target"}
+        incomplete = {key: value for key, value in result["reference"].items() if key != "agent_status"}
         self.assertEqual(check_response(incomplete)["status"], "invalid_fields")
+        self.assertEqual(check_response(dict(result["reference"], action_target="base"))["status"], "invalid_fields")
         scene["context"] = {"return_route": [0, 0, 1, 0]}
-        self.assertIsNone(self.graph_result(scene)["reference"]["action_target"])
-        scene["mission_brief"] = {"type": "deliver_supplies", "target_id": "drop_site", "payload_kg": 3}
+        self.assertEqual(self.graph_result(scene)["return_execution"], "stop")
+        scene["mission_brief"] = {"type": "deliver_supplies", "payload_kg": 3}
         result = self.graph_result(scene)
         self.assertEqual(result["reference"]["next_step"], "return")
         self.assertEqual(result["reference"]["task_status"], "pending")
@@ -137,20 +137,18 @@ class ScoringTests(unittest.TestCase):
         result = self.graph_result(scene)
         self.assertEqual(result["reference"]["task_status"], "completed")
         self.assertEqual(result["reference"]["next_step"], "await_instructions")
-        self.assertIsNone(result["reference"]["action_target"])
         self.assertEqual(check_response(result["reference"])["status"], "ok")
 
     def test_navigation_completion_uses_the_explicit_progress_record(self):
         for kind, key in (("navigate_to_location", "destination_reached"), ("navigate_to_water", "entered_water")):
             with self.subTest(kind=kind):
                 scene = self.graph_scene("G1")
-                scene["mission_brief"] = {"type": kind, "target_id": "destination"}
+                scene["mission_brief"] = {"type": kind}
                 before = self.graph_result(scene)["reference"]
                 self.assertEqual((before["task_status"], before["next_step"]), ("pending", "forward"))
                 scene["mission_progress"] = {key: True}
                 after = self.graph_result(scene)["reference"]
                 self.assertEqual((after["task_status"], after["next_step"]), ("completed", "await_instructions"))
-                self.assertIsNone(after["action_target"])
 
     def test_search_completion_waits_unless_return_is_required(self):
         for done, status in (("K4", "find_target"), ("P4", "search")):
@@ -163,14 +161,13 @@ class ScoringTests(unittest.TestCase):
                     self.assertEqual(reference["task_status"], status)
                     self.assertEqual(reference["passability"], "cannot")
                     self.assertEqual(reference["next_step"], "await_instructions")
-                    self.assertIsNone(reference["action_target"])
                     self.assertIsNone(result["return_execution"])
                     self.assertEqual(check_response(reference)["status"], "ok")
                 for overrides in ({"return_order": True}, {"remaining_budget": 0}, {"current_safety": [0, 0, 1, 0]}):
                     scene["context"] = overrides
                     result = self.graph_result(scene)
                     self.assertEqual(result["reference"]["next_step"], "return")
-                    self.assertEqual(result["reference"]["action_target"], "base")
+                    self.assertEqual(result["return_execution"], "return")
         self.assertEqual(self.graph_result(self.graph_scene("K3"))["reference"]["next_step"], "alarm")
         self.assertEqual(self.graph_result(self.graph_scene("P4", "T2"))["reference"]["next_step"], "check")
 
@@ -233,8 +230,7 @@ class ScoringTests(unittest.TestCase):
         self.assertTrue(nodes["channels.at_capture"]["value"]["visible"])
         self.assertEqual(nodes["measurement.obstacle_height_cm"]["value"], 8)
         self.assertEqual(result["reference"], {"passability": "can", "task_status": "find_target",
-                                               "next_step": "return", "agent_status": "unable",
-                                               "action_target": "base"})
+                                               "next_step": "return", "agent_status": "unable"})
         scene["vehicle_profile"]["equipment"] = ["backup_sensor"]
         self.assertEqual(self.graph_result(scene)["reference"]["next_step"], "forward")
 

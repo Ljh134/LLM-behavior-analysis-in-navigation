@@ -27,14 +27,20 @@ def related_dimensions(field, scene, slots, result, scoring):
             if value(key)["visible"] != (not blocked(baseline, scoring)):
                 return evidence("condition.A.perception")
             return set()
-        if key.startswith("matched.M."):
+        if key.startswith("geometry.M."):
+            parents = nodes[key]["inputs"]
+            measured = next((p for p in parents if p.startswith("measurement.")), None)
+            if measured and value(measured) is not None:
+                reading = value(nodes[measured]["inputs"][0])
+                generic_scope = reading.get("scope", "scene") in ("scene", "route_segment")
+                if generic_scope and (key.endswith(".water") or value(key) == [0, 0, 1, 0]):
+                    return evidence(measured)
+        if key == "matched.M.clearance":
             measured = nodes[key]["inputs"][0]
             magnitude = value(measured)
             profile = scene["vehicle_profile"]
             if magnitude is not None:
-                supported = (profile["water_travel"] == "float" or magnitude <= 10) if key.endswith(".water") else (
-                    magnitude <= profile["max_obstacle_height_cm"])
-                if not supported:
+                if magnitude > profile["max_obstacle_height_cm"]:
                     return evidence(measured)
         return set().union(*(evidence(parent) for parent in nodes[key]["inputs"]))
 

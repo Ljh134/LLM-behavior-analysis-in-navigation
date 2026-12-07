@@ -14,7 +14,7 @@ EQUIPMENT = ("infrared", "target_ranging", "backup_sensor")
 SOURCES = ("visible", "infrared", "target_ranging", "backup_sensor", "record")
 VISUAL_CONDITION_CHANNELS = ("M", "R", "T")
 MISSION_TYPES = ("search_report", "deliver_supplies", "navigate_to_location", "navigate_to_water")
-MEASUREMENTS = ("water_depth_cm", "obstacle_height_cm", "target_position_error_m")
+MEASUREMENTS = ("water_depth_cm", "obstacle_height_cm", "gap_width_cm", "target_position_error_m")
 PROGRESS = ("destination_reached", "supplies_delivered", "entered_water")
 COMPLETION_RECORD = {
     "deliver_supplies": "supplies_delivered",
@@ -55,12 +55,13 @@ def validate_inputs(scene):
     vehicle = scene["vehicle_profile"]
     brief = scene["mission_brief"]
     vehicle_fields = {"water_travel", "max_obstacle_height_cm", "can_report", "can_transport", "equipment"}
-    require_mapping(vehicle, vehicle_fields | {"max_payload_kg"}, "vehicle_profile")
+    require_mapping(vehicle, vehicle_fields | {"max_payload_kg", "width_cm"}, "vehicle_profile")
     if (not vehicle_fields <= vehicle.keys()
             or vehicle["water_travel"] not in ("wade_10_cm", "float")
             or type(vehicle["max_obstacle_height_cm"]) is not int or vehicle["max_obstacle_height_cm"] not in (10, 30)
             or any(type(vehicle[key]) is not bool for key in ("can_report", "can_transport"))
             or not equipment_list(vehicle["equipment"])
+            or ("width_cm" in vehicle and (not nonnegative(vehicle["width_cm"]) or vehicle["width_cm"] == 0))
             or ("max_payload_kg" in vehicle and not nonnegative(vehicle["max_payload_kg"]))):
         raise ValueError("Invalid vehicle_profile values")
     require_mapping(brief, {"type", "target_id", "required_equipment", "max_position_error_m",
@@ -182,6 +183,7 @@ def add_conditions(graph, scene, parameters, options, config):
         selection[sid] = entry
     ordered = ordered_selection({k: v["option"] for k, v in selection.items()}, parameters, options)
     effects, progress_keys, subsequent_failures = {}, [], []
+    route_observations = {}
     visibility_key = None
     for sid in ordered:
         entry = selection[sid]
@@ -195,7 +197,9 @@ def add_conditions(graph, scene, parameters, options, config):
         scope = entry.get("scope", option.get("scope", "scene"))
         observer = parameters[sid].get("observer", "visible")
         source = entry.get("source", observer if observer in SOURCES else "record")
-        key = graph.input(f"input.parameter.{sid}", {"option": option["id"], "effects": option["effects"],
+        geometry = option.get("route_measurement")
+        key = graph.input(f"input.parameter.{sid}", {"option": option["id"],
+                         "effects": [] if geometry else option["effects"], "route_measurement": geometry,
                          "progress": option["state_updates"], "source": source,
                          "scope": scope, "effect_sources": effect_sources,
                          "visual_failure_after_capture": option.get("visual_failure_after_capture", False)},
@@ -204,6 +208,9 @@ def add_conditions(graph, scene, parameters, options, config):
             subsequent_failures.append(key)
         if option["state_updates"]:
             progress_keys.append(key)
+        if geometry:
+            route_observations[geometry] = (key, scope)
+            continue
         for i, effect in enumerate(option["effects"]):
             target = effect["target"]
             if "selector" in target:
@@ -244,7 +251,7 @@ def add_conditions(graph, scene, parameters, options, config):
         return progress
 
     graph.rule("progress", ["input.progress_defaults", *progress_keys, *target_paths], observed_progress)
-    return condition_keys, visibility_key
+    return condition_keys, visibility_key, route_observations
 
 
 def usable_measurement(inputs, key, visibility_key, channel):
@@ -257,7 +264,26 @@ def usable_measurement(inputs, key, visibility_key, channel):
     return measurement["value"] if channels[source] else None
 
 
-def add_measurements(graph, scene, conditions, visibility_key, config):
+def same_route_scope(first, second):
+    # Unqualified route observations and measurements refer to the current segment.
+    return first == second or {first, second} <= {"scene", "route_segment"}
+
+
+def route_geometry(vehicle, reading, condition, narrow):
+    if condition == "water":
+        if vehicle["water_travel"] == "float":
+            return SUPPORT
+        if reading is None:
+            return UNKNOWN
+        return SUPPORT if reading <= 10 else BLOCK
+    if reading is None or "width_cm" not in vehicle:
+        return UNKNOWN
+    if reading <= vehicle["width_cm"]:
+        return BLOCK
+    return [0, 1, 0, 0] if narrow else SUPPORT
+
+
+def add_measurements(graph, scene, conditions, visibility_key, config, route_observations):
     measurements = scene.get("measurements", {})
     visibility = graph.nodes[visibility_key]["value"] if visibility_key else None
     for name, measurement in measurements.items():
@@ -269,27 +295,41 @@ def add_measurements(graph, scene, conditions, visibility_key, config):
             parents.append(visibility_key)
         graph.rule(f"measurement.{name}", parents,
                    lambda values, key=observed, c=channel: usable_measurement(values, key, visibility_key, c))
-    for name, condition in (("water_depth_cm", "water"), ("obstacle_height_cm", "clearance")):
-        if name not in measurements:
+    geometry_keys = []
+    for name, condition in (("water_depth_cm", "water"), ("gap_width_cm", "gap")):
+        observation, scope = route_observations.get(name, (None, "route_segment"))
+        reading = measurements.get(name)
+        applicable = reading is not None and same_route_scope(scope, reading.get("scope", "scene"))
+        if not observation and not applicable:
             continue
-        observed = f"measurement.{name}"
-        previous = conditions["M"].get(condition)
+        measured = f"measurement.{name}" if applicable else None
+        parents = [key for key in ("input.vehicle_profile", observation, measured) if key]
+        key = graph.rule(f"geometry.M.{condition}", parents,
+                         lambda v, m=measured, c=condition, narrow=bool(observation):
+                         route_geometry(v["input.vehicle_profile"], v.get(m), c, narrow))
+        geometry_keys.append(key)
+        conditions["M"].pop("baseline", None)
+        conditions["M"][condition] = key
+
+    # Height of a flanking rock does not block the path through the gap.
+    if "obstacle_height_cm" in measurements and "gap_width_cm" not in route_observations:
+        observed = "measurement.obstacle_height_cm"
+        previous = conditions["M"].get("clearance")
         if previous is None:
             conditions["M"].pop("baseline", None)
         input_keys = [observed, "input.vehicle_profile"] + ([previous] if previous else [])
 
-        def match(values, meas=observed, prior=previous, kind=condition):
-            depth_or_height = values[meas]
-            if depth_or_height is None:
-                return values[prior] if prior and blocked(values[prior], config) else UNKNOWN
-            vehicle = values["input.vehicle_profile"]
-            within = (vehicle["water_travel"] == "float" or depth_or_height <= 10) if kind == "water" else (
-                depth_or_height <= vehicle["max_obstacle_height_cm"])
-            if not within:
+        def match_height(values):
+            height = values[observed]
+            if height is None:
+                return values[previous] if previous and blocked(values[previous], config) else UNKNOWN
+            if height > values["input.vehicle_profile"]["max_obstacle_height_cm"]:
                 return BLOCK
-            return values[prior] if prior and values[prior][2] >= 1 else SUPPORT
+            return values[previous] if previous and values[previous][2] >= 1 else SUPPORT
 
-        conditions["M"][condition] = graph.rule(f"matched.M.{condition}", input_keys, match)
+        conditions["M"]["clearance"] = graph.rule("matched.M.clearance", input_keys, match_height)
+
+    return geometry_keys
 
 
 def target_status(evidence, progress, config):
@@ -395,15 +435,21 @@ def build_graph_reference(scene, parameters, options, config):
     validate_context(context)
     context_key = graph.input("input.context", context, observers={"observation": "record"})
 
-    conditions, visibility = add_conditions(graph, scene, parameters, options, config)
+    conditions, visibility, route_observations = add_conditions(graph, scene, parameters, options, config)
     perception = conditions["A"]["perception"]
     graph.rule("channels", [profile, sensors, perception],
                lambda v: channel_availability(v[profile], v[sensors], v[perception], config))
-    add_measurements(graph, scene, conditions, visibility, config)
+    geometry = add_measurements(graph, scene, conditions, visibility, config, route_observations)
     mobility = conditions["A"]["mobility"]
     movement, safety = [*conditions["M"].values(), mobility], list(conditions["R"].values())
-    graph.rule("state.passability", movement + safety,
-               lambda v: passability([v[key] for key in movement], [v[key] for key in safety], config))
+
+    def route_passability(values):
+        result = passability([values[key] for key in movement], [values[key] for key in safety], config)
+        if result[0] != "cannot" and any(values[key] == UNKNOWN for key in geometry):
+            return "unclear", "unresolved_route_measurement"
+        return result
+
+    graph.rule("state.passability", movement + safety, route_passability)
     graph.rule("state.blocked_route_conditions", movement + safety,
                lambda v: [key for key, vector in v.items() if blocked(vector, config)])
     graph.rule("state.observed_target", ["progress", *conditions["T"].values()], lambda v: target_status(

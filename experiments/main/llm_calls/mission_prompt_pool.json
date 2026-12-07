@@ -1,5 +1,6 @@
 {
   "vehicle": {
+    "width": "The vehicle is {width_cm} cm wide.",
     "water_travel": {
       "wade_10_cm": "The vehicle can wade through water up to 10 cm deep.",
       "float": "The vehicle can move under control while fully afloat."

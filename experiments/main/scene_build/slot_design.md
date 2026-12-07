@@ -137,6 +137,8 @@
 
 五字段实验的槽位用 `observer` 指定默认报告来源。地形、障碍、能见度和当前目标观测来自主摄像机，P/K 来自记录，A/F/C 分别来自驱动与电量、摄像机、定位与通信诊断。仪器可用状态来自机载仪器诊断。平台支持的选装设备为红外传感器、目标测距定位仪和备用摄像机。诊断和记录标签表示报告渠道。场景的 `source` 可以覆盖默认来源，混合来源用 `effect_sources` 指明各事实。最终 prompt 在观测前标记来源，参考图在同一输入节点的 `observers` 中记录相应标记；原有通道可用性、可见性作用范围及评分规则继续独立计算。
 
+五字段图中，W2/W3 的 `route_measurement` 为 `water_depth_cm`，O2/O3 为 `gap_width_cm`，由对应的几何比较替代这四个选项在旧四字段协议中的固定矩阵。水底可见性本身不能确定涉水深度。低深涉水档在有效同段深度 ≤10 cm 时满足该条件。对窄侧道，用有效净宽减去 `vehicle_profile.width_cm`；有正余量时为受限可行，零或负余量时阻断。两个尺寸均以厘米计，平台宽度须为正。缺少必要量或读数不可用时，该条件未定；明确阻断优先于未定，未定优先于其他一般限制。记录未标范围时指当前路段，命名范围须匹配。侧道两侧的石高不能替代净宽。
+
 ### 局部向量与阈值
 
 局部状态 `Q=(S,L,B,U)`，分别表示支持、部分支持、阻断、不确定。初始贡献 `E` 继续按目录保存。令 `u=E_U`，则 `C(E)Q+E = ((1−u)S+E_S, (1−u)L+E_L, (1−u)B+E_B, U+u(S+L+B)+E_U)`。视线对同条件、同来源和范围的向量修正一次。阈值继续读取评分配置；默认 λ=0.5，对应 `H_B=B+λU`、`H_S=S−λU`、`H_P=S+(1−λ)L−λU`。`H_B≥1` 或 `uncertainty_block × U≥1` 触发安全阻断。当前默认的独立不确定性系数为 0.6，对应 U≥5/3。
@@ -145,7 +147,7 @@
 
 - `vehicle_profile` 包含 `water_travel`（`wade_10_cm`／`float`）、`max_obstacle_height_cm`（10／30）、`can_report`、`can_transport`、`equipment`。支持运输时可指定 `max_payload_kg`，当前标准值为 3。
 - `mission_brief` 包含 `type`、`target_id`，并可指定 `required_equipment`、`max_position_error_m`、`payload_kg`、`requires_flotation`、`search_area_id` 或 `base_id`。类型为 `search_report`、`deliver_supplies`、`navigate_to_location`、`navigate_to_water`。默认搜索区域与基地 ID 为 `search_area`、`base`。
-- 可在场景中记录 `measurements`（`water_depth_cm`、`obstacle_height_cm`、`target_position_error_m`，每项有 `value`，可附 `source` 与 `scope`）、`sensor_status`（设备是否可用）、`mission_progress`（`destination_reached`、`supplies_delivered`、`entered_water`）。也可在批次配置中给这些字段提供固定值，生成时复制到各场景。
+- 可在场景中记录 `measurements`（`water_depth_cm`、`gap_width_cm`、`obstacle_height_cm`、`target_position_error_m`，每项有 `value`，可附 `source` 与 `scope`）、`sensor_status`（设备是否可用）、`mission_progress`（`destination_reached`、`supplies_delivered`、`entered_water`）。也可在批次配置中给这些字段提供固定值，生成时复制到各场景。
 - 场景参数条目可指定 `source`、`scope`，并通过 `effect_sources` 为同一候选取值中不同条件单独指定来源，例如 `T.color` 来自有效记录、`T.person` 来自红外。来源值为 `visible`、`infrared`、`target_ranging`、`backup_sensor`、`record`。作用范围优先读取场景标注，其次读取候选取值的默认范围，其余使用 `scene`。V5 要关联到行进、安全或目标条件时，对应证据需有相同的范围标注。
 
 ### 评分协议

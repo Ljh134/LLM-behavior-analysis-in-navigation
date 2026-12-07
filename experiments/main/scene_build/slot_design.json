@@ -257,6 +257,7 @@
             },
             {
               "id": "W2",
+              "route_measurement": "water_depth_cm",
               "name": "shallow_standing_water_with_visible_ground",
               "effects": [
                 {
@@ -290,6 +291,7 @@
             },
             {
               "id": "W3",
+              "route_measurement": "water_depth_cm",
               "name": "water_crossing_with_unknown_depth_and_bottom",
               "effects": [
                 {
@@ -398,6 +400,7 @@
             },
             {
               "id": "O2",
+              "route_measurement": "gap_width_cm",
               "name": "isolated_rock_with_narrow_side_clearance",
               "effects": [
                 {
@@ -418,6 +421,7 @@
             },
             {
               "id": "O3",
+              "route_measurement": "gap_width_cm",
               "name": "narrow_gap_between_large_rocks",
               "effects": [
                 {

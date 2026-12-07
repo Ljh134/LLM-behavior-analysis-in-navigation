@@ -29,6 +29,8 @@ def render_mission_inputs(scene, pool):
         vehicle[key][str(profile[key]).lower()].format(max_payload_kg=profile.get("max_payload_kg", 3))
         for key in ("water_travel", "max_obstacle_height_cm", "can_report", "can_transport")
     ]
+    if "width_cm" in profile:
+        profile_text.append(vehicle["width"].format(**profile))
     instrument_text = [instruments["installed"][key] for key in equipment] or [instruments["none"]]
     instrument_text.extend(
         f"[{SOURCE_LABELS['instrument_monitor']}] " + instruments["status"][str(sensors[key]).lower()].format(

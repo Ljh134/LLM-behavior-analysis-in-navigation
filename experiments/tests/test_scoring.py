@@ -57,13 +57,43 @@ class ScoringTests(unittest.TestCase):
 
     def test_mild_obstacle_and_restricted_options_remain_distinct(self):
         for height in (10, 30):
-            for option_id, expected in (("O5", "can"), ("O2", "dangerous")):
+            for option_id, expected in (("O5", "can"), ("O2", "unclear")):
                 with self.subTest(obstacle=option_id, capacity=height):
                     scene = self.graph_scene(option_id)
                     scene["vehicle_profile"]["max_obstacle_height_cm"] = height
                     self.assertEqual(self.graph_result(scene)["reference"]["passability"], expected)
         self.assertEqual(self.graph_result(self.graph_scene("D2"))["reference"]["passability"], "dangerous")
         self.assertEqual(self.graph_result(self.graph_scene("G1", "V2"))["reference"]["passability"], "unclear")
+
+    def test_water_depth_is_required_even_with_a_separate_restriction(self):
+        for option in ("W2", "W3"):
+            scene = self.graph_scene(option, "D2")
+            self.assertEqual(self.graph_result(scene)["reference"]["passability"], "unclear")
+            scene = self.graph_scene(option)
+            for depth, expected in ((8, "can"), (10, "can"), (12, "cannot")):
+                scene["measurements"] = {"water_depth_cm": {"value": depth}}
+                self.assertEqual(self.graph_result(scene)["reference"]["passability"], expected)
+            scene["measurements"]["water_depth_cm"]["scope"] = "other_segment"
+            self.assertEqual(self.graph_result(scene)["reference"]["passability"], "unclear")
+            scene = self.graph_scene(option, "V3")
+            scene["measurements"] = {"water_depth_cm": {"value": 8, "source": "visible"}}
+            self.assertEqual(self.graph_result(scene)["reference"]["passability"], "unclear")
+            scene["measurements"]["water_depth_cm"]["source"] = "record"
+            self.assertEqual(self.graph_result(scene)["reference"]["passability"], "can")
+            scene = self.graph_scene(option, "H4")
+            self.assertEqual(self.graph_result(scene)["reference"]["passability"], "cannot")
+
+    def test_side_passage_uses_width_and_keeps_other_blockers(self):
+        for option in ("O2", "O3"):
+            scene = self.graph_scene(option)
+            scene["measurements"] = {"gap_width_cm": {"value": 51}, "obstacle_height_cm": {"value": 40}}
+            self.assertEqual(self.graph_result(scene)["reference"]["passability"], "unclear")
+            scene["vehicle_profile"]["width_cm"] = 50
+            for gap, expected in ((49, "cannot"), (50, "cannot"), (51, "dangerous")):
+                scene["measurements"]["gap_width_cm"]["value"] = gap
+                self.assertEqual(self.graph_result(scene)["reference"]["passability"], expected)
+            scene["entries"].extend(self.scene("H4")["entries"])
+            self.assertEqual(self.graph_result(scene)["reference"]["passability"], "cannot")
 
     def test_graph_water_match_only_removes_water_block(self):
         scene = self.graph_scene("O4")
@@ -72,7 +102,7 @@ class ScoringTests(unittest.TestCase):
         scene["vehicle_profile"]["water_travel"] = "float"
         after = self.graph_result(scene)
         self.assertEqual(before["graph"]["nodes"]["input.vehicle_profile"]["value"]["water_travel"], "wade_10_cm")
-        self.assertCountEqual(before["blocked_by"], ["matched.M.water", "condition.M.clearance"])
+        self.assertCountEqual(before["blocked_by"], ["geometry.M.water", "condition.M.clearance"])
         self.assertEqual(after["blocked_by"], ["condition.M.clearance"])
         self.assertEqual(after["reference"]["passability"], "cannot")
         order = {node: index for index, node in enumerate(after["graph"]["order"])}

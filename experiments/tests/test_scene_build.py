@@ -64,11 +64,28 @@ class SceneBuildTests(unittest.TestCase):
         scene = scenes[0]
         self.assertEqual([e["slot"] for e in scene["entries"]], ["G", "W", "V"])
         self.assertEqual(render_scene(scene, self.slots, self.options, self.prompts),
-                         "\n".join(self.prompts[e["input_prompt"]]["text"] for e in scene["entries"]))
+                         "\n".join("[Camera] " + self.prompts[e["input_prompt"]]["text"] for e in scene["entries"]))
         broken = copy.deepcopy(scene)
         broken["entries"][0]["input_prompt"] = "T4-15"
         with self.assertRaisesRegex(ValueError, "mismatched"):
             render_scene(broken, self.slots, self.options, self.prompts)
+
+    def test_mixed_sources_match_mask_and_prompt(self):
+        from main.scene_build.credit_cal import evaluate_scene, resolve_scoring
+
+        scenes, _ = self.generate(scene_count=1, slot_count=2, dimension_count=2,
+                                  fixed_options={"T": "T4", "V": "V3"})
+        scene = scenes[0]
+        scene["vehicle_profile"]["equipment"] = ["infrared"]
+        target = next(e for e in scene["entries"] if e["slot"] == "T")
+        target["effect_sources"] = {"T.color": "record", "T.person": "infrared"}
+        text = render_scene(scene, self.slots, self.options, self.prompts)
+        self.assertIn("[Record: color] [Infrared sensor: person]", text)
+        self.assertIn("[Camera] Test wording for V3", text)
+        result = evaluate_scene(scene, self.slots, self.options, resolve_scoring(self.config["scoring"]))
+        nodes = result["graph"]["nodes"]
+        self.assertEqual(nodes["input.parameter.T"]["observers"], target["effect_sources"])
+        self.assertEqual(nodes["input.parameter.V"]["observers"], {"observation": "visible"})
 
     def test_missing_pool_does_not_bias_sampling(self):
         self.prompts.pop("W3-15")

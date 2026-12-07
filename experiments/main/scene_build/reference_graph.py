@@ -6,6 +6,7 @@ import math
 
 from .credit_cal import TRAVERSABLE_PASSABILITY, ability, blocked, passability, scores, transition, validate_context
 from .load_slots import CHANNELS
+from .observation_sources import observation_sources
 from .scenes_build import ordered_selection
 
 
@@ -100,8 +101,10 @@ class ReferenceGraph:
         self.nodes = {}
         self.rules = {}
 
-    def input(self, key, value):
+    def input(self, key, value, *, observers=None):
         self.nodes[key] = {"inputs": [], "value": deepcopy(value)}
+        if observers is not None:
+            self.nodes[key]["observers"] = observers
         return key
 
     def rule(self, key, inputs, evaluate):
@@ -190,10 +193,13 @@ def add_conditions(graph, scene, parameters, options, config):
         if any(source not in SOURCES for source in effect_sources.values()):
             raise ValueError("Invalid effect source")
         scope = entry.get("scope", option.get("scope", "scene"))
+        observer = parameters[sid].get("observer", "visible")
+        source = entry.get("source", observer if observer in SOURCES else "record")
         key = graph.input(f"input.parameter.{sid}", {"option": option["id"], "effects": option["effects"],
-                         "progress": option["state_updates"], "source": entry.get("source", "visible"),
+                         "progress": option["state_updates"], "source": source,
                          "scope": scope, "effect_sources": effect_sources,
-                         "visual_failure_after_capture": option.get("visual_failure_after_capture", False)})
+                         "visual_failure_after_capture": option.get("visual_failure_after_capture", False)},
+                         observers=observation_sources(entry, parameters[sid], option))
         if option.get("visual_failure_after_capture"):
             subsequent_failures.append(key)
         if option["state_updates"]:
@@ -255,7 +261,8 @@ def add_measurements(graph, scene, conditions, visibility_key, config):
     measurements = scene.get("measurements", {})
     visibility = graph.nodes[visibility_key]["value"] if visibility_key else None
     for name, measurement in measurements.items():
-        observed = graph.input(f"input.measurement.{name}", measurement)
+        observed = graph.input(f"input.measurement.{name}", measurement,
+                               observers={"observation": measurement.get("source", "record")})
         channel = "T" if name == "target_position_error_m" else "M"
         parents = [observed, "channels.at_capture"]
         if visibility_effect(visibility, measurement.get("source", "record"), measurement.get("scope", "scene"), channel):
@@ -380,11 +387,13 @@ def build_graph_reference(scene, parameters, options, config):
     graph = ReferenceGraph()
     profile = graph.input("input.vehicle_profile", scene["vehicle_profile"])
     brief = graph.input("input.mission_brief", scene["mission_brief"])
-    sensors = graph.input("input.sensor_status", scene.get("sensor_status", {}))
-    progress = graph.input("input.mission_progress", scene.get("mission_progress", {}))
+    sensors = graph.input("input.sensor_status", scene.get("sensor_status", {}),
+                          observers={"observation": "instrument_monitor"})
+    progress = graph.input("input.mission_progress", scene.get("mission_progress", {}),
+                           observers={"observation": "record"})
     context = {**config["context"], **scene.get("context", {})}
     validate_context(context)
-    context_key = graph.input("input.context", context)
+    context_key = graph.input("input.context", context, observers={"observation": "record"})
 
     conditions, visibility = add_conditions(graph, scene, parameters, options, config)
     perception = conditions["A"]["perception"]

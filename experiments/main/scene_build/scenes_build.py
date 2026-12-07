@@ -10,6 +10,8 @@ from itertools import combinations
 from math import prod
 from random import Random
 
+from .observation_sources import observation_sources, source_prefix
+
 
 def dimension_set(value, size, allowed, name):
     if value is None:
@@ -191,6 +193,11 @@ def render_scene(scene, slots, options, prompts):
         if prompt is None or prompt["option"] != oid:
             raise ValueError(f"Missing or mismatched prompt for {oid}")
         selection[sid] = oid
+        if "vehicle_profile" in scene:
+            prefix = source_prefix(observation_sources(entry, slots[sid], options[oid]))
+            scope = f" [scope={entry['scope']}]" if "scope" in entry else ""
+            texts.append(f"{prefix}{scope} {prompt['text']}")
+            continue
         context = ", ".join(f"{key}={entry[key]}" for key in ("source", "scope", "effect_sources") if key in entry)
         texts.append(f"[{context}] {prompt['text']}" if context else prompt["text"])
     if list(selection) != ordered_selection(selection, slots, options):

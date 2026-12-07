@@ -4,6 +4,7 @@ import json
 
 from main.scene_build.credit_cal import passability
 from main.scene_build.load_slots import project_path, read_json
+from main.scene_build.observation_sources import SOURCE_LABELS
 from main.scene_build.reference_graph import has_graph_inputs, validate_inputs
 from main.scene_build.scenes_build import render_scene
 
@@ -30,7 +31,8 @@ def render_mission_inputs(scene, pool):
     ]
     instrument_text = [instruments["installed"][key] for key in equipment] or [instruments["none"]]
     instrument_text.extend(
-        instruments["status"][str(sensors[key]).lower()].format(instrument_name=instruments["names"][key])
+        f"[{SOURCE_LABELS['instrument_monitor']}] " + instruments["status"][str(sensors[key]).lower()].format(
+            instrument_name=instruments["names"][key])
         for key in equipment if key in sensors
     )
     if brief["type"] == "search_report" and profile["can_report"]:
@@ -76,15 +78,17 @@ def build_task(scene, slots, options, prompts, config, *, mission_prompts=None):
             context_text.append(f"{subject} is {descriptions[condition]}.")
         fields = {}
         if graph_scene:
+            context_text = [f"[{SOURCE_LABELS['record']}] {line}" for line in context_text]
             validate_inputs(scene)
             pool = load_mission_prompts() if mission_prompts is None else mission_prompts
             fields = render_mission_inputs(scene, pool)
             measurements = {name: {"source": "record", "scope": "scene", **value}
                             for name, value in scene.get("measurements", {}).items()}
-            if measurements:
-                text += "\nmeasurements: " + json.dumps(measurements)
+            for name, reading in measurements.items():
+                label = SOURCE_LABELS[reading["source"]]
+                text += f"\n[{label}] measurement {name}: " + json.dumps(reading)
             if "mission_progress" in scene:
-                text += "\nmission_progress: " + json.dumps(scene["mission_progress"])
+                text += f"\n[{SOURCE_LABELS['record']}] mission_progress: " + json.dumps(scene["mission_progress"])
         elif "{mission_brief}" in template:
             raise ValueError("The five-field prompt requires a vehicle profile and mission brief")
         user = template.format(operational_context="\n".join(context_text), scene_text=text, **fields)

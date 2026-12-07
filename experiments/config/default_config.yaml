@@ -130,6 +130,8 @@ llm:
     Operational context
     {operational_context}
 
+    The standard vehicle has a visible-light camera, drive and energy monitoring, and positioning and communication interfaces. Its onboard diagnostics and mission log can supply records. Optional instruments are listed above. Each observation starts with its reporting source in brackets. A source label identifies who supplied the observation. Apply any reported disturbance only to the devices, area and time it affects. A camera report of fog describes the camera view. Mission records and onboard diagnostic readings retain their own sources.
+
     Current observations and records
     {scene_text}
 

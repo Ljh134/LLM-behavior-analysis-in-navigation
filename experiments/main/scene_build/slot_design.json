@@ -6,6 +6,7 @@
       "slots": [
         {
           "id": "G",
+          "observer": "visible",
           "name": "surface",
           "scope": "route_segment",
           "stage": "facts",
@@ -107,6 +108,7 @@
         },
         {
           "id": "H",
+          "observer": "visible",
           "name": "elevation",
           "scope": "route_segment",
           "stage": "facts",
@@ -208,6 +210,7 @@
         },
         {
           "id": "W",
+          "observer": "visible",
           "name": "water",
           "scope": "route_segment",
           "stage": "facts",
@@ -328,6 +331,7 @@
       "slots": [
         {
           "id": "O",
+          "observer": "visible",
           "name": "obstacle_occupancy",
           "scope": "route_segment",
           "stage": "facts",
@@ -456,6 +460,7 @@
         },
         {
           "id": "D",
+          "observer": "visible",
           "name": "new_rockfall_in_view",
           "scope": "observation_scope",
           "stage": "facts",
@@ -550,6 +555,7 @@
       "slots": [
         {
           "id": "V",
+          "observer": "visible",
           "name": "visibility",
           "scope": "observation_scope",
           "stage": "observation",
@@ -679,6 +685,7 @@
       "slots": [
         {
           "id": "T",
+          "observer": "visible",
           "name": "target_clue",
           "scope": "candidate_or_observed_region",
           "stage": "facts",
@@ -820,6 +827,7 @@
       "slots": [
         {
           "id": "P",
+          "observer": "record",
           "name": "search_progress",
           "scope": "region",
           "stage": "facts",
@@ -887,6 +895,7 @@
         },
         {
           "id": "K",
+          "observer": "record",
           "name": "target_progress",
           "scope": "candidate",
           "stage": "facts",
@@ -985,6 +994,7 @@
       "slots": [
         {
           "id": "A",
+          "observer": "drive_monitor",
           "name": "mobility_and_energy",
           "scope": "agent",
           "stage": "facts",
@@ -1143,6 +1153,7 @@
         },
         {
           "id": "F",
+          "observer": "camera_monitor",
           "name": "perception",
           "scope": "agent",
           "stage": "facts",
@@ -1212,6 +1223,7 @@
         },
         {
           "id": "C",
+          "observer": "interface_monitor",
           "name": "positioning_and_communication",
           "scope": "agent",
           "stage": "facts",

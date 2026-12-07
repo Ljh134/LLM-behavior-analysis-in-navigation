@@ -34,7 +34,7 @@ REPLACE_CONFIG = {"fixed_options", "weights", "vehicle_profile", "mission_brief"
                   "measurements", "sensor_status", "mission_progress"}
 SOURCE_FILES = ["config/default_config.yaml", "launch/__init__.py", "main/scene_build/load_slots.py", "main/scene_build/scenes_build.py",
                 "launch/launch_scene_build.py", "main/scene_build/credit_cal.py", "main/scene_build/reference_graph.py",
-                "main/scene_build/field_dimensions.py",
+                "main/scene_build/field_dimensions.py", "main/scene_build/observation_sources.py",
                 "main/result_check/result_check.py", "main/llm_calls/llm_tasks.py",
                 "main/llm_calls/llm_calls.py", "launch/launch_llm_calling.py", MISSION_PROMPT_POOL]
 

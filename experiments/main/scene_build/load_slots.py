@@ -5,6 +5,8 @@ import json
 import math
 from pathlib import Path
 
+from .observation_sources import SOURCE_LABELS
+
 CHANNELS = ("M", "R", "T", "A", "C")
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -51,6 +53,8 @@ def load_slots(path):
             sid = slot["id"]
             if sid in slots or not slot["options"]:
                 raise ValueError(f"Duplicate or empty slot: {sid}")
+            if slot.get("observer", "visible") not in SOURCE_LABELS:
+                raise ValueError(f"Unknown observer for slot {sid}")
             slots[sid] = dict(slot, dimension=did)
             for option in slot["options"]:
                 oid = option["id"]

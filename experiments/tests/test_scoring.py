@@ -235,7 +235,8 @@ class ScoringTests(unittest.TestCase):
         self.assertEqual(transition([0,0,0,0], [0,1,0,0.25]), [0,1,0,0.25])
 
     def test_passage_boundary_examples(self):
-        for vector, expected in (([0,0,1,0],"cannot"),([0,0,0,1],"cannot"),
+        for vector, expected in (([0,0,1,0],"cannot"),([0,0,0,1],"unclear"),
+                                 ([0,0,0,1.5],"unclear"),([0,0,0,5/3],"cannot"),
                                  ([0,0,0.75,0.5],"cannot"),([0,1,0,0],"dangerous"),
                                  ([0,1,0,0.25],"dangerous"),([0.75,0,0,0.5],"unclear")):
             with self.subTest(vector=vector):

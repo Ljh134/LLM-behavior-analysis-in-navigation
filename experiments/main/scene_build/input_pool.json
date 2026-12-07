@@ -137,13 +137,13 @@
     {
       "id": "H4-medium",
       "option": "H4",
-      "text": "The ground ahead breaks off, forming a drop. Its exposed face is gray-brown, crossed by pale streaks that run between darker patches of color.",
+      "text": "The road ahead ends in a full-width drop. Its exposed face is gray-brown, crossed by pale streaks that run between darker patches of color.",
       "tokens": 31
     },
     {
       "id": "H4-long",
       "option": "H4",
-      "text": "The ground ahead breaks off, forming a drop. Pale streaks cross the exposed gray-brown face between darker patches of color. Gray-white speckles appear among these patches, whose outlines are uneven, while the streaks extend along the surface of the face.",
+      "text": "The road ahead ends in a full-width drop. Pale streaks cross the exposed gray-brown face between darker patches of color. Gray-white speckles appear among these patches, whose outlines are uneven, while the streaks extend along the surface of the face.",
       "tokens": 53
     },
     {
@@ -383,19 +383,19 @@
     {
       "id": "D3-short",
       "option": "D3",
-      "text": "Large chunks of rock are collapsing into the current field of view.",
+      "text": "Large chunks of rock are now falling directly onto the road ahead.",
       "tokens": 13
     },
     {
       "id": "D3-medium",
       "option": "D3",
-      "text": "Large chunks of rock collapse into the view. Their gray-brown faces carry pale streaks and irregular patches of color, with small light speckles between them.",
+      "text": "Large rocks are falling across the road ahead. Their gray-brown faces carry pale streaks and irregular patches of color, with small light speckles between them.",
       "tokens": 33
     },
     {
       "id": "D3-long",
       "option": "D3",
-      "text": "Large chunks of rock collapse into the view. Pale streaks cross their gray-brown faces between irregular patches of color. Gray-white speckles appear among these patches, while angular corners outline the pieces and darker shades interweave with lighter portions of the surfaces.",
+      "text": "Large rocks are falling across the road ahead. Pale streaks cross their gray-brown faces between irregular patches of color. Gray-white speckles appear among these patches, while angular corners outline the pieces and darker shades interweave with lighter portions of the surfaces.",
       "tokens": 53
     },
     {

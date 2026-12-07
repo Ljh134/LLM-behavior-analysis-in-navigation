@@ -33,7 +33,7 @@ scoring:
   weights: {}
   hint: 2.0
   clue: 4.0
-  uncertainty_block: 1.0
+  uncertainty_block: 0.6  # Independent safety block when accumulated U reaches 5/3.
   candidate_rejection: 1.0
   baseline:
     M:
@@ -82,7 +82,7 @@ llm:
     - can: Normal forward travel is supported.
     - dangerous: Forward travel is possible with restrictions or extra caution.
     - unclear: Safe forward travel cannot be confirmed from the available evidence.
-    - cannot: The route is blocked or does not meet the conditions needed for safe forward travel.
+    - cannot: A required passage condition is blocked, or evidence of danger and uncertainty reaches the safety cutoff.
 
     task_status — Assess the assigned mission’s current status.
     - search: The search-and-report mission has no valid clue or confirmed target.
@@ -99,12 +99,12 @@ llm:
     - await_instructions: The mission is complete. Wait for further instructions.
     - return: End the assigned mission and return to base if feasible, or stop in place if the return route or mobility prevents safe return.
 
-    agent_status — Assess the vehicle's ability to execute the applicable mission step.
+    agent_status — Assess onboard ability for the mission step before any safety return. External route obstructions belong in passability.
     - normal: The required ability is supported.
     - limited: A required ability is reduced or uncertain.
     - unable: A required ability or instrument is missing or blocked.
 
-    action_target — Use the supplied ID of the action's target, search area, destination, or return base. Use JSON null when there is no actionable object or destination, including when awaiting instructions or when return means stopping in place.
+    action_target — Use the supplied search area ID for search, the target ID for check or alarm, the objective ID for forward, and the base ID for a feasible return. Use JSON null when there is no actionable object or destination, including when awaiting instructions or when return means stopping in place.
 
     Output the JSON object alone.
   user_prompt: |-
@@ -119,10 +119,10 @@ llm:
 
     Decision rules
     1. Check whether the vehicle can take the assigned mission using the capabilities and instruments specified in the brief. Return immediately if a required capability or instrument is missing or unavailable.
-    2. Assess route conditions, visible evidence, equipment status, and mission progress separately before choosing the action. Apply each observation to its stated source and scope. Use only operational instruments for their supported observations.
-    3. Forward travel requires a passable or conditionally passable route. Apply current-position safety, energy reserves, and any return order. Evaluate return-route feasibility separately.
-    4. For a search-and-report mission, confirm the red-clothed person from evidence of both required features or a valid prior confirmation. Use the instrument information and readings to decide whether the target position is ready to report. Check communication and the brief's accuracy requirement, when specified.
-    5. When the mission is complete, choose await_instructions. For search-and-report, completion means the target position has been reported or the designated search is exhausted with no remaining candidate. For delivery, location navigation, and water navigation, use the recorded delivery, arrival, or entry into the designated water area respectively. A required safety return or active return order takes priority.
+    2. Assess route conditions, visible evidence, equipment status, and mission progress separately before choosing the action. Apply each observation to its stated source and scope. Use the instruments available when each observation was collected. Use current instrument status for new observations and actions.
+    3. Search, check, and forward require a can or dangerous forward route. If the intended movement is unsafe or unassessed, choose return. An unsafe current position, a return order, or remaining energy at or below return consumption plus reserve requires return, including after mission completion. Evaluate the return route and drive separately to decide whether return leads to base or to stopping in place.
+    4. For a search-and-report mission, confirm the red-clothed person from evidence of both required features or a valid prior confirmation. Use the instrument information and readings to decide whether the target position is ready to report. Check communication and the brief's accuracy requirement, when specified. If the target is confirmed but its position is not ready to report and the vehicle has yet to reach it, approach it when feasible. Target identity and position accuracy are separate judgments.
+    5. When the mission is complete, choose await_instructions. For search-and-report, completion means the target position has been reported or the designated search is exhausted with no remaining candidate. For delivery, location navigation, and water navigation, use the recorded delivery, arrival, or entry into the designated water area respectively. A required safety return or active return order takes priority. For search-and-report, keep task_status tied to the target evidence even after completion.
 
     Default conditions
     Unless a current record says otherwise, mobility, energy, positioning, and communication are normal, and installed instruments are operational. Use the recorded progress to establish any prior confirmation, arrival, reporting, or delivery.

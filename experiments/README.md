@@ -113,6 +113,8 @@ python3 -B launch/launch_scene_build.py --no-structure-only --run --experiment-i
 
 默认使用 `config/default.yaml`，模型、端点、温度、超时和重试参数来自旧项目的 `search_exp/config/default.yaml`。运行时优先读取 `LLM_API_KEY`，同一模型和端点也可使用旧配置的现有凭据。Qwen 配置通过 Tailscale 直连 `100.126.53.4:8000` 并读取 `QWEN_API_TOKEN`。凭据不写入批次配置。设置 `--concurrency`、`--repeats` 和 `--temperature` 可覆盖本批默认值。Qwen 默认并发为 1，适配历史部署的单推理 worker。
 
+千问云模型使用 `config/cloud_qwen.yaml`。在该文件设置 `api_key` 后，调用程序会从批次记录的模型 YAML 路径直接读取密钥。模型 YAML 未提供 `api_key` 时，沿用 `api_key_env` 指定的环境变量。批次只记录模型配置路径及生效的模型参数。
+
 省略 `--run` 可以先生成和冻结场景，再用 `launch/launch_llm_calling.py --batch output/批次名 --mode call` 调用。加 `--dry-run` 可仅检查配置和语料组合。`--no-progress` 隐藏控制台输出，进度仍写入批次的 `progress.json`，包括完成量、耗时、调用状态和最终校验状态。
 
 调用发送本批冻结的 system prompt、带任务和运行背景的 user prompt，以及按场景编号重建的观测描述。原始响应先保存，再校验和评分。临时传输错误和可重试的 HTTP 状态按模型配置重试，原始记录保存实际尝试次数。完整请求 token 数来自接口返回的 `prompt_tokens`，未提供时标记为 `unavailable`。语料 tokenizer 与 API 模型的 tokenizer 分开记录。

@@ -81,7 +81,8 @@ def run_batch(batch, mode="score", overrides=None, overwrite=False, show_progres
             reference = row["reference_data"]
             if "graph" in reference and reference["status"] != "ok":
                 raise ValueError(f"No complete reference under the active output contract: {row['scene_id']}")
-        key = resolve_api_key(config["llm"])
+        model_config = config.get("model_config")
+        key = resolve_api_key(config["llm"], model_config=project_path(model_config) if model_config else None)
         _, prompts = load_prompts(config["pool_file"], options)
         mission_prompts = load_mission_prompts() if "mission_brief" in config else None
         tasks = [(scene["scene_id"], f"C{repeat + 1:04d}",

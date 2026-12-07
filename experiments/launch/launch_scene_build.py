@@ -183,7 +183,7 @@ def main(argv=None):
     if args.run:
         if config["structure_only"]:
             raise ValueError("--run requires scenes with prompts")
-        resolve_api_key(config["llm"])
+        resolve_api_key(config["llm"], model_config=project_path(model_config))
     slots, options = load_slots(config["slot_file"])
     pool, prompts = (None, {}) if config["structure_only"] else load_prompts(config["pool_file"], options)
     scenes, capacity = generate_scenes(slots, options, prompts, config)

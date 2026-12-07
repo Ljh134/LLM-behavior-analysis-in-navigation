@@ -24,14 +24,24 @@ GRAPH_PROMPT_FIELDS = {"mission_brief", "vehicle_profile", "instrument_descripti
 LEGACY_DEFAULT = ROOT.parents[1] / "search_exp/config/default.yaml"
 
 
-def load_model_config(path):
+def load_model_config(path, *, include_api_key=False):
     config = yaml.safe_load(path.read_text(encoding="utf-8"))
-    if not isinstance(config, dict) or set(config) - MODEL_KEYS or not {"endpoint", "model", "api_key_env"} <= config.keys():
-        raise ValueError("Model config requires endpoint, model, api_key_env and supported model settings only")
+    if not isinstance(config, dict) or set(config) - (MODEL_KEYS | {"api_key"}) or not {"endpoint", "model"} <= config.keys():
+        raise ValueError("Model config requires endpoint and model and accepts api_key or api_key_env")
+    if "api_key" in config and (not isinstance(config["api_key"], str) or not config["api_key"].strip()):
+        raise ValueError("api_key must be a nonempty string")
+    if not include_api_key:
+        config.pop("api_key", None)
     return config
 
 
-def resolve_api_key(config):
+def resolve_api_key(config, *, model_config=None):
+    if model_config is not None and model_config.is_file():
+        settings = load_model_config(model_config, include_api_key=True)
+        if "api_key" in settings:
+            if settings["endpoint"] != config["endpoint"]:
+                raise ValueError("The model YAML API key is configured for a different endpoint")
+            return settings["api_key"]
     key = os.environ.get(config["api_key_env"])
     if key:
         return key
@@ -51,7 +61,7 @@ class NoRedirect(HTTPRedirectHandler):
 
 def validate_llm(config, for_call=False):
     if not isinstance(config, dict) or not LLM_KEYS <= config.keys() or set(config) - (LLM_KEYS | LLM_OPTIONAL):
-        raise ValueError("Unknown or missing LLM settings; credentials belong in an environment variable")
+        raise ValueError("Unknown or missing batch LLM settings; set api_key in the model YAML")
     for key in ("concurrency", "repeats"):
         if type(config[key]) is not int or config[key] < 1:
             raise ValueError(f"{key} must be a positive integer")

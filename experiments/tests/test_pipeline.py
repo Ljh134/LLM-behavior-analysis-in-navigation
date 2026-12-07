@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT))
 from launch.launch_scene_build import SOURCE_FILES, merge_config
 from launch.launch_llm_calling import run_batch, load_batch
 from main.scene_build.credit_cal import resolve_scoring
+from main.llm_calls.llm_calls import load_model_config
 from main.llm_calls.llm_tasks import MISSION_PROMPT_POOL, build_task
 from main.scene_build.load_slots import file_hash, load_prompts, load_slots
 from scripts.result_analyzing.overall_data import analyze_batch
@@ -141,6 +142,25 @@ class PipelineTests(unittest.TestCase):
             "scenes_with_missing_calls": 1,
             "unplanned_calls": 1,
         })
+
+    def test_call_reads_key_from_model_yaml_without_saving_it_in_batch(self):
+        model_config = self.root / "model.yaml"
+        key = "local-yaml-test-secret"
+        model_config.write_text(yaml.safe_dump({
+            "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+            "model": "local-test",
+            "api_key": key,
+        }))
+        self.config["model_config"] = model_config.relative_to(ROOT).as_posix()
+        self.config["llm"].update(load_model_config(model_config))
+        self.save_config()
+        with patch.dict(os.environ, {"LLM_API_KEY": ""}), patch(
+            "launch.launch_llm_calling.call_model",
+            return_value={"status": "transport_error", "response": None, "api_input_tokens": None},
+        ) as call:
+            run_batch(self.batch, "call")
+            self.assertEqual(call.call_args.args[2], key)
+        self.assertNotIn(key, (self.batch / "raw_config/config.yaml").read_text())
 
     def test_http_call_records_tokens_and_failure(self):
         requests=[]
